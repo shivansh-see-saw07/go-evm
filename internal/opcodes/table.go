@@ -5,6 +5,7 @@ import (
 
 	"github.com/shivansh-see-saw07/go-evm/internal/memory"
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
+	"github.com/shivansh-see-saw07/go-evm/internal/storage"
 )
 
 const (
@@ -18,6 +19,8 @@ const (
 	OpJumpDest byte = 0x5B
 	OpReturn   byte = 0xF3
 	OpRevert   byte = 0xFD
+	OpSload    byte = 0x54
+	OpSstore   byte = 0x55
 )
 
 type ExecutionContext struct {
@@ -28,6 +31,8 @@ type ExecutionContext struct {
 	Halted     bool
 	ReturnData []byte
 	Reverted   bool
+	State      storage.State
+	Address    storage.Address
 }
 
 type Handler func(*ExecutionContext) error
@@ -58,6 +63,8 @@ var jumpTable = [256]Handler{
 	OpJumpDest: JumpDest,
 	OpReturn:   Return,
 	OpRevert:   Revert,
+	OpSload:    SLoad,
+	OpSstore:   SStore,
 }
 
 func Execute(opcode byte, ctx *ExecutionContext) error {

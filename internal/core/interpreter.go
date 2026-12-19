@@ -7,6 +7,7 @@ import (
 	"github.com/shivansh-see-saw07/go-evm/internal/memory"
 	"github.com/shivansh-see-saw07/go-evm/internal/opcodes"
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
+	"github.com/shivansh-see-saw07/go-evm/internal/storage"
 )
 
 type ExecutionResult struct {
@@ -23,10 +24,25 @@ func Run(code []byte) (*ExecutionResult, error) {
 	return RunWithGas(code, defaultGasLimit)
 }
 func RunWithGas(code []byte, gasLimit uint64) (*ExecutionResult, error) {
-	ctx := &opcodes.ExecutionContext{
-		Code:   code,
-		Stack:  stack.NewStack(),
-		Memory: memory.NewMemory(),
+	return RunWithState(code, gasLimit, storage.NewMemoryState(), storage.Address{})
+
+}
+func RunWithState(
+	code []byte,
+	gasLimit uint64,
+	state storage.State,
+	address storage.Address,
+) (*ExecutionResult, error) {
+	if state == nil {
+		return nil, fmt.Errorf("state cannot be nil")
+	}
+
+	ctx := &opcodes.ExecutionContext{ // to run this shit with state I had to refactor this and delegate this function to a new  RunWithState one fml
+		Code:    code,
+		Stack:   stack.NewStack(),
+		Memory:  memory.NewMemory(),
+		State:   state,
+		Address: address, // praying ts works atp
 	}
 	meter := gas.NewMeter(gasLimit)
 

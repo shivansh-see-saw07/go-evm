@@ -7,6 +7,7 @@ import (
 
 	"github.com/shivansh-see-saw07/go-evm/internal/gas"
 	"github.com/shivansh-see-saw07/go-evm/internal/opcodes"
+	"github.com/shivansh-see-saw07/go-evm/internal/storage"
 )
 
 func TestRunExecutesArithmeticBytecode(t *testing.T) {
@@ -124,5 +125,34 @@ func TestRunWithGasReturnsOutOfGas(t *testing.T) {
 	}
 	if result.GasRemaining != 0 {
 		t.Fatalf("GasRemaining = %d, want 0", result.GasRemaining)
+	}
+}
+
+func TestRunSStoreThenSLoad(t *testing.T) {
+	state := storage.NewMemoryState()
+	address := storage.Address{0xAA}
+	code := []byte{
+		opcodes.OpPush1, 42,
+		opcodes.OpPush1, 1,
+		opcodes.OpSstore,
+		opcodes.OpPush1, 1,
+		opcodes.OpSload,
+	}
+
+	result, err := RunWithState(code, 30_000, state, address)
+	if err != nil {
+		t.Fatalf("RunWithState returned an error: %v", err)
+	}
+
+	if got := result.Stack.Pop(); got.Cmp(big.NewInt(42)) != 0 {
+		t.Fatalf("SLOAD result = %s, want 42", got)
+	}
+
+	stored, err := state.GetStorage(address, storage.Word{31: 1})
+	if err != nil {
+		t.Fatalf("GetStorage returned an error: %v", err)
+	}
+	if want := (storage.Word{31: 42}); stored != want {
+		t.Fatalf("stored word = %v, want %v", stored, want)
 	}
 }

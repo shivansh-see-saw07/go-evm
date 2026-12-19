@@ -14,6 +14,10 @@ func OpcodeCost(opcode byte) (uint64, bool) {
 		return 1, true
 	case opcodes.OpReturn, opcodes.OpRevert:
 		return 0, true
+	case opcodes.OpSload:
+		return 100, true
+	case opcodes.OpSstore: // temp will refine once the tran/state model is taiyaar
+		return 20_000, true
 	default:
 		return 0, false
 
