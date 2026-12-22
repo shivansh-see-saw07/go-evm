@@ -94,6 +94,69 @@ func FuzzExecuteBlockMatchesSerialExecution(f *testing.F) {
 			}
 			assertDifferentialStateEqual(t, serialState, parallelState, accounts, nil)
 		}
+
+		secondTransactions := append([]core.Transaction(nil), transactions...)
+		nonceOffsets := make(map[storage.Address]uint64, senderCount)
+		for _, transaction := range transactions {
+			nonceOffsets[transaction.From]++
+		}
+		for index := range secondTransactions {
+			secondTransactions[index].Nonce += nonceOffsets[secondTransactions[index].From]
+		}
+		autoSerialState := storage.NewMemoryState()
+		for _, address := range accounts[:senderCount] {
+			if err := autoSerialState.SetBalance(address, storage.Word{30: 0xff, 31: 0xff}); err != nil {
+				t.Fatalf("initialize two-block serial balance: %v", err)
+			}
+		}
+		var secondSerialResults []*core.ExecutionResult
+		for index, transaction := range append(append([]core.Transaction(nil), transactions...), secondTransactions...) {
+			result, err := core.ProcessTransaction(autoSerialState, transaction)
+			if err != nil {
+				t.Fatalf("two-block serial transaction %d: %v", index, err)
+			}
+			if index >= len(transactions) {
+				secondSerialResults = append(secondSerialResults, result)
+			}
+		}
+		for _, policy := range []GearPolicy{RetryBasedPolicy, TimingBasedPolicy} {
+			autoState := storage.NewMemoryState()
+			for _, address := range accounts[:senderCount] {
+				if err := autoState.SetBalance(address, storage.Word{30: 0xff, 31: 0xff}); err != nil {
+					t.Fatalf("initialize %v auto balance: %v", policy, err)
+				}
+			}
+			config := GearConfig{
+				Policy:                 policy,
+				Workers:                4,
+				MinTransactions:        1,
+				MinExpectedWork:        0,
+				SerialRetryThreshold:   0.30,
+				ParallelRetryThreshold: 0.10,
+				ProbeInterval:          1,
+				MaxProbeInterval:       512,
+				ProbeBackoff:           ExponentialProbeBackoff,
+				TimingImprovement:      0.10,
+				TimingSmoothing:        0.25,
+				MaxTargetSamples:       64,
+			}
+			gear, err := NewGearStick(config, nil)
+			if err != nil {
+				t.Fatalf("create %v auto gear: %v", policy, err)
+			}
+			firstAuto, err := gear.ExecuteBlock(autoState, transactions)
+			if err != nil {
+				t.Fatalf("first %v auto block: %v", policy, err)
+			}
+			secondAuto, err := gear.ExecuteBlock(autoState, secondTransactions)
+			if err != nil {
+				t.Fatalf("second %v auto block: %v", policy, err)
+			}
+			if !reflect.DeepEqual(firstAuto.Transactions, serialResults) || !reflect.DeepEqual(secondAuto.Transactions, secondSerialResults) {
+				t.Fatalf("%v auto results differ from two-block serial execution", policy)
+			}
+			assertDifferentialStateEqual(t, autoSerialState, autoState, accounts, nil)
+		}
 	})
 }
 
@@ -159,6 +222,52 @@ func TestExecuteBlockReexecutesOnRuntimeSelectedStorageSlotConflicts(t *testing.
 	if storageConflicts == 0 {
 		t.Fatal("runtime-selected storage slots were not reported as conflicting")
 	}
+}
+
+func TestAutoGearMatchesSerialAcrossSerialAndParallelBlocks(t *testing.T) {
+	testCase := independentTransferCase()
+	secondBlock := append([]core.Transaction(nil), testCase.transactions...)
+	for index := range secondBlock {
+		secondBlock[index].Nonce++
+	}
+
+	serialState := storage.NewMemoryState()
+	if err := testCase.setup(serialState); err != nil {
+		t.Fatal(err)
+	}
+	for _, block := range [][]core.Transaction{testCase.transactions, secondBlock} {
+		if _, err := ExecuteBlockWithMode(serialState, block, ModeSerial, 0); err != nil {
+			t.Fatalf("serial reference block: %v", err)
+		}
+	}
+
+	autoState := storage.NewMemoryState()
+	if err := testCase.setup(autoState); err != nil {
+		t.Fatal(err)
+	}
+	config := GearConfig{
+		Workers:                4,
+		MinTransactions:        1,
+		MinExpectedWork:        0,
+		SerialRetryThreshold:   0.30,
+		ParallelRetryThreshold: 0.10,
+		ProbeInterval:          1,
+		MaxTargetSamples:       64,
+	}
+	gear, err := NewGearStick(config, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := gear.ExecuteBlock(autoState, testCase.transactions); err != nil {
+		t.Fatalf("first auto block: %v", err)
+	}
+	if _, err := gear.ExecuteBlock(autoState, secondBlock); err != nil {
+		t.Fatalf("parallel-probe auto block: %v", err)
+	}
+	if gear.parallelBlocks != 1 {
+		t.Fatalf("auto executed %d parallel blocks, want one probe after its serial startup block", gear.parallelBlocks)
+	}
+	assertDifferentialStateEqual(t, serialState, autoState, testCase.addresses, testCase.storageKeys)
 }
 
 func TestExecuteBlockMatchesSerialExecution(t *testing.T) {
