@@ -4,7 +4,8 @@ import "github.com/shivansh-see-saw07/go-evm/internal/opcodes"
 
 func OpcodeCost(opcode byte) (uint64, bool) {
 	switch opcode {
-	case opcodes.OpAdd, opcodes.OpSub, opcodes.OpPush1:
+	case opcodes.OpAdd, opcodes.OpSub, opcodes.OpPush1,
+		opcodes.OpLt, opcodes.OpEq, opcodes.OpIsZero, opcodes.OpAnd, opcodes.OpShl, opcodes.OpShr:
 		return 3, true
 	case opcodes.OpMul, opcodes.OpDiv, opcodes.OpMod:
 		return 5, true

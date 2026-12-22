@@ -34,11 +34,19 @@ func Keccak256(ctx *ExecutionContext) error {
 		}
 	}
 
-	data := ctx.Memory.Get(offset, size)
+	data, zeroPadding := ctx.Memory.View(offset, size)
 	hash := sha3.NewLegacyKeccak256()
 	_, _ = hash.Write(data)
+	var zeroes [32]byte
+	for zeroPadding > 0 {
+		chunkSize := min(zeroPadding, uint64(len(zeroes)))
+		_, _ = hash.Write(zeroes[:int(chunkSize)])
+		zeroPadding -= chunkSize
+	}
+	var digestBytes [32]byte
+	hash.Sum(digestBytes[:0])
 	var digest uint256.Int
-	digest.SetBytes(hash.Sum(nil))
+	digest.SetBytes(digestBytes[:])
 	ctx.Stack.Push(digest)
 	return nil
 }

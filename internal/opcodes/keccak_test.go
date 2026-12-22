@@ -49,6 +49,23 @@ func TestKeccak256EmptyInputUsesOneBaseCostOnly(t *testing.T) {
 	}
 }
 
+func TestKeccak256HashesUnallocatedMemoryAsZeroes(t *testing.T) {
+	ctx := &ExecutionContext{Stack: stack.NewStack(), Memory: memory.NewMemory()}
+	ctx.Stack.Push(testWordFromBig(big.NewInt(32)))
+	ctx.Stack.Push(testWordFromBig(big.NewInt(0)))
+
+	if err := Keccak256(ctx); err != nil {
+		t.Fatal(err)
+	}
+	want, ok := new(big.Int).SetString("290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563", 16)
+	if !ok {
+		t.Fatal("could not parse expected digest")
+	}
+	if got := ctx.Stack.Pop(); got.ToBig().Cmp(want) != 0 {
+		t.Fatalf("KECCAK256 of 32 zero bytes = %064x, want %064x", got, want)
+	}
+}
+
 func TestKeccak256ReturnsOutOfGasBeforeReadingMemory(t *testing.T) {
 	meter := &recordingGasMeter{remaining: 5}
 	ctx := &ExecutionContext{Stack: stack.NewStack(), Memory: memory.NewMemory(), Gas: meter}

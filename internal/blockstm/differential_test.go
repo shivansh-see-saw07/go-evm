@@ -97,6 +97,70 @@ func FuzzExecuteBlockMatchesSerialExecution(f *testing.F) {
 	})
 }
 
+func TestExecuteBlockReexecutesOnRuntimeSelectedStorageSlotConflicts(t *testing.T) {
+	const blockSize = 32
+	contract := storage.Address{19: 201}
+	transactions := runtimeStorageTransactions(blockSize, contract)
+	code := runtimeStorageUpdateCode()
+	addresses := make([]storage.Address, 0, blockSize+1)
+	storageKeys := make([]differentialStorageKey, 4)
+	for index := range transactions {
+		addresses = append(addresses, transactions[index].From)
+	}
+	addresses = append(addresses, contract)
+	for index := range storageKeys {
+		storageKeys[index] = differentialStorageKey{
+			address: contract,
+			slot:    storage.Word{31: byte(index + 1)},
+		}
+	}
+
+	serialState := storage.NewMemoryState()
+	if err := serialState.SetCode(contract, code); err != nil {
+		t.Fatal(err)
+	}
+	serialResults := make([]*core.ExecutionResult, len(transactions))
+	for index, transaction := range transactions {
+		result, err := core.ProcessTransaction(serialState, transaction)
+		if err != nil {
+			t.Fatalf("serial transaction %d: %v", index, err)
+		}
+		serialResults[index] = result
+	}
+
+	parallelState := storage.NewMemoryState()
+	if err := parallelState.SetCode(contract, code); err != nil {
+		t.Fatal(err)
+	}
+	result, err := ExecuteBlock(parallelState, transactions, 4)
+	if err != nil {
+		t.Fatalf("ExecuteBlock: %v", err)
+	}
+	totalReexecutions := uint64(0)
+	for _, count := range result.Reexecutions {
+		totalReexecutions += count
+	}
+	if totalReexecutions == 0 {
+		t.Fatal("runtime-selected storage slot conflicts caused no re-executions")
+	}
+	for index := range serialResults {
+		if !reflect.DeepEqual(result.Transactions[index], serialResults[index]) {
+			t.Errorf("transaction %d result differs from serial execution", index)
+		}
+	}
+	assertDifferentialStateEqual(t, serialState, parallelState, addresses, storageKeys)
+
+	storageConflicts := 0
+	for _, conflict := range result.Conflicts {
+		if conflict.Access.Kind == storage.StorageAccess && conflict.ConflictPairs > 0 {
+			storageConflicts++
+		}
+	}
+	if storageConflicts == 0 {
+		t.Fatal("runtime-selected storage slots were not reported as conflicting")
+	}
+}
+
 func TestExecuteBlockMatchesSerialExecution(t *testing.T) {
 	cases := []differentialCase{
 		independentTransferCase(),

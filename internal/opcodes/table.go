@@ -14,6 +14,12 @@ const (
 	OpSub          byte = 0x03
 	OpDiv          byte = 0x04
 	OpMod          byte = 0x06
+	OpLt           byte = 0x10
+	OpEq           byte = 0x14
+	OpIsZero       byte = 0x15
+	OpAnd          byte = 0x16
+	OpShl          byte = 0x1B
+	OpShr          byte = 0x1C
 	OpKeccak256    byte = 0x20
 	OpAddress      byte = 0x30
 	OpCaller       byte = 0x33
@@ -105,6 +111,12 @@ var jumpTable = [256]Handler{
 		Mod(ctx.Stack)
 		return nil
 	},
+	OpLt:           Lt,
+	OpEq:           Eq,
+	OpIsZero:       IsZero,
+	OpAnd:          And,
+	OpShl:          Shl,
+	OpShr:          Shr,
 	OpPush1:        Push1,
 	OpPop:          Pop,
 	OpJump:         Jump,

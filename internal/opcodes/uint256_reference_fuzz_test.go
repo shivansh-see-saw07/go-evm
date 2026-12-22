@@ -116,32 +116,83 @@ func FuzzUint256OperationsMatchEVMBigIntReference(f *testing.F) {
 		checkUint256Result(t, "SHR", new(uint256.Int).Rsh(a, shift), wantRight)
 		checkUint256Result(t, "SAR", new(uint256.Int).SRsh(a, shift), wantArithmeticRight)
 
-		checkCurrentMathBigOpcodes(t, aBig, bBig)
+		checkImplementedArithmeticOpcodes(t, aBig, bBig)
+		checkImplementedWordOpcodes(t, aBig, bBig, shiftArg.ToBig())
 	})
 }
 
-type legacyArithmeticOpcode struct {
+type arithmeticOpcodeCase struct {
 	name string
 	run  func(*stack.Stack)
 	want *big.Int
 }
 
-func checkCurrentMathBigOpcodes(t *testing.T, bottom, top *big.Int) {
+func checkImplementedWordOpcodes(t *testing.T, bottom, top, shift *big.Int) {
 	t.Helper()
-	cases := []legacyArithmeticOpcode{
+
+	wantLT := uint64(0)
+	if top.Cmp(bottom) < 0 {
+		wantLT = 1
+	}
+	checkOpcodeResult(t, "LT opcode", OpLt, wantUint256(wantLT), bottom, top)
+
+	wantEQ := uint64(0)
+	if top.Cmp(bottom) == 0 {
+		wantEQ = 1
+	}
+	checkOpcodeResult(t, "EQ opcode", OpEq, wantUint256(wantEQ), bottom, top)
+
+	wantIsZero := uint64(0)
+	if bottom.Sign() == 0 {
+		wantIsZero = 1
+	}
+	checkOpcodeResult(t, "ISZERO opcode", OpIsZero, wantUint256(wantIsZero), bottom)
+	checkOpcodeResult(t, "AND opcode", OpAnd, new(big.Int).And(bottom, top), bottom, top)
+
+	wantShiftLeft, wantShiftRight := new(big.Int), new(big.Int)
+	if shift.BitLen() < 9 {
+		wantShiftLeft.Lsh(bottom, uint(shift.Uint64()))
+		wantShiftRight.Rsh(bottom, uint(shift.Uint64()))
+	}
+	checkOpcodeResult(t, "SHL opcode", OpShl, wantShiftLeft, bottom, shift)
+	checkOpcodeResult(t, "SHR opcode", OpShr, wantShiftRight, bottom, shift)
+}
+
+func checkOpcodeResult(t *testing.T, name string, opcode byte, want *big.Int, pushed ...*big.Int) {
+	t.Helper()
+	wordStack := stack.NewStack()
+	for _, value := range pushed {
+		wordStack.Push(testWordFromBig(value))
+	}
+	if err := Execute(opcode, &ExecutionContext{Stack: wordStack}); err != nil {
+		t.Fatalf("%s failed: %v", name, err)
+	}
+	got := wordStack.Pop()
+	if got.ToBig().Cmp(normalizeUint256(want)) != 0 {
+		t.Errorf("%s = %x, want %x", name, got, normalizeUint256(want))
+	}
+}
+
+func wantUint256(value uint64) *big.Int {
+	return new(big.Int).SetUint64(value)
+}
+
+func checkImplementedArithmeticOpcodes(t *testing.T, bottom, top *big.Int) {
+	t.Helper()
+	cases := []arithmeticOpcodeCase{
 		{name: "ADD opcode", run: Add, want: new(big.Int).Add(bottom, top)},
 		{name: "MUL opcode", run: Mul, want: new(big.Int).Mul(bottom, top)},
 		{name: "SUB opcode", run: Sub, want: new(big.Int).Sub(top, bottom)},
 	}
 	if bottom.Sign() == 0 {
 		cases = append(cases,
-			legacyArithmeticOpcode{name: "DIV opcode by zero", run: Div, want: new(big.Int)},
-			legacyArithmeticOpcode{name: "MOD opcode by zero", run: Mod, want: new(big.Int)},
+			arithmeticOpcodeCase{name: "DIV opcode by zero", run: Div, want: new(big.Int)},
+			arithmeticOpcodeCase{name: "MOD opcode by zero", run: Mod, want: new(big.Int)},
 		)
 	} else {
 		cases = append(cases,
-			legacyArithmeticOpcode{name: "DIV opcode", run: Div, want: new(big.Int).Quo(top, bottom)},
-			legacyArithmeticOpcode{name: "MOD opcode", run: Mod, want: new(big.Int).Mod(top, bottom)},
+			arithmeticOpcodeCase{name: "DIV opcode", run: Div, want: new(big.Int).Quo(top, bottom)},
+			arithmeticOpcodeCase{name: "MOD opcode", run: Mod, want: new(big.Int).Mod(top, bottom)},
 		)
 	}
 
