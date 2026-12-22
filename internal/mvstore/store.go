@@ -34,8 +34,45 @@ type storeShard struct {
 	waiters  map[versionID]chan struct{}
 }
 
+type transactionKeyIndex struct {
+	mu       sync.Mutex
+	keys     [2]storage.StateAccess
+	keyCount int
+	extra    []storage.StateAccess
+}
+
 type Store struct {
-	shards [storeShardCount]storeShard
+	shards          [storeShardCount]storeShard
+	transactionKeys sync.Map // map[int]*transactionKeyIndex
+}
+
+func (s *Store) transactionKeyIndex(txIndex int) *transactionKeyIndex {
+	if index, ok := s.transactionKeys.Load(txIndex); ok {
+		return index.(*transactionKeyIndex)
+	}
+	index := &transactionKeyIndex{}
+	actual, _ := s.transactionKeys.LoadOrStore(txIndex, index)
+	return actual.(*transactionKeyIndex)
+}
+
+func (index *transactionKeyIndex) add(key storage.StateAccess) {
+	inlineCount := min(index.keyCount, len(index.keys))
+	for _, existing := range index.keys[:inlineCount] {
+		if existing == key {
+			return
+		}
+	}
+	for _, existing := range index.extra {
+		if existing == key {
+			return
+		}
+	}
+	if index.keyCount < len(index.keys) {
+		index.keys[index.keyCount] = key
+	} else {
+		index.extra = append(index.extra, key)
+	}
+	index.keyCount++
 }
 
 func NewStore() *Store {
@@ -81,6 +118,10 @@ func (s *Store) MarkEstimate(key storage.StateAccess, txIndex int, incarnation u
 		return ErrInvalidTransactionIndex
 	}
 
+	transactionKeys := s.transactionKeyIndex(txIndex)
+	transactionKeys.mu.Lock()
+	defer transactionKeys.mu.Unlock()
+
 	shard := s.shardFor(key)
 	shard.mu.Lock()
 	defer shard.mu.Unlock()
@@ -93,6 +134,7 @@ func (s *Store) MarkEstimate(key storage.StateAccess, txIndex int, incarnation u
 	index := versionIndex(versions, version)
 	if index < len(versions) && sameVersionID(versions[index], version) {
 		if !versions[index].Estimate {
+			transactionKeys.add(key)
 			return nil
 		}
 	} else {
@@ -108,6 +150,7 @@ func (s *Store) MarkEstimate(key storage.StateAccess, txIndex int, incarnation u
 	if shard.waiters[id] == nil {
 		shard.waiters[id] = make(chan struct{})
 	}
+	transactionKeys.add(key)
 	return nil
 }
 
@@ -115,6 +158,10 @@ func (s *Store) write(key storage.StateAccess, version Version) error {
 	if version.TxIndex < 0 {
 		return ErrInvalidTransactionIndex
 	}
+
+	transactionKeys := s.transactionKeyIndex(version.TxIndex)
+	transactionKeys.mu.Lock()
+	defer transactionKeys.mu.Unlock()
 
 	shard := s.shardFor(key)
 	shard.mu.Lock()
@@ -129,6 +176,7 @@ func (s *Store) write(key storage.StateAccess, version Version) error {
 		versions[index] = version
 		shard.versions[key] = versions
 		resolveEstimateLocked(shard, versionID{key: key, txIndex: version.TxIndex, incarnation: version.Incarnation})
+		transactionKeys.add(key)
 		return nil
 	}
 
@@ -136,6 +184,7 @@ func (s *Store) write(key storage.StateAccess, version Version) error {
 	copy(versions[index+1:], versions[index:])
 	versions[index] = version
 	shard.versions[key] = versions
+	transactionKeys.add(key)
 	return nil
 }
 
@@ -220,39 +269,58 @@ func resolveEstimateLocked(shard *storeShard, id versionID) {
 // It is used before re-executing that transaction with a newer incarnation, so
 // writes made only by an obsolete attempt cannot remain visible to later ones.
 func (s *Store) RemoveTransactionVersions(txIndex int) {
-	for index := range s.shards {
-		s.shards[index].mu.Lock()
+	value, ok := s.transactionKeys.Load(txIndex)
+	if !ok {
+		return
 	}
-	defer func() {
-		for index := len(s.shards) - 1; index >= 0; index-- {
-			s.shards[index].mu.Unlock()
-		}
-	}()
+	transactionKeys := value.(*transactionKeyIndex)
+	transactionKeys.mu.Lock()
+	defer transactionKeys.mu.Unlock()
 
-	for index := range s.shards {
-		shard := &s.shards[index]
-		for key, versions := range shard.versions {
-			kept := versions[:0]
-			for _, version := range versions {
-				if version.TxIndex != txIndex {
-					kept = append(kept, version)
-					continue
-				}
-				if version.Estimate {
-					resolveEstimateLocked(shard, versionID{
-						key:         key,
-						txIndex:     version.TxIndex,
-						incarnation: version.Incarnation,
-					})
-				}
-			}
-			if len(kept) == 0 {
-				delete(shard.versions, key)
-			} else {
-				shard.versions[key] = kept
+	removeKey := func(key storage.StateAccess) {
+		shard := s.shardFor(key)
+		shard.mu.Lock()
+		defer shard.mu.Unlock()
+
+		versions := shard.versions[key]
+		start := versionIndex(versions, Version{TxIndex: txIndex})
+		end := sort.Search(len(versions), func(index int) bool {
+			return versions[index].TxIndex > txIndex
+		})
+		for _, version := range versions[start:end] {
+			if version.Estimate {
+				resolveEstimateLocked(shard, versionID{
+					key:         key,
+					txIndex:     version.TxIndex,
+					incarnation: version.Incarnation,
+				})
 			}
 		}
+		if start == end {
+			return
+		}
+		copy(versions[start:], versions[end:])
+		remaining := len(versions) - (end - start)
+		clear(versions[remaining:])
+		versions = versions[:remaining]
+		if len(versions) == 0 {
+			delete(shard.versions, key)
+		} else {
+			shard.versions[key] = versions
+		}
 	}
+
+	inlineCount := min(transactionKeys.keyCount, len(transactionKeys.keys))
+	for _, key := range transactionKeys.keys[:inlineCount] {
+		removeKey(key)
+	}
+	for _, key := range transactionKeys.extra {
+		removeKey(key)
+	}
+	clear(transactionKeys.keys[:])
+	transactionKeys.keyCount = 0
+	clear(transactionKeys.extra)
+	transactionKeys.extra = transactionKeys.extra[:0]
 }
 
 func (s *Store) Versions(key storage.StateAccess) []Version {
