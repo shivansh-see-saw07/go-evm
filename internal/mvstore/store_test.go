@@ -190,6 +190,136 @@ func TestRemoveTransactionVersionsDropsObsoleteAttemptWrites(t *testing.T) {
 	}
 }
 
+func TestRemoveTransactionVersionsPreservesOtherTransactionsAcrossKeys(t *testing.T) {
+	store := NewStore()
+	keyA := storage.StateAccess{Address: storage.Address{19: 81}, Kind: storage.StorageAccess, Slot: storage.Word{31: 1}}
+	keyB := storage.StateAccess{Address: storage.Address{19: 81}, Kind: storage.StorageAccess, Slot: storage.Word{31: 2}}
+	for _, write := range []struct {
+		key     storage.StateAccess
+		txIndex int
+		inc     uint64
+		value   string
+	}{
+		{key: keyA, txIndex: 0, value: "zero"},
+		{key: keyA, txIndex: 1, value: "obsolete"},
+		{key: keyA, txIndex: 1, inc: 1, value: "retry"},
+		{key: keyA, txIndex: 2, value: "two"},
+		{key: keyB, txIndex: 1, value: "obsolete-b"},
+		{key: keyB, txIndex: 3, value: "three"},
+	} {
+		if err := store.Write(write.key, write.txIndex, write.inc, []byte(write.value)); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	store.RemoveTransactionVersions(1)
+
+	if got := store.Versions(keyA); len(got) != 2 || got[0].TxIndex != 0 || got[1].TxIndex != 2 {
+		t.Fatalf("key A versions after removal = %+v, want tx 0 and tx 2", got)
+	}
+	if got := store.Versions(keyB); len(got) != 1 || got[0].TxIndex != 3 {
+		t.Fatalf("key B versions after removal = %+v, want only tx 3", got)
+	}
+}
+
+func TestRemoveTransactionVersionsRemovesEstimatesAndReleasesReaders(t *testing.T) {
+	store := NewStore()
+	key := storage.StateAccess{Address: storage.Address{19: 82}, Kind: storage.StorageAccess, Slot: storage.Word{31: 1}}
+	if err := store.Write(key, 0, 0, []byte("earlier")); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.MarkEstimate(key, 1, 0); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.MarkEstimate(key, 2, 0); err != nil {
+		t.Fatal(err)
+	}
+
+	readDone := make(chan Version, 1)
+	go func() {
+		version, _ := store.Read(key, 2)
+		readDone <- version
+	}()
+	waiterID := versionID{key: key, txIndex: 1, incarnation: 0}
+	waiterTicker := time.NewTicker(time.Millisecond)
+	defer waiterTicker.Stop()
+	waiterTimeout := time.NewTimer(time.Second)
+	defer waiterTimeout.Stop()
+	for {
+		shard := store.shardFor(key)
+		shard.mu.RLock()
+		waiterRegistered := shard.waiters[waiterID] != nil
+		shard.mu.RUnlock()
+		if waiterRegistered {
+			break
+		}
+		select {
+		case <-waiterTicker.C:
+		case <-waiterTimeout.C:
+			t.Fatal("reader did not register as an estimate waiter")
+		}
+	}
+	store.RemoveTransactionVersions(1)
+
+	select {
+	case version := <-readDone:
+		if version.TxIndex != 0 || version.Estimate || string(version.Value) != "earlier" {
+			t.Fatalf("read after estimate cleanup = %+v, want tx 0's value", version)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("reader remained blocked after transaction estimate removal")
+	}
+	for _, version := range store.Versions(key) {
+		if version.TxIndex == 1 {
+			t.Fatalf("transaction one's estimate remained after removal: %+v", version)
+		}
+	}
+}
+
+func TestRemoveTransactionVersionsTracksMoreThanInlineKeys(t *testing.T) {
+	store := NewStore()
+	keys := make([]storage.StateAccess, 7)
+	for index := range keys {
+		keys[index] = storage.StateAccess{
+			Address: storage.Address{19: 84},
+			Kind:    storage.StorageAccess,
+			Slot:    storage.Word{31: byte(index + 1)},
+		}
+		if err := store.Write(keys[index], 4, 0, []byte{byte(index)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := store.Write(keys[0], 4, 1, []byte("retry")); err != nil {
+		t.Fatal(err)
+	}
+
+	store.RemoveTransactionVersions(4)
+
+	for _, key := range keys {
+		if versions := store.Versions(key); len(versions) != 0 {
+			t.Fatalf("versions for key %+v after removal = %+v, want none", key, versions)
+		}
+	}
+}
+
+func TestRemoveTransactionVersionsTwiceIsSafe(t *testing.T) {
+	store := NewStore()
+	key := storage.StateAccess{Address: storage.Address{19: 83}, Kind: storage.BalanceAccess}
+	if err := store.Write(key, 1, 0, []byte("one")); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.MarkEstimate(key, 1, 1); err != nil {
+		t.Fatal(err)
+	}
+
+	store.RemoveTransactionVersions(1)
+	store.RemoveTransactionVersions(1)
+
+	if got := store.Versions(key); len(got) != 0 {
+		t.Fatalf("versions after repeated removal = %+v, want none", got)
+	}
+}
+
 func TestStoreCopiesValuesAndRejectsNegativeTransactionIndexes(t *testing.T) {
 	store := NewStore()
 	key := storage.StateAccess{Address: storage.Address{19: 5}, Kind: storage.StorageAccess}

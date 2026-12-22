@@ -1,0 +1,78 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=0064/serial-8         	       3	    304463 ns/op	        64.00 tx/block	   93258 B/op	    1111 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=0064/parallel-4-8     	       3	   1213214 ns/op	         0 conflicts/block	         0 reexec/block	        64.00 tx/block	  564130 B/op	    4141 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=0064/parallel-8-8     	       3	   1326910 ns/op	         0 conflicts/block	         0 reexec/block	        64.00 tx/block	  566461 B/op	    4152 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=0256/serial-8         	       3	    940208 ns/op	       256.0 tx/block	  376693 B/op	    4383 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=0256/parallel-4-8     	       3	   4341918 ns/op	         0 conflicts/block	         0 reexec/block	       256.0 tx/block	 2249045 B/op	   16135 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=0256/parallel-8-8     	       3	   4530486 ns/op	         0 conflicts/block	         0 reexec/block	       256.0 tx/block	 2253146 B/op	   16147 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=1000/serial-8         	       3	   3343503 ns/op	      1000 tx/block	 1484992 B/op	   17045 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=1000/parallel-4-8     	       3	  18447306 ns/op	         0 conflicts/block	         0 reexec/block	      1000 tx/block	 8879058 B/op	   62379 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=1000/parallel-8-8     	       3	  19599460 ns/op	         0 conflicts/block	         0 reexec/block	      1000 tx/block	 8881410 B/op	   62391 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=5000/serial-8         	       3	  16740518 ns/op	      5000 tx/block	 6899445 B/op	   85097 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=5000/parallel-4-8     	       3	  83952408 ns/op	         0 conflicts/block	         0 reexec/block	      5000 tx/block	44533560 B/op	  310645 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=00/block=5000/parallel-8-8     	       3	  92069225 ns/op	         0 conflicts/block	         0 reexec/block	      5000 tx/block	44732344 B/op	  310661 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=0064/serial-8         	       3	    228524 ns/op	        64.00 tx/block	   82346 B/op	    1109 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=0064/parallel-4-8     	       3	   1100175 ns/op	         1.000 conflicts/block	        10.00 reexec/block	        64.00 tx/block	  619962 B/op	    4641 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=0064/parallel-8-8     	       3	    987389 ns/op	         1.000 conflicts/block	         9.333 reexec/block	        64.00 tx/block	  616037 B/op	    4614 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=0256/serial-8         	       3	    630828 ns/op	       256.0 tx/block	  327509 B/op	    4381 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=0256/parallel-4-8     	       3	   7354194 ns/op	         1.000 conflicts/block	        59.33 reexec/block	       256.0 tx/block	 2585954 B/op	   19157 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=0256/parallel-8-8     	       3	   8610561 ns/op	         1.000 conflicts/block	        60.00 reexec/block	       256.0 tx/block	 2591965 B/op	   19206 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=1000/serial-8         	       3	   3154300 ns/op	      1000 tx/block	 1304720 B/op	   17040 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=1000/parallel-4-8     	       3	  61653692 ns/op	         1.000 conflicts/block	       247.0 reexec/block	      1000 tx/block	10145221 B/op	   74954 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=1000/parallel-8-8     	       3	  60008992 ns/op	         1.000 conflicts/block	       245.3 reexec/block	      1000 tx/block	10137104 B/op	   74879 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=5000/serial-8         	       3	  15485503 ns/op	      5000 tx/block	 6839381 B/op	   85096 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=5000/parallel-4-8     	       3	1064408638 ns/op	         1.000 conflicts/block	      1247 reexec/block	      5000 tx/block	50916298 B/op	  374213 allocs/op
+BenchmarkBlockSizeMatrix/light-storage/conflicts=25/block=5000/parallel-8-8     	       3	1054592146 ns/op	         1.000 conflicts/block	      1248 reexec/block	      5000 tx/block	50960480 B/op	  374250 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=0064/serial-8       	       3	    131675 ns/op	        64.00 tx/block	   69837 B/op	     804 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=0064/parallel-4-8   	       3	    833561 ns/op	         0 conflicts/block	         0 reexec/block	        64.00 tx/block	  603936 B/op	    4140 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=0064/parallel-8-8   	       3	    913619 ns/op	         0 conflicts/block	         0 reexec/block	        64.00 tx/block	  604816 B/op	    4149 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=0256/serial-8       	       3	    501596 ns/op	       256.0 tx/block	  282040 B/op	    3176 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=0256/parallel-4-8   	       3	   4453507 ns/op	         0 conflicts/block	         0 reexec/block	       256.0 tx/block	 2449293 B/op	   16198 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=0256/parallel-8-8   	       3	   4529242 ns/op	         0 conflicts/block	         0 reexec/block	       256.0 tx/block	 2450232 B/op	   16207 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=1000/serial-8       	       3	   2544949 ns/op	      1000 tx/block	 1121426 B/op	   12366 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=1000/parallel-4-8   	       3	  19521943 ns/op	         0 conflicts/block	         0 reexec/block	      1000 tx/block	 9483200 B/op	   62694 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=1000/parallel-8-8   	       3	  19508202 ns/op	         0 conflicts/block	         0 reexec/block	      1000 tx/block	 9483141 B/op	   62698 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=5000/serial-8       	       3	  11417045 ns/op	      5000 tx/block	 5225298 B/op	   61750 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=5000/parallel-4-8   	       3	  93539453 ns/op	         0 conflicts/block	         0 reexec/block	      5000 tx/block	49513109 B/op	  312436 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=00/block=5000/parallel-8-8   	       3	  82118587 ns/op	         0 conflicts/block	         0 reexec/block	      5000 tx/block	49418010 B/op	  312449 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=0064/serial-8       	       3	    180209 ns/op	        64.00 tx/block	   69837 B/op	     804 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=0064/parallel-4-8   	       3	   1096043 ns/op	         1.000 conflicts/block	         0 reexec/block	        64.00 tx/block	  631610 B/op	    4172 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=0064/parallel-8-8   	       3	   1079707 ns/op	         1.000 conflicts/block	         0 reexec/block	        64.00 tx/block	  631989 B/op	    4179 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=0256/serial-8       	       3	    468540 ns/op	       256.0 tx/block	  282040 B/op	    3176 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=0256/parallel-4-8   	       3	   4634475 ns/op	         1.000 conflicts/block	         0 reexec/block	       256.0 tx/block	 2561032 B/op	   16286 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=0256/parallel-8-8   	       3	   4962716 ns/op	         1.000 conflicts/block	         0 reexec/block	       256.0 tx/block	 2561549 B/op	   16293 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=1000/serial-8       	       3	   2674034 ns/op	      1000 tx/block	  930152 B/op	   12359 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=1000/parallel-4-8   	       3	  22457681 ns/op	         1.000 conflicts/block	         0 reexec/block	      1000 tx/block	 9331109 B/op	   62957 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=1000/parallel-8-8   	       3	  23346110 ns/op	         1.000 conflicts/block	         0 reexec/block	      1000 tx/block	 9381477 B/op	   62967 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=5000/serial-8       	       3	  12282493 ns/op	      5000 tx/block	 5225298 B/op	   61750 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=5000/parallel-4-8   	       3	 107845501 ns/op	         1.000 conflicts/block	         0 reexec/block	      5000 tx/block	48663226 B/op	  313639 allocs/op
+BenchmarkBlockSizeMatrix/light-transfers/conflicts=25/block=5000/parallel-8-8   	       3	 104454703 ns/op	         1.000 conflicts/block	         0 reexec/block	      5000 tx/block	48763573 B/op	  313654 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=0064/serial-8         	       3	   4808889 ns/op	        64.00 tx/block	   94640 B/op	    1090 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=0064/parallel-4-8     	       3	   2014232 ns/op	         0 conflicts/block	         0 reexec/block	        64.00 tx/block	  564914 B/op	    4118 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=0064/parallel-8-8     	       3	   1584017 ns/op	         0 conflicts/block	         0 reexec/block	        64.00 tx/block	  565917 B/op	    4127 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=0256/serial-8         	       3	  19535814 ns/op	       256.0 tx/block	  382170 B/op	    4298 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=0256/parallel-4-8     	       3	   9107121 ns/op	         0 conflicts/block	         0 reexec/block	       256.0 tx/block	 2254506 B/op	   16048 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=0256/parallel-8-8     	       3	   9327065 ns/op	         0 conflicts/block	         0 reexec/block	       256.0 tx/block	 2258357 B/op	   16064 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=1000/serial-8         	       3	  76907029 ns/op	      1000 tx/block	 1506341 B/op	   16712 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=1000/parallel-4-8     	       3	  36421859 ns/op	         0 conflicts/block	         0 reexec/block	      1000 tx/block	 8899437 B/op	   62040 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=1000/parallel-8-8     	       3	  36458210 ns/op	         0 conflicts/block	         0 reexec/block	      1000 tx/block	 8900301 B/op	   62048 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=5000/serial-8         	       3	 382751794 ns/op	      5000 tx/block	 7006096 B/op	   83431 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=5000/parallel-4-8     	       3	 164627118 ns/op	         0 conflicts/block	         0 reexec/block	      5000 tx/block	44786674 B/op	  308977 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=00/block=5000/parallel-8-8     	       3	 148299753 ns/op	         0 conflicts/block	         0 reexec/block	      5000 tx/block	44787293 B/op	  308986 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=0064/serial-8         	       3	   5874861 ns/op	        64.00 tx/block	   83728 B/op	    1088 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=0064/parallel-4-8     	       3	   3520100 ns/op	         1.000 conflicts/block	        12.67 reexec/block	        64.00 tx/block	  636661 B/op	    4755 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=0064/parallel-8-8     	       3	   3289623 ns/op	         1.000 conflicts/block	        12.00 reexec/block	        64.00 tx/block	  633306 B/op	    4729 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=0256/serial-8         	       3	  19777105 ns/op	       256.0 tx/block	  332986 B/op	    4296 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=0256/parallel-4-8     	       3	  18250571 ns/op	         1.000 conflicts/block	        61.33 reexec/block	       256.0 tx/block	 2605042 B/op	   19174 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=0256/parallel-8-8     	       3	  18894493 ns/op	         1.000 conflicts/block	        61.33 reexec/block	       256.0 tx/block	 2606178 B/op	   19184 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=1000/serial-8         	       3	  76554713 ns/op	      1000 tx/block	 1326037 B/op	   16707 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=1000/parallel-4-8     	       3	  98200148 ns/op	         1.000 conflicts/block	       246.3 reexec/block	      1000 tx/block	10171376 B/op	   74589 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=1000/parallel-8-8     	       3	  94686547 ns/op	         1.000 conflicts/block	       246.7 reexec/block	      1000 tx/block	10174560 B/op	   74617 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=5000/serial-8         	       3	 384982957 ns/op	      5000 tx/block	 7006096 B/op	   83431 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=5000/parallel-4-8     	       3	1242612505 ns/op	         1.000 conflicts/block	      1246 reexec/block	      5000 tx/block	51153808 B/op	  372483 allocs/op
+BenchmarkBlockSizeMatrix/heavy-compute/conflicts=25/block=5000/parallel-8-8     	       3	1223781058 ns/op	         1.000 conflicts/block	      1246 reexec/block	      5000 tx/block	51314816 B/op	  372518 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	29.303s
