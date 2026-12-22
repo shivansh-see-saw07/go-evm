@@ -30,6 +30,14 @@ The store now indexes keys by transaction, including estimate markers. Retry cle
 
 These are internal 4-worker Block-STM benchmarks with 25% of transactions sharing a storage key, compared across ten samples. The index adds a small allocation cost (about 2–3% more bytes in these cases).
 
+## Comparison with go-ethereum
+
+A scoped synthetic call benchmark now compares the same KECCAK bytecode, call counts, gas limit, input, value, and initial contract code using go-evm's `RunWithState` and official go-ethereum v1.16.9's `runtime.Call`. For 64-loop calls, the measured medians were about 74–75 µs/call for the go-evm frame path and 79–82 µs/call for Geth; for 8-loop calls, about 10.3–10.5 µs and 17.1–17.8 µs respectively. These are public API-path measurements, not a pure interpreter comparison: the wrappers do different setup work, so do not interpret them as a general claim that one EVM is faster.
+
+The comparison found a gas-accounting mismatch: Geth charges 3 more gas per call for expanding fresh memory to 32 bytes; go-evm currently omits that charge. The call benchmark is not a transaction- or block-processor comparison. go-evm's simplified transaction path omits intrinsic transaction gas and fee processing, so its serial and Block-STM block results are reported separately rather than compared with Geth's transaction pipeline.
+
+See [`benchmarks/gethcompare/REPORT.md`](benchmarks/gethcompare/REPORT.md) for methodology, limitations, commands, full tables, and raw results. The isolated harness and repeated samples are in [`benchmarks/gethcompare/`](benchmarks/gethcompare/).
+
 ## Limits
 
-This is a **partial EVM**, not a production-complete Ethereum client. Results come from synthetic internal benchmarks and tests; they have **not been compared with geth** or validated against production transaction traces. Treat performance claims as preliminary and workload-dependent.
+This is a **partial EVM**, not a production-complete Ethereum client. The Geth comparison is a targeted synthetic call benchmark, not a full conformance suite; behavior has not been validated against the complete fork-specific execution fixtures or production transaction traces. Treat performance claims as preliminary and workload-dependent.
