@@ -4,7 +4,7 @@
 
 Stage 2 (switching in the middle of a block) remains deferred. This report compares the existing retry/gas selector (`auto-retry`) with an opt-in timing selector (`auto-timing`), using the same serial and 4-worker parallel implementations.
 
-Benchmarks ran on the Ryzen 7 5800H, Linux/amd64, Go 1.24.6. Workload comparisons used ten samples at 100 ms per sample and `benchstat`; reported matrix numbers are median `ns/block`. Each matrix case runs 8 consecutive blocks. The runtime-storage matrix varies the fraction of transactions writing a shared, runtime-selected slot (0%, 25%, 50%) and block sizes 8, 32, and 64. The near-gate case estimates 50,091 gas/block. Auto benchmarks pass a nil logger.
+Benchmarks ran on the Ryzen 7 5800H, Linux/amd64, Go 1.24.6. The corrected matrix, workload, and near-gate runs used ten samples at 100 ms per sample; tables report median `µs/block`. Every matrix operation executes 8 consecutive blocks, with the listed transaction count in each block. State creation and seeding are performed with the benchmark timer stopped for every operation. The runtime-storage matrix varies the fraction of transactions writing a shared, runtime-selected slot (0%, 25%, 50%) and block sizes 8, 32, and 64. The near-gate case estimates 50,091 gas/block. Auto benchmarks pass a nil logger.
 
 ## Timing policy
 
@@ -19,40 +19,40 @@ Selection is a pure function of supplied stats. Clock measurements occur outside
 
 ## Runtime-selected storage conflict matrix
 
-`serial-mode` is the comparable serial baseline for auto modes because it uses the same block-level snapshot/result path. Times are `ns/block`.
+Each `ns/op` from `go test` is for the full 8-block operation; the table below uses the benchmark's custom `ns/block` metric converted to microseconds. A row such as 25% / 64 means 64 transactions in each block, 8 blocks per operation, and 16 transactions per block selecting the same slot. `serial-mode` is the comparable serial baseline for auto modes because it uses the same block-level snapshot/result path.
 
-| Shared-slot txs | Block | Serial mode | Parallel (4) | Auto retry | Auto timing |
-|---:|---:|---:|---:|---:|---:|
-| 0% | 8 | 177,900 | 2,048,000 | 2,072,000 | 199,000 |
-| 25% | 8 | 178,200 | 2,036,000 | 2,087,000 | 193,300 |
-| 50% | 8 | 177,900 | 2,048,000 | 369,300 | 195,400 |
-| 0% | 32 | 710,000 | 5,375,000 | 5,580,000 | 789,900 |
-| 25% | 32 | 699,800 | 5,914,000 | 5,904,000 | 780,800 |
-| 50% | 32 | 713,300 | 7,260,000 | 781,500 | 782,800 |
-| 0% | 64 | 1,467,000 | 10,250,000 | 10,200,000 | 1,652,000 |
-| 25% | 64 | 1,427,000 | 12,320,000 | 1,523,000 | 1,645,000 |
-| 50% | 64 | 1,420,000 | 15,770,000 | 1,582,000 | 1,715,000 |
+The previous report's matrix values mistakenly used operation-scale `ns/op` while labeling them `ns/block`. For example, the saved raw serial sample was `1,476,093 ns/op` and `184,510 ns/block`: divide the operation time by 8. The earlier reported `1,427,000 ns/block` was therefore not the serial per-block time. The corrected table uses the `ns/block` metric and excludes fixture setup. The separate zero-conflict benchmark is one 64-transaction block with unique slots, not this 8-block, 25%-conflict workload.
 
-Timing selection prevents the retry policy's severe regression on independent/light storage: the 0% and 25% cases no longer pay the sustained-parallel cost. Timing auto is 8–21% slower than serial-mode in this matrix, mostly due to periodic parallel probes; it is not yet within the desired 10% everywhere. It is within 10% in the three block-size-8 cases and in the 50%/32 case. The 50%/64 case remains about 21% slower than serial-mode.
+| Shared-slot txs | Tx/block | Plain serial | Serial mode | Parallel (4) | Auto retry | Retry Δ vs plain / mode | Auto timing | Timing Δ vs plain / mode |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0% | 8 | 21.108 | 20.895 | 250.349 | 253.370 | +1100.3% / +1112.6% | 23.367 | +10.7% / +11.8% |
+| 25% | 8 | 20.519 | 20.462 | 252.041 | 254.697 | +1141.3% / +1144.7% | 22.927 | +11.7% / +12.0% |
+| 50% | 8 | 20.230 | 20.796 | 258.274 | 42.642 | +110.8% / +105.0% | 22.625 | +11.8% / +8.8% |
+| 0% | 32 | 79.151 | 78.603 | 615.918 | 653.221 | +725.3% / +731.0% | 84.908 | +7.3% / +8.0% |
+| 25% | 32 | 80.293 | 77.789 | 712.165 | 696.016 | +766.8% / +794.7% | 88.201 | +9.8% / +13.4% |
+| 50% | 32 | 79.748 | 76.596 | 862.845 | 85.475 | +7.2% / +11.6% | 85.954 | +7.8% / +12.2% |
+| 0% | 64 | 161.570 | 164.401 | 1,192.658 | 1,290.302 | +698.6% / +684.8% | 180.010 | +11.4% / +9.5% |
+| 25% | 64 | 165.184 | 159.298 | 1,513.824 | 171.250 | +3.7% / +7.5% | 181.589 | +9.9% / +14.0% |
+| 50% | 64 | 162.226 | 155.414 | 1,965.120 | 171.726 | +5.9% / +10.5% | 185.201 | +14.2% / +19.2% |
 
-The retry policy is up to roughly 12x slower than serial-mode for 0–25% shared-slot blocks of size 8, and roughly 8–9x slower for several size-32 cases. This confirms that a low retry count is not a reliable indicator of whether parallel execution pays off.
+All time columns are `µs/block`; deltas compare each auto policy against plain serial and serial mode respectively. On this corrected run, timing auto exceeds 10% versus serial mode in six of nine matrix cases, with the largest gap at 50% / 64 (+19.2%). Retry auto still selects a costly parallel gear on low-conflict small blocks: it is more than 7x slower than serial in the 0% and 25% size-32 cases and about 11x slower for size 8. The 25% / 64 retry-auto result is close to serial because this policy mostly stays serial there.
 
 ## Other workloads
 
-Median `ns/block` from the same ten-sample benchmark run:
+Median `µs/block` from the corrected ten-sample runs:
 
-| Workload | Serial mode | Parallel (4) | Auto retry | Auto timing |
-|---|---:|---:|---:|---:|
-| Light independent transfers | 67,720 | 694,800 | 71,150 | 75,430 |
-| Heavy independent compute | 2,426,000 | 1,162,000 | 1,179,000 | 1,207,000 |
-| Hot sender | 30,680 | 295,900 | 31,340 | 32,750 |
-| Contended storage | 176,800 | 2,301,000 | 189,500 | 208,300 |
-| Alternating light/heavy blocks | 1,269,000 | 954,300 | 652,000 | 1,107,000 |
-| Near 50,000-gas gate | 735,900 | 520,000 | 504,700 | 547,300 |
+| Workload | Plain serial | Serial mode | Parallel (4) | Auto retry | Auto timing |
+|---|---:|---:|---:|---:|---:|
+| Light independent transfers | 59.403 | 56.974 | 654.933 | 58.084 | 64.704 |
+| Heavy independent compute | 2,413.816 | 2,404.164 | 1,119.106 | 1,154.091 | 1,178.189 |
+| Hot sender | 29.577 | 29.225 | 293.493 | 29.974 | 32.224 |
+| Contended storage | 156.816 | 152.106 | 2,284.818 | 169.173 | 188.130 |
+| Alternating light/heavy blocks | 1,264.702 | 1,255.321 | 917.162 | 626.437 | 1,054.410 |
+| Near 50,000-gas gate | 722.610 | 739.985 | 500.765 | 505.612 | 538.425 |
 
-Timing auto avoids the large parallel regressions on hot sender and contended storage, but periodic probes make it slower than auto retry there. It also lags the retry selector substantially on alternating workloads: a single per-mode average is stale when the workload changes frequently. On heavy independent blocks timing auto is about 4% slower than the faster mode; near the gate it is about 5% slower than parallel.
+Timing auto is about 13.6% slower than serial mode on light transfers, 10.3% slower on hot sender, and 23.7% slower on contended storage. It remains within about 5.3% of the faster mode on heavy independent compute and 7.5% near the gate. It is about 15.0% slower than parallel on alternating light/heavy blocks; a single per-mode average is stale when the workload changes frequently. Retry auto remains close to the serial modes on light transfers and hot sender, but its matrix behavior still suffers when it selects sustained parallel execution for light blocks.
 
-For light transfers, timing auto records the 21,000 intrinsic baseline and stays close to serial mode. It does not treat zero execution gas as “no timing data.”
+For light transfers, timing auto still records the 21,000 intrinsic baseline rather than treating zero execution gas as “no timing data.”
 
 ## Recovery after contention
 
@@ -67,7 +67,7 @@ The timing recovery result is fast, but should be read as a fixture-specific res
 - `go vet ./...`: passed.
 - `go test ./internal/blockstm -run '^$' -fuzz '^FuzzExecuteBlockMatchesSerialExecution$' -fuzztime=10m -parallel=4`: passed, 567,294 executions. The differential fuzzer compares both auto policies' transaction results and final state against serial execution.
 
-Raw ten-sample benchmark output is in the local `gear-stage1-timing-bench.txt`; recovery output is in `gear-stage1-timing-recovery.txt`; fuzz output is in `gear-stage1-timing-fuzz.txt`. These generated logs are not included in the commit.
+Raw corrected ten-sample benchmark output is in local `gear-stage1-timing-matrix-setup-excluded.txt`, `gear-stage1-timing-workloads-setup-excluded.txt`, and `gear-stage1-timing-near-threshold-setup-excluded.txt`. The earlier `gear-stage1-timing-matrix-serialmode.txt` is retained as the pre-correction run and includes setup in its timed work. Recovery output is in `gear-stage1-timing-recovery.txt`; fuzz output is in `gear-stage1-timing-fuzz.txt`. Generated logs are not included in the commit.
 
 ## Recommendation
 

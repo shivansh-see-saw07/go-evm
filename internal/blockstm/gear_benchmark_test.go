@@ -284,6 +284,9 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 	}
 	b.ResetTimer()
 	for iteration := 0; iteration < b.N; iteration++ {
+		// Build a fresh fixture for every operation, but exclude construction and
+		// seeding so each measured block sequence starts from the same state.
+		b.StopTimer()
 		state := storage.NewMemoryState()
 		if len(workload.code) > 0 {
 			if err := state.SetCode(workload.contract, workload.code); err != nil {
@@ -303,6 +306,7 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 				}
 			}
 		}
+		b.StartTimer()
 
 		parallelBefore := 0
 		if gear != nil {
@@ -343,6 +347,8 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 		}
 	}
 	if b.N > 0 {
+		// ns/op and allocation metrics remain per full workload sequence;
+		// normalize elapsed time only for the per-block metric.
 		blocksPerRun := float64(len(workload.blocks))
 		b.ReportMetric(float64(selectedParallel)/float64(b.N), "parallel-blocks/op")
 		b.ReportMetric(float64(reexecutions)/float64(b.N)/blocksPerRun, "reexec/block")
@@ -428,6 +434,7 @@ func runGearRecoverySequence(b *testing.B, interval, maxInterval int, backoff Pr
 	return 0, 0
 }
 
+// blockSize is transactions per block; blockCount is blocks per benchmark operation.
 func makeRuntimeConflictWorkload(blockSize, conflictPercent, blockCount int) gearBenchmarkWorkload {
 	contract := storage.Address{19: 231}
 	workload := gearBenchmarkWorkload{
