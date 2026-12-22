@@ -1,0 +1,606 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51296	     23071 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51354	     23144 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   49843	     23148 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   50756	     22906 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51219	     22815 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   50548	     22751 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51613	     22975 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51654	     22759 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51498	     22837 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/serial-8         	   51182	     22667 ns/op	       664.0 gas/block	    7736 B/op	     132 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6625	    173280 ns/op	       664.0 gas/block	         0 reexec/block	   52618 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6181	    173748 ns/op	       664.0 gas/block	         0 reexec/block	   52617 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    5925	    176461 ns/op	       664.0 gas/block	         0 reexec/block	   52617 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    5737	    175546 ns/op	       664.0 gas/block	         0 reexec/block	   52616 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6820	    174319 ns/op	       664.0 gas/block	         0 reexec/block	   52617 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6462	    174258 ns/op	       664.0 gas/block	         0 reexec/block	   52616 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6895	    173404 ns/op	       664.0 gas/block	         0 reexec/block	   52617 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6801	    174021 ns/op	       664.0 gas/block	         0 reexec/block	   52616 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    6891	    172316 ns/op	       664.0 gas/block	         0 reexec/block	   52616 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-1-workers-8         	    5811	    174987 ns/op	       664.0 gas/block	         0 reexec/block	   52616 B/op	     429 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6428	    166237 ns/op	       664.0 gas/block	         0 reexec/block	   52753 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    7312	    162501 ns/op	       664.0 gas/block	         0 reexec/block	   52753 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    7333	    161946 ns/op	       664.0 gas/block	         0 reexec/block	   52753 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6883	    166519 ns/op	       664.0 gas/block	         0 reexec/block	   52752 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6319	    163267 ns/op	       664.0 gas/block	         0 reexec/block	   52753 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6243	    165230 ns/op	       664.0 gas/block	         0 reexec/block	   52752 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    7155	    161515 ns/op	       664.0 gas/block	         0 reexec/block	   52752 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6937	    162729 ns/op	       664.0 gas/block	         0 reexec/block	   52753 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6450	    163769 ns/op	       664.0 gas/block	         0 reexec/block	   52752 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-2-workers-8         	    6644	    161708 ns/op	       664.0 gas/block	         0 reexec/block	   52752 B/op	     431 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6216	    173659 ns/op	       664.0 gas/block	         0 reexec/block	   53026 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6109	    173813 ns/op	       664.0 gas/block	         0 reexec/block	   53025 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    8202	    171312 ns/op	       664.0 gas/block	         0 reexec/block	   53025 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    5820	    172835 ns/op	       664.0 gas/block	         0 reexec/block	   53026 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6938	    168931 ns/op	       664.0 gas/block	         0 reexec/block	   53024 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6664	    174734 ns/op	       664.0 gas/block	         0 reexec/block	   53025 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6843	    174982 ns/op	       664.0 gas/block	         0 reexec/block	   53024 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6511	    171970 ns/op	       664.0 gas/block	         0 reexec/block	   53024 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    7117	    171507 ns/op	       664.0 gas/block	         0 reexec/block	   53024 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-4-workers-8         	    6050	    178319 ns/op	       664.0 gas/block	         0 reexec/block	   53024 B/op	     435 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6084	    175718 ns/op	       664.0 gas/block	         0 reexec/block	   53570 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6322	    179749 ns/op	       664.0 gas/block	         0 reexec/block	   53569 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6975	    177770 ns/op	       664.0 gas/block	         0 reexec/block	   53569 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6298	    177935 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6499	    176488 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6484	    179598 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6075	    176522 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    5704	    178673 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6900	    176626 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=008/blockstm-8-workers-8         	    6381	    177625 ns/op	       664.0 gas/block	         0 reexec/block	   53568 B/op	     443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12668	     94444 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12690	     94441 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12686	     94148 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12597	     94449 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12736	     94722 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12456	     95662 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12660	     94384 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12678	     94434 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12615	     94398 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/serial-8                     	   12697	     94139 ns/op	      2656 gas/block	   31456 B/op	     499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2142	    513638 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2253	    517561 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2180	    515708 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2218	    514556 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2240	    515587 ns/op	      2656 gas/block	         0 reexec/block	  208688 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2228	    514533 ns/op	      2656 gas/block	         0 reexec/block	  208688 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2151	    515203 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2167	    514943 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2228	    515736 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-1-workers-8         	    2274	    516057 ns/op	      2656 gas/block	         0 reexec/block	  208689 B/op	    1593 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2804	    420997 ns/op	      2656 gas/block	         0 reexec/block	  208827 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2653	    414645 ns/op	      2656 gas/block	         0 reexec/block	  208827 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2662	    419834 ns/op	      2656 gas/block	         0 reexec/block	  208826 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2874	    422160 ns/op	      2656 gas/block	         0 reexec/block	  208826 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2770	    416436 ns/op	      2656 gas/block	         0 reexec/block	  208826 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2852	    417825 ns/op	      2656 gas/block	         0 reexec/block	  208827 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2803	    416467 ns/op	      2656 gas/block	         0 reexec/block	  208825 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2931	    420420 ns/op	      2656 gas/block	         0 reexec/block	  208826 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2832	    421349 ns/op	      2656 gas/block	         0 reexec/block	  208828 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-2-workers-8         	    2839	    419118 ns/op	      2656 gas/block	         0 reexec/block	  208826 B/op	    1595 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2508	    457369 ns/op	      2656 gas/block	         0 reexec/block	  209098 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2587	    457902 ns/op	      2656 gas/block	         0 reexec/block	  209099 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2696	    457789 ns/op	      2656 gas/block	         0 reexec/block	  209101 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2518	    457944 ns/op	      2656 gas/block	         0 reexec/block	  209099 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2708	    457687 ns/op	      2656 gas/block	         0 reexec/block	  209100 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2430	    454698 ns/op	      2656 gas/block	         0 reexec/block	  209102 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2577	    455218 ns/op	      2656 gas/block	         0 reexec/block	  209100 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2532	    458740 ns/op	      2656 gas/block	         0 reexec/block	  209101 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2745	    460365 ns/op	      2656 gas/block	         0 reexec/block	  209100 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-4-workers-8         	    2611	    456197 ns/op	      2656 gas/block	         0 reexec/block	  209100 B/op	    1599 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2524	    470841 ns/op	      2656 gas/block	         0 reexec/block	  209645 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2595	    470264 ns/op	      2656 gas/block	         0 reexec/block	  209644 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2601	    472527 ns/op	      2656 gas/block	         0 reexec/block	  209643 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2503	    473275 ns/op	      2656 gas/block	         0 reexec/block	  209644 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2428	    468866 ns/op	      2656 gas/block	         0 reexec/block	  209642 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2541	    475048 ns/op	      2656 gas/block	         0 reexec/block	  209646 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2535	    473985 ns/op	      2656 gas/block	         0 reexec/block	  209645 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2666	    471039 ns/op	      2656 gas/block	         0 reexec/block	  209644 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2506	    478342 ns/op	      2656 gas/block	         0 reexec/block	  209646 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=032/blockstm-8-workers-8         	    2522	    474303 ns/op	      2656 gas/block	         0 reexec/block	  209642 B/op	    1607 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    5407	    192706 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    6060	    192013 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    5964	    189133 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    5827	    193163 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    5798	    195106 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    6139	    193515 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    5452	    194587 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    6424	    189326 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    6033	    191335 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/serial-8                     	    5821	    193703 ns/op	      5312 gas/block	   62464 B/op	     981 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1258	    910117 ns/op	      5312 gas/block	         0 reexec/block	  407170 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1266	    919720 ns/op	      5312 gas/block	         0 reexec/block	  407172 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1272	    906463 ns/op	      5312 gas/block	         0 reexec/block	  407170 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1293	    911101 ns/op	      5312 gas/block	         0 reexec/block	  407169 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1285	    904525 ns/op	      5312 gas/block	         0 reexec/block	  407170 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1292	    913708 ns/op	      5312 gas/block	         0 reexec/block	  407171 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1245	    914281 ns/op	      5312 gas/block	         0 reexec/block	  407170 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1272	    908899 ns/op	      5312 gas/block	         0 reexec/block	  407171 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1324	    918913 ns/op	      5312 gas/block	         0 reexec/block	  407171 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-1-workers-8         	    1321	    902297 ns/op	      5312 gas/block	         0 reexec/block	  407172 B/op	    3106 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1665	    744928 ns/op	      5312 gas/block	         0 reexec/block	  407312 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1642	    738115 ns/op	      5312 gas/block	         0 reexec/block	  407309 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1624	    744241 ns/op	      5312 gas/block	         0 reexec/block	  407310 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1665	    732906 ns/op	      5312 gas/block	         0 reexec/block	  407313 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1536	    743688 ns/op	      5312 gas/block	         0 reexec/block	  407312 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1630	    733878 ns/op	      5312 gas/block	         0 reexec/block	  407313 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1586	    747323 ns/op	      5312 gas/block	         0 reexec/block	  407314 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1645	    734267 ns/op	      5312 gas/block	         0 reexec/block	  407313 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1599	    733800 ns/op	      5312 gas/block	         0 reexec/block	  407313 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-2-workers-8         	    1659	    741556 ns/op	      5312 gas/block	         0 reexec/block	  407314 B/op	    3108 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1516	    792458 ns/op	      5312 gas/block	         0 reexec/block	  407587 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1564	    784819 ns/op	      5312 gas/block	         0 reexec/block	  407590 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1539	    787044 ns/op	      5312 gas/block	         0 reexec/block	  407588 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1466	    789745 ns/op	      5312 gas/block	         0 reexec/block	  407590 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1568	    787049 ns/op	      5312 gas/block	         0 reexec/block	  407586 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1602	    791805 ns/op	      5312 gas/block	         0 reexec/block	  407593 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1526	    780520 ns/op	      5312 gas/block	         0 reexec/block	  407587 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1562	    791031 ns/op	      5312 gas/block	         0 reexec/block	  407587 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1453	    774827 ns/op	      5312 gas/block	         0 reexec/block	  407590 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-4-workers-8         	    1528	    786833 ns/op	      5312 gas/block	         0 reexec/block	  407583 B/op	    3112 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1407	    826807 ns/op	      5312 gas/block	         0 reexec/block	  408129 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1326	    825785 ns/op	      5312 gas/block	         0 reexec/block	  408131 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1424	    827754 ns/op	      5312 gas/block	         0 reexec/block	  408130 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1428	    841317 ns/op	      5312 gas/block	         0 reexec/block	  408132 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1375	    834588 ns/op	      5312 gas/block	         0 reexec/block	  408132 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1483	    876891 ns/op	      5312 gas/block	         0 reexec/block	  408133 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1356	    845579 ns/op	      5312 gas/block	         0 reexec/block	  408135 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1406	    853628 ns/op	      5312 gas/block	         0 reexec/block	  408134 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1377	    843787 ns/op	      5312 gas/block	         0 reexec/block	  408132 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=001/block=064/blockstm-8-workers-8         	    1414	    834620 ns/op	      5312 gas/block	         0 reexec/block	  408135 B/op	    3120 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13206	     89634 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13141	     90189 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13220	     90374 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13233	     89837 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13204	     90752 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13219	     90023 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13303	     90175 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13221	     90273 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13350	     89709 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/serial-8                     	   13287	     89640 ns/op	      5032 gas/block	   11320 B/op	     244 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4764	    250616 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4782	    249287 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4141	    251734 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4018	    255320 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4226	    252798 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4396	    252608 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4767	    248673 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4738	    252526 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    4434	    250772 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-1-workers-8         	    3955	    253429 ns/op	      5032 gas/block	         0 reexec/block	   56200 B/op	     541 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5007	    221195 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    4854	    221517 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5325	    219405 ns/op	      5032 gas/block	         0 reexec/block	   56337 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5312	    220539 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5316	    220734 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5247	    219447 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    4588	    219748 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5176	    218081 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    4980	    219231 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-2-workers-8         	    5277	    219855 ns/op	      5032 gas/block	         0 reexec/block	   56336 B/op	     543 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    5416	    228070 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4710	    225861 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4984	    291022 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    5083	    233595 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4717	    249185 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4718	    262854 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4714	    256371 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4594	    248248 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    4797	    232567 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-4-workers-8         	    5109	    230685 ns/op	      5032 gas/block	         0 reexec/block	   56608 B/op	     547 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4863	    232046 ns/op	      5032 gas/block	         0 reexec/block	   57153 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4686	    236086 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4616	    238262 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4702	    235718 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4654	    235698 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    5197	    229993 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4845	    232673 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    5038	    229141 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    4857	    231092 ns/op	      5032 gas/block	         0 reexec/block	   57152 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=008/blockstm-8-workers-8         	    5104	    237130 ns/op	      5032 gas/block	         0 reexec/block	   57153 B/op	     555 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2997	    361877 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2980	    362321 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    3140	    361644 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2958	    361974 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    3045	    365205 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2953	    363217 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2992	    358211 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    3094	    359674 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2964	    359865 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/serial-8                     	    2931	    365601 ns/op	     20128 gas/block	   45792 B/op	     947 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1474	    786964 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1420	    792939 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1459	    785720 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1500	    783808 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1477	    793945 ns/op	     20128 gas/block	         0 reexec/block	  223024 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1467	    792379 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1509	    790361 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1472	    790751 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1494	    787682 ns/op	     20128 gas/block	         0 reexec/block	  223024 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-1-workers-8         	    1497	    786245 ns/op	     20128 gas/block	         0 reexec/block	  223025 B/op	    2041 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2038	    567401 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2074	    560690 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2066	    566591 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2096	    567025 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2158	    562467 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    1987	    565181 ns/op	     20128 gas/block	         0 reexec/block	  223162 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2101	    569975 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2073	    565645 ns/op	     20128 gas/block	         0 reexec/block	  223163 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2088	    565840 ns/op	     20128 gas/block	         0 reexec/block	  223164 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-2-workers-8         	    2085	    565962 ns/op	     20128 gas/block	         0 reexec/block	  223164 B/op	    2043 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2041	    548557 ns/op	     20128 gas/block	         0 reexec/block	  223437 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2155	    553532 ns/op	     20128 gas/block	         0 reexec/block	  223434 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2130	    560299 ns/op	     20128 gas/block	         0 reexec/block	  223435 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2103	    557940 ns/op	     20128 gas/block	         0 reexec/block	  223435 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2187	    556410 ns/op	     20128 gas/block	         0 reexec/block	  223437 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2251	    553305 ns/op	     20128 gas/block	         0 reexec/block	  223437 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2250	    553734 ns/op	     20128 gas/block	         0 reexec/block	  223437 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2158	    551194 ns/op	     20128 gas/block	         0 reexec/block	  223436 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2239	    559284 ns/op	     20128 gas/block	         0 reexec/block	  223436 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-4-workers-8         	    2148	    552259 ns/op	     20128 gas/block	         0 reexec/block	  223438 B/op	    2047 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2109	    591191 ns/op	     20128 gas/block	         0 reexec/block	  223979 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2046	    605264 ns/op	     20128 gas/block	         0 reexec/block	  223979 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2061	    595709 ns/op	     20128 gas/block	         0 reexec/block	  223979 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2073	    608766 ns/op	     20128 gas/block	         0 reexec/block	  223980 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2071	    595393 ns/op	     20128 gas/block	         0 reexec/block	  223982 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2006	    588488 ns/op	     20128 gas/block	         0 reexec/block	  223980 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2022	    589696 ns/op	     20128 gas/block	         0 reexec/block	  223983 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2031	    593441 ns/op	     20128 gas/block	         0 reexec/block	  223982 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    1996	    592466 ns/op	     20128 gas/block	         0 reexec/block	  223981 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=032/blockstm-8-workers-8         	    2046	    590181 ns/op	     20128 gas/block	         0 reexec/block	  223981 B/op	    2055 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1591	    726889 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1592	    716708 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1560	    716350 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1568	    715479 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1594	    721263 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1579	    717207 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1608	    716660 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1638	    717115 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1599	    717455 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/serial-8                     	    1591	    721056 ns/op	     40256 gas/block	   91136 B/op	    1877 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     814	   1444252 ns/op	     40256 gas/block	         0 reexec/block	  435841 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     824	   1438510 ns/op	     40256 gas/block	         0 reexec/block	  435841 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     806	   1444181 ns/op	     40256 gas/block	         0 reexec/block	  435842 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     808	   1437977 ns/op	     40256 gas/block	         0 reexec/block	  435842 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     820	   1451096 ns/op	     40256 gas/block	         0 reexec/block	  435841 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     799	   1432611 ns/op	     40256 gas/block	         0 reexec/block	  435842 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     817	   1441254 ns/op	     40256 gas/block	         0 reexec/block	  435841 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     817	   1439249 ns/op	     40256 gas/block	         0 reexec/block	  435842 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     812	   1447820 ns/op	     40256 gas/block	         0 reexec/block	  435841 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-1-workers-8         	     828	   1445650 ns/op	     40256 gas/block	         0 reexec/block	  435841 B/op	    4002 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1197	   1008483 ns/op	     40256 gas/block	         0 reexec/block	  435984 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1202	   1054053 ns/op	     40256 gas/block	         0 reexec/block	  435982 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1165	   1017673 ns/op	     40256 gas/block	         0 reexec/block	  435984 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1186	   1011128 ns/op	     40256 gas/block	         0 reexec/block	  435979 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1152	   1006386 ns/op	     40256 gas/block	         0 reexec/block	  435978 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1170	   1006161 ns/op	     40256 gas/block	         0 reexec/block	  435982 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1200	   1001356 ns/op	     40256 gas/block	         0 reexec/block	  435979 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1164	   1007340 ns/op	     40256 gas/block	         0 reexec/block	  435980 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1215	   1011471 ns/op	     40256 gas/block	         0 reexec/block	  435980 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-2-workers-8         	    1182	   1017998 ns/op	     40256 gas/block	         0 reexec/block	  435979 B/op	    4004 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1300	    962308 ns/op	     40256 gas/block	         0 reexec/block	  436259 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1275	    955501 ns/op	     40256 gas/block	         0 reexec/block	  436262 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1250	    957183 ns/op	     40256 gas/block	         0 reexec/block	  436260 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1274	    986077 ns/op	     40256 gas/block	         0 reexec/block	  436261 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1137	   1193730 ns/op	     40256 gas/block	         0 reexec/block	  436260 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1011	   1109682 ns/op	     40256 gas/block	         0 reexec/block	  436261 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1039	    976592 ns/op	     40256 gas/block	         0 reexec/block	  436259 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1150	    981313 ns/op	     40256 gas/block	         0 reexec/block	  436260 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1077	    960178 ns/op	     40256 gas/block	         0 reexec/block	  436261 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-4-workers-8         	    1160	    949873 ns/op	     40256 gas/block	         0 reexec/block	  436261 B/op	    4008 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1234	   1033551 ns/op	     40256 gas/block	         0 reexec/block	  436804 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1210	   1062341 ns/op	     40256 gas/block	         0 reexec/block	  436803 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	     982	   1018349 ns/op	     40256 gas/block	         0 reexec/block	  436809 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1231	   1030940 ns/op	     40256 gas/block	         0 reexec/block	  436805 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1090	   1038899 ns/op	     40256 gas/block	         0 reexec/block	  436806 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1116	   1042003 ns/op	     40256 gas/block	         0 reexec/block	  436806 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1252	   1036874 ns/op	     40256 gas/block	         0 reexec/block	  436809 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1153	   1039797 ns/op	     40256 gas/block	         0 reexec/block	  436804 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1150	   1078186 ns/op	     40256 gas/block	         0 reexec/block	  436806 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=008/block=064/blockstm-8-workers-8         	    1219	   1052204 ns/op	     40256 gas/block	         0 reexec/block	  436810 B/op	    4016 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1831	    616744 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1831	    613311 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1822	    610082 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1710	    612996 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1820	    609193 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1800	    614404 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1778	    613187 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1854	    624629 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1851	    623708 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/serial-8                     	    1825	    612573 ns/op	     39976 gas/block	   39992 B/op	    1140 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1447	    782220 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1413	    781053 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1464	    778690 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1430	    793078 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1462	    782562 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1456	    786174 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1471	    785867 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1496	    785034 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1430	    784371 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-1-workers-8         	    1485	    785284 ns/op	     39976 gas/block	         0 reexec/block	   84872 B/op	    1437 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2188	    520396 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2190	    526693 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2121	    520520 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2280	    521868 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2244	    524716 ns/op	     39976 gas/block	         0 reexec/block	   85009 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2271	    524011 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2290	    521709 ns/op	     39976 gas/block	         0 reexec/block	   85009 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2226	    524041 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2179	    523582 ns/op	     39976 gas/block	         0 reexec/block	   85008 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-2-workers-8         	    2154	    525399 ns/op	     39976 gas/block	         0 reexec/block	   85009 B/op	    1439 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2628	    462408 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2692	    463327 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2583	    461078 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2605	    464912 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2649	    462574 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2576	    470989 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2482	    471261 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2253	    473314 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2564	    465755 ns/op	     39976 gas/block	         0 reexec/block	   85280 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-4-workers-8         	    2704	    475431 ns/op	     39976 gas/block	         0 reexec/block	   85281 B/op	    1443 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2569	    477589 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2611	    472167 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2520	    487253 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2578	    472395 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2484	    473615 ns/op	     39976 gas/block	         0 reexec/block	   85826 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2566	    486386 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2491	    490262 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2446	    493256 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2475	    501028 ns/op	     39976 gas/block	         0 reexec/block	   85825 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=008/blockstm-8-workers-8         	    2458	    508083 ns/op	     39976 gas/block	         0 reexec/block	   85826 B/op	    1451 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     464	   2467607 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     465	   2462073 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     477	   2456440 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     480	   2505997 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     448	   2483301 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     469	   2465138 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     482	   2445037 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     483	   2535073 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     456	   2532244 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/serial-8                     	     458	   2454579 ns/op	    159904 gas/block	  160480 B/op	    4531 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     403	   2923216 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     404	   2921838 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     394	   2969636 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     408	   2921327 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     405	   2923495 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     408	   2907969 ns/op	    159904 gas/block	         0 reexec/block	  337712 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     408	   2917990 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     403	   2936812 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     403	   2899836 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-1-workers-8         	     400	   2920942 ns/op	    159904 gas/block	         0 reexec/block	  337713 B/op	    5625 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     691	   1714274 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     650	   1698442 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     667	   1744126 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     667	   1720879 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     602	   1719497 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     612	   1709929 ns/op	    159904 gas/block	         0 reexec/block	  337849 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     694	   1684483 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     698	   1686507 ns/op	    159904 gas/block	         0 reexec/block	  337851 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     687	   1682500 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-2-workers-8         	     691	   1683659 ns/op	    159904 gas/block	         0 reexec/block	  337850 B/op	    5627 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	     969	   1185824 ns/op	    159904 gas/block	         0 reexec/block	  338125 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	    1011	   1198336 ns/op	    159904 gas/block	         0 reexec/block	  338123 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	     990	   1191360 ns/op	    159904 gas/block	         0 reexec/block	  338123 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	     988	   1174125 ns/op	    159904 gas/block	         0 reexec/block	  338123 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	    1009	   1187129 ns/op	    159904 gas/block	         0 reexec/block	  338124 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	     993	   1172016 ns/op	    159904 gas/block	         0 reexec/block	  338126 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	    1018	   1198717 ns/op	    159904 gas/block	         0 reexec/block	  338125 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	     998	   1197625 ns/op	    159904 gas/block	         0 reexec/block	  338127 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	     988	   1183176 ns/op	    159904 gas/block	         0 reexec/block	  338125 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-4-workers-8         	    1023	   1181920 ns/op	    159904 gas/block	         0 reexec/block	  338125 B/op	    5631 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	    1030	   1176160 ns/op	    159904 gas/block	         0 reexec/block	  338674 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	    1058	   1235756 ns/op	    159904 gas/block	         0 reexec/block	  338673 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	    1000	   1260407 ns/op	    159904 gas/block	         0 reexec/block	  338677 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	     956	   1313369 ns/op	    159904 gas/block	         0 reexec/block	  338673 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	     783	   1357160 ns/op	    159904 gas/block	         0 reexec/block	  338672 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	     902	   1206651 ns/op	    159904 gas/block	         0 reexec/block	  338674 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	     963	   1183190 ns/op	    159904 gas/block	         0 reexec/block	  338674 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	     973	   1211962 ns/op	    159904 gas/block	         0 reexec/block	  338674 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	    1020	   1187252 ns/op	    159904 gas/block	         0 reexec/block	  338675 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=032/blockstm-8-workers-8         	    1022	   1178065 ns/op	    159904 gas/block	         0 reexec/block	  338676 B/op	    5639 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     243	   4934493 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     241	   4878465 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     242	   4923007 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     242	   4888774 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     237	   4910041 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     238	   4893763 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     243	   4938356 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     242	   4914424 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     238	   4900323 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/serial-8                     	     242	   4958065 ns/op	    319808 gas/block	  320512 B/op	    9045 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     205	   5834214 ns/op	    319808 gas/block	         0 reexec/block	  665219 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     202	   5716616 ns/op	    319808 gas/block	         0 reexec/block	  665218 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     205	   5716738 ns/op	    319808 gas/block	         0 reexec/block	  665219 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     208	   5670662 ns/op	    319808 gas/block	         0 reexec/block	  665220 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     208	   5710876 ns/op	    319808 gas/block	         0 reexec/block	  665217 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     207	   5697355 ns/op	    319808 gas/block	         0 reexec/block	  665220 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     207	   5689538 ns/op	    319808 gas/block	         0 reexec/block	  665219 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     207	   5694679 ns/op	    319808 gas/block	         0 reexec/block	  665222 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     210	   5696199 ns/op	    319808 gas/block	         0 reexec/block	  665219 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-1-workers-8         	     208	   5671024 ns/op	    319808 gas/block	         0 reexec/block	  665218 B/op	   11170 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     370	   3200545 ns/op	    319808 gas/block	         0 reexec/block	  665356 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     357	   3208117 ns/op	    319808 gas/block	         0 reexec/block	  665356 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     361	   3226928 ns/op	    319808 gas/block	         0 reexec/block	  665356 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     357	   3224258 ns/op	    319808 gas/block	         0 reexec/block	  665357 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     373	   3270940 ns/op	    319808 gas/block	         0 reexec/block	  665357 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     356	   3278356 ns/op	    319808 gas/block	         0 reexec/block	  665356 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     361	   3306557 ns/op	    319808 gas/block	         0 reexec/block	  665357 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     339	   3382198 ns/op	    319808 gas/block	         0 reexec/block	  665356 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     358	   3225762 ns/op	    319808 gas/block	         0 reexec/block	  665357 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-2-workers-8         	     367	   3197767 ns/op	    319808 gas/block	         0 reexec/block	  665357 B/op	   11172 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     535	   2147294 ns/op	    319808 gas/block	         0 reexec/block	  665633 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     528	   2146471 ns/op	    319808 gas/block	         0 reexec/block	  665634 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     524	   2143955 ns/op	    319808 gas/block	         0 reexec/block	  665638 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     518	   2177721 ns/op	    319808 gas/block	         0 reexec/block	  665634 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     517	   2176395 ns/op	    319808 gas/block	         0 reexec/block	  665636 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     534	   2228869 ns/op	    319808 gas/block	         0 reexec/block	  665637 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     487	   2187701 ns/op	    319808 gas/block	         0 reexec/block	  665633 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     542	   2130382 ns/op	    319808 gas/block	         0 reexec/block	  665636 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     535	   2161225 ns/op	    319808 gas/block	         0 reexec/block	  665638 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-4-workers-8         	     552	   2151052 ns/op	    319808 gas/block	         0 reexec/block	  665636 B/op	   11176 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     632	   1939423 ns/op	    319808 gas/block	         0 reexec/block	  666184 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     600	   1967913 ns/op	    319808 gas/block	         0 reexec/block	  666183 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     613	   1979278 ns/op	    319808 gas/block	         0 reexec/block	  666185 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     603	   2130287 ns/op	    319808 gas/block	         0 reexec/block	  666179 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     590	   2111959 ns/op	    319808 gas/block	         0 reexec/block	  666187 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     572	   2328290 ns/op	    319808 gas/block	         0 reexec/block	  666195 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     553	   2147984 ns/op	    319808 gas/block	         0 reexec/block	  666183 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     618	   1953834 ns/op	    319808 gas/block	         0 reexec/block	  666188 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     624	   1969233 ns/op	    319808 gas/block	         0 reexec/block	  666182 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=064/block=064/blockstm-8-workers-8         	     558	   1957237 ns/op	    319808 gas/block	         0 reexec/block	  666180 B/op	   11184 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     480	   2403758 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     493	   2382983 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     475	   2428905 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     493	   2373422 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     492	   2372481 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     495	   2400498 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     492	   2372904 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     495	   2380297 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     489	   2364334 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/serial-8                     	     493	   2379576 ns/op	    159160 gas/block	  137784 B/op	    4196 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     460	   2542929 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     456	   2575952 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     452	   2623939 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     445	   2646454 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     447	   2543856 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     462	   2548704 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     448	   2557915 ns/op	    159160 gas/block	         0 reexec/block	  182665 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     460	   2561549 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     458	   2566643 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-1-workers-8         	     454	   2586092 ns/op	    159160 gas/block	         0 reexec/block	  182664 B/op	    4493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     778	   1441434 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     786	   1448421 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     772	   1448146 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     807	   1448029 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     822	   1432948 ns/op	    159160 gas/block	         0 reexec/block	  182800 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     817	   1447702 ns/op	    159160 gas/block	         0 reexec/block	  182800 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     801	   1437806 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     817	   1442117 ns/op	    159160 gas/block	         0 reexec/block	  182800 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     819	   1435017 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-2-workers-8         	     807	   1434234 ns/op	    159160 gas/block	         0 reexec/block	  182801 B/op	    4495 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1168	   1071229 ns/op	    159160 gas/block	         0 reexec/block	  183074 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1144	   1064606 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1146	   1070226 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	     948	   1074024 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1090	   1042935 ns/op	    159160 gas/block	         0 reexec/block	  183074 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1140	   1020339 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1135	   1018010 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	    1142	   1062046 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	     892	   1139805 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-4-workers-8         	     942	   1098522 ns/op	    159160 gas/block	         0 reexec/block	  183073 B/op	    4499 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1183	   1017876 ns/op	    159160 gas/block	         0 reexec/block	  183619 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1161	   1006175 ns/op	    159160 gas/block	         0 reexec/block	  183620 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1255	   1001178 ns/op	    159160 gas/block	         0 reexec/block	  183619 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1252	   1045566 ns/op	    159160 gas/block	         0 reexec/block	  183621 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1050	   1009402 ns/op	    159160 gas/block	         0 reexec/block	  183619 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1256	    993056 ns/op	    159160 gas/block	         0 reexec/block	  183622 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1267	    989444 ns/op	    159160 gas/block	         0 reexec/block	  183620 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1255	    986865 ns/op	    159160 gas/block	         0 reexec/block	  183621 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1144	   1019795 ns/op	    159160 gas/block	         0 reexec/block	  183622 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=008/blockstm-8-workers-8         	    1255	   1028344 ns/op	    159160 gas/block	         0 reexec/block	  183621 B/op	    4507 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     124	   9588905 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     122	   9653382 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     123	   9547035 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     126	   9531607 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     124	   9610195 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     123	   9570529 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     123	   9506702 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     124	   9432358 ns/op	    636640 gas/block	  551648 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     126	   9459377 ns/op	    636640 gas/block	  551650 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/serial-8                     	     124	   9510550 ns/op	    636640 gas/block	  551650 B/op	   16755 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10043405 ns/op	    636640 gas/block	         0 reexec/block	  728885 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10102130 ns/op	    636640 gas/block	         0 reexec/block	  728883 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10155288 ns/op	    636640 gas/block	         0 reexec/block	  728882 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10108963 ns/op	    636640 gas/block	         0 reexec/block	  728881 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10144859 ns/op	    636640 gas/block	         0 reexec/block	  728883 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10322742 ns/op	    636640 gas/block	         0 reexec/block	  728883 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10204410 ns/op	    636640 gas/block	         0 reexec/block	  728883 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10368772 ns/op	    636640 gas/block	         0 reexec/block	  728884 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10324533 ns/op	    636640 gas/block	         0 reexec/block	  728885 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-1-workers-8         	     100	  10210407 ns/op	    636640 gas/block	         0 reexec/block	  728887 B/op	   17849 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     219	   5357470 ns/op	    636640 gas/block	         0 reexec/block	  729019 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     220	   5394923 ns/op	    636640 gas/block	         0 reexec/block	  729019 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     219	   5394272 ns/op	    636640 gas/block	         0 reexec/block	  729019 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     219	   5409462 ns/op	    636640 gas/block	         0 reexec/block	  729020 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     217	   5401693 ns/op	    636640 gas/block	         0 reexec/block	  729020 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     223	   5371211 ns/op	    636640 gas/block	         0 reexec/block	  729019 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     222	   5386161 ns/op	    636640 gas/block	         0 reexec/block	  729019 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     222	   5350218 ns/op	    636640 gas/block	         0 reexec/block	  729022 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     219	   5396893 ns/op	    636640 gas/block	         0 reexec/block	  729021 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-2-workers-8         	     220	   5342015 ns/op	    636640 gas/block	         0 reexec/block	  729020 B/op	   17851 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     345	   3253220 ns/op	    636640 gas/block	         0 reexec/block	  729297 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     358	   3249332 ns/op	    636640 gas/block	         0 reexec/block	  729298 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     370	   3396715 ns/op	    636640 gas/block	         0 reexec/block	  729297 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     356	   3442931 ns/op	    636640 gas/block	         0 reexec/block	  729295 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     357	   3422073 ns/op	    636640 gas/block	         0 reexec/block	  729298 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     342	   3325737 ns/op	    636640 gas/block	         0 reexec/block	  729304 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     363	   3235508 ns/op	    636640 gas/block	         0 reexec/block	  729298 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     357	   3237764 ns/op	    636640 gas/block	         0 reexec/block	  729298 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     356	   3256052 ns/op	    636640 gas/block	         0 reexec/block	  729301 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-4-workers-8         	     369	   3219712 ns/op	    636640 gas/block	         0 reexec/block	  729299 B/op	   17855 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     447	   2817357 ns/op	    636640 gas/block	         0 reexec/block	  729852 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     458	   2740127 ns/op	    636640 gas/block	         0 reexec/block	  729859 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     453	   2614606 ns/op	    636640 gas/block	         0 reexec/block	  729851 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     464	   2640264 ns/op	    636640 gas/block	         0 reexec/block	  729849 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     436	   2712926 ns/op	    636640 gas/block	         0 reexec/block	  729858 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     400	   2645727 ns/op	    636640 gas/block	         0 reexec/block	  729847 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     426	   2765787 ns/op	    636640 gas/block	         0 reexec/block	  729850 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     396	   2815323 ns/op	    636640 gas/block	         0 reexec/block	  729853 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     399	   2644191 ns/op	    636640 gas/block	         0 reexec/block	  729849 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=032/blockstm-8-workers-8         	     392	   2822172 ns/op	    636640 gas/block	         0 reexec/block	  729856 B/op	   17863 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      62	  19335081 ns/op	   1273280 gas/block	 1102848 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      63	  19531192 ns/op	   1273280 gas/block	 1102849 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      63	  19472459 ns/op	   1273280 gas/block	 1102848 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      61	  19243778 ns/op	   1273280 gas/block	 1102849 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      62	  19148873 ns/op	   1273280 gas/block	 1102848 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      63	  19151565 ns/op	   1273280 gas/block	 1102848 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      63	  19024135 ns/op	   1273280 gas/block	 1102848 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      60	  19242597 ns/op	   1273280 gas/block	 1102851 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      63	  19009181 ns/op	   1273280 gas/block	 1102851 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/serial-8                     	      63	  19214460 ns/op	   1273280 gas/block	 1102848 B/op	   33493 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      58	  20138697 ns/op	   1273280 gas/block	         0 reexec/block	 1447557 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      61	  19975300 ns/op	   1273280 gas/block	         0 reexec/block	 1447559 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      61	  19880625 ns/op	   1273280 gas/block	         0 reexec/block	 1447558 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      60	  19961740 ns/op	   1273280 gas/block	         0 reexec/block	 1447559 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      61	  19947150 ns/op	   1273280 gas/block	         0 reexec/block	 1447555 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      61	  19948123 ns/op	   1273280 gas/block	         0 reexec/block	 1447561 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      57	  19862848 ns/op	   1273280 gas/block	         0 reexec/block	 1447558 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      57	  19817077 ns/op	   1273280 gas/block	         0 reexec/block	 1447563 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      62	  19980954 ns/op	   1273280 gas/block	         0 reexec/block	 1447555 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-1-workers-8         	      62	  20092235 ns/op	   1273280 gas/block	         0 reexec/block	 1447556 B/op	   35618 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10564267 ns/op	   1273280 gas/block	         0 reexec/block	 1447700 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10950245 ns/op	   1273280 gas/block	         0 reexec/block	 1447699 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10911896 ns/op	   1273280 gas/block	         0 reexec/block	 1447700 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10784459 ns/op	   1273280 gas/block	         0 reexec/block	 1447702 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  11003937 ns/op	   1273280 gas/block	         0 reexec/block	 1447698 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10762256 ns/op	   1273280 gas/block	         0 reexec/block	 1447700 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10763556 ns/op	   1273280 gas/block	         0 reexec/block	 1447698 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10529842 ns/op	   1273280 gas/block	         0 reexec/block	 1447700 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10547223 ns/op	   1273280 gas/block	         0 reexec/block	 1447697 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-2-workers-8         	     100	  10629682 ns/op	   1273280 gas/block	         0 reexec/block	 1447702 B/op	   35620 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     193	   6117913 ns/op	   1273280 gas/block	         0 reexec/block	 1447975 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     192	   6253326 ns/op	   1273280 gas/block	         0 reexec/block	 1447978 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     195	   6193781 ns/op	   1273280 gas/block	         0 reexec/block	 1447990 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     192	   6169761 ns/op	   1273280 gas/block	         0 reexec/block	 1447985 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     194	   6305752 ns/op	   1273280 gas/block	         0 reexec/block	 1447988 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     195	   6135593 ns/op	   1273280 gas/block	         0 reexec/block	 1447983 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     190	   6327566 ns/op	   1273280 gas/block	         0 reexec/block	 1447992 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     188	   6219624 ns/op	   1273280 gas/block	         0 reexec/block	 1447991 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     192	   6121243 ns/op	   1273280 gas/block	         0 reexec/block	 1447995 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-4-workers-8         	     178	   6459250 ns/op	   1273280 gas/block	         0 reexec/block	 1447986 B/op	   35624 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     216	   5493472 ns/op	   1273280 gas/block	         0 reexec/block	 1448531 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     210	   5562486 ns/op	   1273280 gas/block	         0 reexec/block	 1448538 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     232	   4925521 ns/op	   1273280 gas/block	         0 reexec/block	 1448547 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     240	   4838458 ns/op	   1273280 gas/block	         0 reexec/block	 1448548 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     252	   4857690 ns/op	   1273280 gas/block	         0 reexec/block	 1448555 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     246	   4771140 ns/op	   1273280 gas/block	         0 reexec/block	 1448552 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     231	   5100754 ns/op	   1273280 gas/block	         0 reexec/block	 1448541 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     234	   4885364 ns/op	   1273280 gas/block	         0 reexec/block	 1448554 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     247	   4836400 ns/op	   1273280 gas/block	         0 reexec/block	 1448537 B/op	   35632 allocs/op
+BenchmarkComputeHeavyExecuteBlock/work=255/block=064/blockstm-8-workers-8         	     246	   4846664 ns/op	   1273280 gas/block	         0 reexec/block	 1448539 B/op	   35632 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	827.655s

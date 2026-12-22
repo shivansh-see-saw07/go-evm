@@ -1,20 +1,15 @@
 package opcodes
 
 import (
-	"math/big"
-
+	"github.com/holiman/uint256"
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
 )
 
 func Mod(s *stack.Stack) {
-	numerator := new(big.Int).Mod(s.Pop(), wordModulus)
-	denominator := new(big.Int).Mod(s.Pop(), wordModulus)
+	numerator := s.Pop()
+	denominator := s.Pop()
 
-	if denominator.Sign() == 0 {
-		s.Push(big.NewInt(0))
-		return
-	}
-	result := new(big.Int).Mod(numerator, denominator)
+	var result uint256.Int
+	result.Mod(&numerator, &denominator)
 	s.Push(result)
-
 }

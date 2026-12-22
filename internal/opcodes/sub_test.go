@@ -9,27 +9,27 @@ import (
 
 func TestSub(t *testing.T) {
 	s := stack.NewStack()
-	s.Push(big.NewInt(2))
-	s.Push(big.NewInt(5))
+	s.Push(testWordFromBig(big.NewInt(2)))
+	s.Push(testWordFromBig(big.NewInt(5)))
 
 	Sub(s)
 
-	if got := s.Pop(); got.Cmp(big.NewInt(3)) != 0 {
-		t.Fatalf("SUB result = %s, want 3", got)
+	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(3)) != 0 {
+		t.Fatalf("SUB result = %s, want 3", got.ToBig())
 	}
 }
 
 func TestSubWrapsAt256Bits(t *testing.T) {
 	s := stack.NewStack()
-	s.Push(big.NewInt(1))
-	s.Push(big.NewInt(0))
+	s.Push(testWordFromBig(big.NewInt(1)))
+	s.Push(testWordFromBig(big.NewInt(0)))
 
 	Sub(s)
 
 	twoTo256 := new(big.Int).Lsh(big.NewInt(1), 256)
 	want := new(big.Int).Sub(twoTo256, big.NewInt(1))
 
-	if got := s.Pop(); got.Cmp(want) != 0 {
-		t.Fatalf("SUB result = %s, want %s", got, want)
+	if got := s.Pop(); got.ToBig().Cmp(want) != 0 {
+		t.Fatalf("SUB result = %s, want %s", got.ToBig(), want)
 	}
 }

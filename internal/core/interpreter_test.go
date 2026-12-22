@@ -22,8 +22,8 @@ func TestRunExecutesArithmeticBytecode(t *testing.T) {
 		t.Fatalf("Run returned an error: %v", err)
 	}
 
-	if got := result.Stack.Pop(); got.Cmp(big.NewInt(5)) != 0 {
-		t.Fatalf("top of stack = %s, want 5", got)
+	if got := result.Stack.Pop(); got.ToBig().Cmp(big.NewInt(5)) != 0 {
+		t.Fatalf("top of stack = %s, want 5", got.ToBig())
 	}
 }
 
@@ -48,8 +48,8 @@ func TestRunJumpsToJumpDest(t *testing.T) {
 		t.Fatalf("Run returned an error: %v", err)
 	}
 
-	if got := result.Stack.Pop(); got.Cmp(big.NewInt(42)) != 0 {
-		t.Fatalf("top of stack = %s, want 42", got)
+	if got := result.Stack.Pop(); got.ToBig().Cmp(big.NewInt(42)) != 0 {
+		t.Fatalf("top of stack = %s, want 42", got.ToBig())
 	}
 }
 
@@ -144,8 +144,8 @@ func TestRunSStoreThenSLoad(t *testing.T) {
 		t.Fatalf("RunWithState returned an error: %v", err)
 	}
 
-	if got := result.Stack.Pop(); got.Cmp(big.NewInt(42)) != 0 {
-		t.Fatalf("SLOAD result = %s, want 42", got)
+	if got := result.Stack.Pop(); got.ToBig().Cmp(big.NewInt(42)) != 0 {
+		t.Fatalf("SLOAD result = %s, want 42", got.ToBig())
 	}
 
 	stored, err := state.GetStorage(address, storage.Word{31: 1})

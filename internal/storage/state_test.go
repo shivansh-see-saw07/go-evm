@@ -152,3 +152,119 @@ func TestMemoryStateStoresBalanceAndNoncePerAddress(t *testing.T) {
 		t.Fatalf("nonces = (%d, %d), want (7, 11)", gotNonceA, gotNonceB)
 	}
 }
+
+func TestMemoryStateRevertsNestedSnapshot(t *testing.T) {
+	state := NewMemoryState()
+	address := Address{0xAA}
+	key := Word{31: 1}
+	outerValue := Word{31: 2}
+	innerValue := Word{31: 3}
+
+	outer := state.Snapshot()
+	if err := state.SetStorage(address, key, outerValue); err != nil {
+		t.Fatal(err)
+	}
+	inner := state.Snapshot()
+	if err := state.SetStorage(address, key, innerValue); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.RevertToSnapshot(inner); err != nil {
+		t.Fatalf("RevertToSnapshot(inner) returned an error: %v", err)
+	}
+
+	got, err := state.GetStorage(address, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != outerValue {
+		t.Fatalf("storage after inner revert = %v, want %v", got, outerValue)
+	}
+	if err := state.CommitSnapshot(outer); err != nil {
+		t.Fatalf("CommitSnapshot(outer) returned an error: %v", err)
+	}
+
+	got, err = state.GetStorage(address, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != outerValue {
+		t.Fatalf("storage after outer commit = %v, want %v", got, outerValue)
+	}
+}
+
+func TestMemoryStateOuterRevertUndoesCommittedNestedSnapshot(t *testing.T) {
+	state := NewMemoryState()
+	address := Address{0xAA}
+	key := Word{31: 1}
+	originalStorage := Word{31: 10}
+	originalCode := []byte{0x60, 0x01}
+	originalBalance := Word{31: 20}
+	originalNonce := uint64(4)
+
+	if err := state.SetStorage(address, key, originalStorage); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.SetCode(address, originalCode); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.SetBalance(address, originalBalance); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.SetNonce(address, originalNonce); err != nil {
+		t.Fatal(err)
+	}
+
+	outer := state.Snapshot()
+	if err := state.SetStorage(address, key, Word{31: 11}); err != nil {
+		t.Fatal(err)
+	}
+	inner := state.Snapshot()
+	if err := state.SetStorage(address, key, Word{31: 12}); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.SetCode(address, []byte{0x60, 0x02}); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.SetBalance(address, Word{31: 21}); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.SetNonce(address, 5); err != nil {
+		t.Fatal(err)
+	}
+	if err := state.CommitSnapshot(inner); err != nil {
+		t.Fatalf("CommitSnapshot(inner) returned an error: %v", err)
+	}
+
+	if err := state.RevertToSnapshot(outer); err != nil {
+		t.Fatalf("RevertToSnapshot(outer) returned an error: %v", err)
+	}
+
+	gotStorage, err := state.GetStorage(address, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gotStorage != originalStorage {
+		t.Errorf("storage after outer revert = %v, want %v", gotStorage, originalStorage)
+	}
+	gotCode, err := state.GetCode(address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(gotCode, originalCode) {
+		t.Errorf("code after outer revert = %v, want %v", gotCode, originalCode)
+	}
+	gotBalance, err := state.GetBalance(address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gotBalance != originalBalance {
+		t.Errorf("balance after outer revert = %v, want %v", gotBalance, originalBalance)
+	}
+	gotNonce, err := state.GetNonce(address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gotNonce != originalNonce {
+		t.Errorf("nonce after outer revert = %d, want %d", gotNonce, originalNonce)
+	}
+}

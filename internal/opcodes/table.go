@@ -9,19 +9,60 @@ import (
 )
 
 const (
-	OpAdd      byte = 0x01
-	OpMul      byte = 0x02
-	OpSub      byte = 0x03
-	OpDiv      byte = 0x04
-	OpMod      byte = 0x06
-	OpPush1    byte = 0x60
-	OpJump     byte = 0x56
-	OpJumpDest byte = 0x5B
-	OpReturn   byte = 0xF3
-	OpRevert   byte = 0xFD
-	OpSload    byte = 0x54
-	OpSstore   byte = 0x55
+	OpAdd          byte = 0x01
+	OpMul          byte = 0x02
+	OpSub          byte = 0x03
+	OpDiv          byte = 0x04
+	OpMod          byte = 0x06
+	OpKeccak256    byte = 0x20
+	OpAddress      byte = 0x30
+	OpCaller       byte = 0x33
+	OpCallValue    byte = 0x34
+	OpPop          byte = 0x50
+	OpMload        byte = 0x51
+	OpMstore       byte = 0x52
+	OpCallDataLoad byte = 0x35
+	OpCallDataSize byte = 0x36
+	OpCallDataCopy byte = 0x37
+	OpPush1        byte = 0x60
+	OpJump         byte = 0x56
+	OpJumpi        byte = 0x57
+	OpJumpDest     byte = 0x5B
+	OpDup1         byte = 0x80
+	OpSwap1        byte = 0x90
+	OpReturn       byte = 0xF3
+	OpRevert       byte = 0xFD
+	OpSload        byte = 0x54
+	OpSstore       byte = 0x55
+	OpCreate       byte = 0xF0
+	OpCall         byte = 0xF1
 )
+
+type GasMeter interface {
+	Remaining() uint64
+	Consume(uint64) error
+	Refund(uint64)
+}
+
+type FrameRequest struct {
+	Code      []byte
+	GasLimit  uint64
+	Address   storage.Address
+	Caller    storage.Address
+	CallValue storage.Word
+	InputData []byte
+	Depth     uint64
+}
+
+type FrameResult struct {
+	ReturnData   []byte
+	Reverted     bool
+	GasUsed      uint64
+	GasRemaining uint64
+	Err          error
+}
+
+type FrameRunner func(FrameRequest) FrameResult
 
 type ExecutionContext struct {
 	Code       []byte
@@ -31,8 +72,14 @@ type ExecutionContext struct {
 	Halted     bool
 	ReturnData []byte
 	Reverted   bool
-	State      storage.State
+	State      storage.JournaledState
 	Address    storage.Address
+	Caller     storage.Address
+	CallValue  storage.Word
+	InputData  []byte
+	Depth      uint64
+	Gas        GasMeter
+	RunFrame   FrameRunner
 }
 
 type Handler func(*ExecutionContext) error
@@ -58,13 +105,28 @@ var jumpTable = [256]Handler{
 		Mod(ctx.Stack)
 		return nil
 	},
-	OpPush1:    Push1,
-	OpJump:     Jump,
-	OpJumpDest: JumpDest,
-	OpReturn:   Return,
-	OpRevert:   Revert,
-	OpSload:    SLoad,
-	OpSstore:   SStore,
+	OpPush1:        Push1,
+	OpPop:          Pop,
+	OpJump:         Jump,
+	OpJumpi:        Jumpi,
+	OpJumpDest:     JumpDest,
+	OpDup1:         Dup1,
+	OpSwap1:        Swap1,
+	OpKeccak256:    Keccak256,
+	OpReturn:       Return,
+	OpRevert:       Revert,
+	OpSload:        SLoad,
+	OpSstore:       SStore,
+	OpAddress:      Address,
+	OpCaller:       Caller,
+	OpCallValue:    CallValue,
+	OpMload:        MLoad,
+	OpMstore:       MStore,
+	OpCallDataLoad: CallDataLoad,
+	OpCallDataSize: CallDataSize,
+	OpCallDataCopy: CallDataCopy,
+	OpCall:         Call,
+	OpCreate:       Create,
 }
 
 func Execute(opcode byte, ctx *ExecutionContext) error {

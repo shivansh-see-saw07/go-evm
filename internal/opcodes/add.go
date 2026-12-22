@@ -1,19 +1,15 @@
 package opcodes
 
 import (
-	"math/big"
-
+	"github.com/holiman/uint256"
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
 )
-
-var wordModulus = new(big.Int).Lsh(big.NewInt(1), 256)
 
 func Add(s *stack.Stack) {
 	right := s.Pop()
 	left := s.Pop()
 
-	result := new(big.Int).Add(left, right)
-	result.Mod(result, wordModulus)
-
+	var result uint256.Int
+	result.Add(&left, &right)
 	s.Push(result)
 }

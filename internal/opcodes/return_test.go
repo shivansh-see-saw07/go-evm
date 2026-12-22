@@ -14,8 +14,8 @@ func TestReturnCopiesMemoryRangeAndHalts(t *testing.T) {
 	mem.Set(0, 3, []byte{0xAA, 0xBB, 0xCC})
 
 	s := stack.NewStack()
-	s.Push(big.NewInt(2))
-	s.Push(big.NewInt(1))
+	s.Push(testWordFromBig(big.NewInt(2)))
+	s.Push(testWordFromBig(big.NewInt(1)))
 
 	ctx := &ExecutionContext{Stack: s, Memory: mem}
 	if err := Execute(OpReturn, ctx); err != nil {
@@ -39,8 +39,8 @@ func TestRevertCopiesMemoryRangeAndMarksReverted(t *testing.T) {
 	mem.Set(0, 2, []byte{0xAA, 0xBB})
 
 	s := stack.NewStack()
-	s.Push(big.NewInt(2))
-	s.Push(big.NewInt(0))
+	s.Push(testWordFromBig(big.NewInt(2)))
+	s.Push(testWordFromBig(big.NewInt(0)))
 
 	ctx := &ExecutionContext{Stack: s, Memory: mem}
 	if err := Execute(OpRevert, ctx); err != nil {

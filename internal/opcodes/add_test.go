@@ -9,13 +9,13 @@ import (
 
 func TestAdd(t *testing.T) {
 	s := stack.NewStack()
-	s.Push(big.NewInt(2))
-	s.Push(big.NewInt(3))
+	s.Push(testWordFromBig(big.NewInt(2)))
+	s.Push(testWordFromBig(big.NewInt(3)))
 
 	Add(s)
 
-	if got := s.Pop(); got.Cmp(big.NewInt(5)) != 0 {
-		t.Fatalf("ADD result = %s , want 5", got)
+	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(5)) != 0 {
+		t.Fatalf("ADD result = %v , want 5", got)
 	}
 }
 func TestAddWrapsAt256Bits(t *testing.T) {
@@ -23,12 +23,12 @@ func TestAddWrapsAt256Bits(t *testing.T) {
 	twoTo256 := new(big.Int).Lsh(big.NewInt(1), 256)
 	maxUint256 := new(big.Int).Sub(twoTo256, big.NewInt(1))
 
-	s.Push(maxUint256)
-	s.Push(big.NewInt(1))
+	s.Push(testWordFromBig(maxUint256))
+	s.Push(testWordFromBig(big.NewInt(1)))
 
 	Add(s)
 
 	if got := s.Pop(); got.Sign() != 0 {
-		t.Fatalf("ADD result = %s , want 0", got)
+		t.Fatalf("ADD result = %v , want 0", got)
 	}
 }

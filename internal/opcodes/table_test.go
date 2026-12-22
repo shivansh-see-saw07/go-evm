@@ -9,15 +9,15 @@ import (
 
 func TestExecuteDispatchesAdd(t *testing.T) {
 	s := stack.NewStack()
-	s.Push(big.NewInt(2))
-	s.Push(big.NewInt(3))
+	s.Push(testWordFromBig(big.NewInt(2)))
+	s.Push(testWordFromBig(big.NewInt(3)))
 	ctx := &ExecutionContext{Stack: s}
 	if err := Execute(OpAdd, ctx); err != nil {
 		t.Fatalf("Execute returned an error: %v", err)
 	}
 
-	if got := s.Pop(); got.Cmp(big.NewInt(5)) != 0 {
-		t.Fatalf("ADD result = %s, want 5", got)
+	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(5)) != 0 {
+		t.Fatalf("ADD result = %s, want 5", got.ToBig())
 	}
 
 }

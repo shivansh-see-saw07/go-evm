@@ -21,8 +21,8 @@ func TestPush1ReadsImmediateAndAdvancesPC(t *testing.T) {
 		t.Fatalf("PC = %d, want 1", ctx.PC)
 	}
 
-	if got := ctx.Stack.Pop(); got.Cmp(big.NewInt(42)) != 0 {
-		t.Fatalf("PUSH1 value = %s, want 42", got)
+	if got := ctx.Stack.Pop(); got.ToBig().Cmp(big.NewInt(42)) != 0 {
+		t.Fatalf("PUSH1 value = %s, want 42", got.ToBig())
 	}
 }
 

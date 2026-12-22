@@ -26,3 +26,10 @@ func (m *Meter) Used() uint64 {
 func (m *Meter) Remaining() uint64 {
 	return m.limit - m.used
 }
+
+func (m *Meter) Refund(amount uint64) {
+	if amount > m.used {
+		amount = m.used
+	}
+	m.used -= amount
+}
