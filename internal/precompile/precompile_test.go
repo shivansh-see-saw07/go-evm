@@ -14,6 +14,23 @@ import (
 	"github.com/shivansh-see-saw07/go-evm/internal/storage"
 )
 
+func TestIsPrecompileRecognizesOnlyAddressesOneThroughNine(t *testing.T) {
+	for address := byte(1); address <= 9; address++ {
+		if !IsPrecompile(storage.Address{19: address}) {
+			t.Errorf("address 0x%x was not recognized", address)
+		}
+	}
+	for _, address := range []storage.Address{
+		{},
+		{19: 10},
+		{18: 1, 19: 1},
+	} {
+		if IsPrecompile(address) {
+			t.Errorf("address %x was incorrectly recognized as a precompile", address)
+		}
+	}
+}
+
 func TestIdentityCopiesInputAndUsesGas(t *testing.T) {
 	address := storage.Address{19: 4}
 	input := []byte{0x12, 0x34, 0x56}

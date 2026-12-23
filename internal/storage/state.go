@@ -1,6 +1,10 @@
 package storage
 
-import "fmt"
+import (
+	"fmt"
+
+	"golang.org/x/crypto/sha3"
+)
 
 type Address [20]byte
 type Word [32]byte
@@ -26,6 +30,23 @@ type JournaledState interface {
 	CommitSnapshot(id SnapshotID) error
 }
 
+type CodeInfo struct {
+	Hash    [32]byte
+	HasCode bool
+}
+
+type CodeInfoState interface {
+	GetCodeInfo(address Address) (CodeInfo, error)
+}
+
+func CodeHash(code []byte) [32]byte {
+	hash := sha3.NewLegacyKeccak256()
+	_, _ = hash.Write(code)
+	var result [32]byte
+	hash.Sum(result[:0])
+	return result
+}
+
 type snapshotMark struct {
 	id         SnapshotID
 	journalLen int
@@ -36,10 +57,11 @@ type storageLocation struct { /*maps the contract address and the slot key, beca
 	key     Word
 }
 type MemoryState struct {
-	values   map[storageLocation]Word
-	codes    map[Address][]byte
-	balances map[Address]Word
-	nonces   map[Address]uint64
+	values     map[storageLocation]Word
+	codes      map[Address][]byte
+	codeHashes map[Address][32]byte
+	balances   map[Address]Word
+	nonces     map[Address]uint64
 
 	journal      []func()
 	snapshots    []snapshotMark
@@ -48,10 +70,11 @@ type MemoryState struct {
 
 func NewMemoryState() *MemoryState {
 	return &MemoryState{
-		values:   make(map[storageLocation]Word),
-		codes:    make(map[Address][]byte),
-		balances: make(map[Address]Word),
-		nonces:   make(map[Address]uint64),
+		values:     make(map[storageLocation]Word),
+		codes:      make(map[Address][]byte),
+		codeHashes: make(map[Address][32]byte),
+		balances:   make(map[Address]Word),
+		nonces:     make(map[Address]uint64),
 	}
 }
 func (s *MemoryState) GetStorage(address Address, key Word) (Word, error) {
@@ -74,17 +97,28 @@ func (s *MemoryState) SetStorage(address Address, key Word, value Word) error {
 func (s *MemoryState) GetCode(address Address) ([]byte, error) {
 	return append([]byte(nil), s.codes[address]...), nil
 }
+func (s *MemoryState) GetCodeInfo(address Address) (CodeInfo, error) {
+	code := s.codes[address]
+	return CodeInfo{Hash: s.codeHashes[address], HasCode: len(code) > 0}, nil
+}
 func (s *MemoryState) SetCode(address Address, code []byte) error {
 	previous, existed := s.codes[address]
 	previous = append([]byte(nil), previous...)
+	previousHash, hashExisted := s.codeHashes[address]
 	s.recordUndo(func() {
 		if existed {
 			s.codes[address] = previous
 		} else {
 			delete(s.codes, address)
 		}
+		if hashExisted {
+			s.codeHashes[address] = previousHash
+		} else {
+			delete(s.codeHashes, address)
+		}
 	})
 	s.codes[address] = append([]byte(nil), code...)
+	s.codeHashes[address] = CodeHash(code)
 	return nil
 }
 func (s *MemoryState) GetBalance(address Address) (Word, error) {
@@ -173,3 +207,4 @@ func (s *MemoryState) recordUndo(undo func()) {
 
 var _ State = (*MemoryState)(nil) /*compile time check that memory state implements state  */
 var _ JournaledState = (*MemoryState)(nil)
+var _ CodeInfoState = (*MemoryState)(nil)

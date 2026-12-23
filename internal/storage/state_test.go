@@ -108,6 +108,41 @@ func TestMemoryStateCopiesAccountCode(t *testing.T) {
 	}
 }
 
+func TestMemoryStateCachesCodeHashAndRevertsIt(t *testing.T) {
+	state := NewMemoryState()
+	address := Address{19: 0xA1}
+	firstCode := []byte{0x60, 0x01}
+	secondCode := []byte{0x60, 0x02}
+
+	info, err := state.GetCodeInfo(address)
+	if err != nil || info.HasCode {
+		t.Fatalf("missing code info = %+v, err=%v; want no code", info, err)
+	}
+	if err := state.SetCode(address, firstCode); err != nil {
+		t.Fatal(err)
+	}
+	info, err = state.GetCodeInfo(address)
+	if err != nil || !info.HasCode || info.Hash != CodeHash(firstCode) {
+		t.Fatalf("first code info = %+v, err=%v", info, err)
+	}
+
+	snapshot := state.Snapshot()
+	if err := state.SetCode(address, secondCode); err != nil {
+		t.Fatal(err)
+	}
+	info, err = state.GetCodeInfo(address)
+	if err != nil || !info.HasCode || info.Hash != CodeHash(secondCode) {
+		t.Fatalf("updated code info = %+v, err=%v", info, err)
+	}
+	if err := state.RevertToSnapshot(snapshot); err != nil {
+		t.Fatal(err)
+	}
+	info, err = state.GetCodeInfo(address)
+	if err != nil || !info.HasCode || info.Hash != CodeHash(firstCode) {
+		t.Fatalf("reverted code info = %+v, err=%v", info, err)
+	}
+}
+
 func TestMemoryStateStoresBalanceAndNoncePerAddress(t *testing.T) {
 	state := NewMemoryState()
 	addressA := Address{0xAA}

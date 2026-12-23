@@ -45,6 +45,7 @@ type GearPolicy uint8
 const (
 	RetryBasedPolicy GearPolicy = iota
 	TimingBasedPolicy
+	PredictPolicy
 )
 
 type ProbeBackoffPolicy uint8
@@ -55,33 +56,43 @@ const (
 )
 
 type GearConfig struct {
-	Policy                 GearPolicy
-	Workers                int
-	MinTransactions        int
-	MinExpectedWork        uint64
-	SerialRetryThreshold   float64
-	ParallelRetryThreshold float64
-	ProbeInterval          int
-	MaxProbeInterval       int
-	ProbeBackoff           ProbeBackoffPolicy
-	TimingImprovement      float64
-	TimingSmoothing        float64
-	MaxTargetSamples       int
+	Policy                    GearPolicy
+	Workers                   int
+	MinTransactions           int
+	MinExpectedWork           uint64
+	SerialRetryThreshold      float64
+	ParallelRetryThreshold    float64
+	ProbeInterval             int
+	MaxProbeInterval          int
+	ProbeBackoff              ProbeBackoffPolicy
+	TimingImprovement         float64
+	TimingSmoothing           float64
+	MaxTargetSamples          int
+	PredictOverheadPerTx      time.Duration
+	MaxPredictionEntries      int
+	MaxPredictedSlotsPerEntry int
+	// PredictSampleInterval samples one in every N known calls for both timing and access data.
+	// The first observation of a call type is sampled to seed its prediction.
+	PredictSampleInterval int
 }
 
 func DefaultGearConfig() GearConfig {
 	return GearConfig{
-		Workers:                4,
-		MinTransactions:        2,
-		MinExpectedWork:        50_000,
-		SerialRetryThreshold:   0.30,
-		ParallelRetryThreshold: 0.10,
-		ProbeInterval:          512,
-		MaxProbeInterval:       512,
-		ProbeBackoff:           FixedProbeBackoff,
-		TimingImprovement:      0.10,
-		TimingSmoothing:        0.25,
-		MaxTargetSamples:       1024,
+		Workers:                   4,
+		MinTransactions:           2,
+		MinExpectedWork:           50_000,
+		SerialRetryThreshold:      0.30,
+		ParallelRetryThreshold:    0.10,
+		ProbeInterval:             512,
+		MaxProbeInterval:          512,
+		ProbeBackoff:              FixedProbeBackoff,
+		TimingImprovement:         0.10,
+		TimingSmoothing:           0.25,
+		MaxTargetSamples:          1024,
+		PredictOverheadPerTx:      20_000,
+		MaxPredictionEntries:      512,
+		MaxPredictedSlotsPerEntry: 128,
+		PredictSampleInterval:     16,
 	}
 }
 
@@ -103,6 +114,9 @@ type SelectorStats struct {
 // SelectMode is deliberately pure: it uses only the supplied block estimate,
 // retry verdict, and configuration, and returns the decision and its rationale.
 func SelectMode(stats SelectorStats, config GearConfig) (ExecutionMode, string) {
+	if config.Policy == PredictPolicy {
+		return ModeSerial, "predict policy requires per-transaction prediction stats"
+	}
 	if config.Policy == TimingBasedPolicy {
 		return selectTimingMode(stats, config)
 	}
@@ -175,7 +189,7 @@ func effectiveProbeInterval(stats SelectorStats, config GearConfig) int {
 
 func validateGearConfig(config GearConfig) error {
 	switch {
-	case config.Policy != RetryBasedPolicy && config.Policy != TimingBasedPolicy:
+	case config.Policy != RetryBasedPolicy && config.Policy != TimingBasedPolicy && config.Policy != PredictPolicy:
 		return fmt.Errorf("unknown gear policy %d", config.Policy)
 	case config.Workers <= 0:
 		return fmt.Errorf("worker count must be positive")
@@ -197,6 +211,14 @@ func validateGearConfig(config GearConfig) error {
 		return fmt.Errorf("timing improvement threshold must be finite and in [0, 1)")
 	case config.Policy == TimingBasedPolicy && (config.TimingSmoothing <= 0 || config.TimingSmoothing > 1 || math.IsNaN(config.TimingSmoothing) || math.IsInf(config.TimingSmoothing, 0)):
 		return fmt.Errorf("timing smoothing must be finite and in (0, 1]")
+	case config.Policy == PredictPolicy && config.PredictOverheadPerTx < 0:
+		return fmt.Errorf("predict overhead per transaction cannot be negative")
+	case config.Policy == PredictPolicy && config.MaxPredictionEntries <= 0:
+		return fmt.Errorf("maximum prediction entries must be positive")
+	case config.Policy == PredictPolicy && config.MaxPredictedSlotsPerEntry <= 0:
+		return fmt.Errorf("maximum predicted slots per entry must be positive")
+	case config.Policy == PredictPolicy && config.PredictSampleInterval <= 0:
+		return fmt.Errorf("predict sample interval must be positive")
 	case config.MaxTargetSamples <= 0:
 		return fmt.Errorf("maximum target sample count must be positive")
 	default:
@@ -231,25 +253,58 @@ type GearStick struct {
 	parallelTimingSamples  uint64
 	blocksSinceTimingProbe int
 	timingPreferredMode    ExecutionMode
+	predictions            map[predictionKey]*predictionEntry
+	predictionOrder        []predictionKey
+	predictionCursor       int
+	predictPlans           []predictedTransaction
+	predictCodeByAddress   map[storage.Address][]byte
+	predictCodeKnown       map[storage.Address]bool
+	predictCodeHashByAddr  map[storage.Address][32]byte
+	predictCodeHashKnown   map[storage.Address]bool
+	predictChains          map[storage.StateAccess]uint64
+	predictGroups          map[predictionGroup]int
+	predictCallOffsets     map[predictionKey]uint64
+	predictObservedSlots   map[storage.Word]struct{}
+	predictUpdatedEntries  map[predictionKey]struct{}
+	plainTransferAverageNS uint64
+	plainTransferSamples   uint64
+	plainCallCount         uint64
 }
 
 func NewGearStick(config GearConfig, logger *slog.Logger) (*GearStick, error) {
 	if err := validateGearConfig(config); err != nil {
 		return nil, err
 	}
-	return &GearStick{
+	gear := &GearStick{
 		config:               config,
 		logger:               logger,
 		gasByTarget:          make(map[storage.Address]uint64, config.MaxTargetSamples),
 		gasObservations:      make(map[storage.Address]gasObservation, config.MaxTargetSamples),
 		targetOrder:          make([]storage.Address, 0, config.MaxTargetSamples),
 		currentProbeInterval: config.ProbeInterval,
-	}, nil
+	}
+	if config.Policy == PredictPolicy {
+		gear.predictions = make(map[predictionKey]*predictionEntry, config.MaxPredictionEntries)
+		gear.predictionOrder = make([]predictionKey, 0, config.MaxPredictionEntries)
+		gear.predictCodeByAddress = make(map[storage.Address][]byte)
+		gear.predictCodeKnown = make(map[storage.Address]bool)
+		gear.predictCodeHashByAddr = make(map[storage.Address][32]byte)
+		gear.predictCodeHashKnown = make(map[storage.Address]bool)
+		gear.predictChains = make(map[storage.StateAccess]uint64)
+		gear.predictGroups = make(map[predictionGroup]int)
+		gear.predictCallOffsets = make(map[predictionKey]uint64)
+		gear.predictObservedSlots = make(map[storage.Word]struct{})
+		gear.predictUpdatedEntries = make(map[predictionKey]struct{})
+	}
+	return gear, nil
 }
 
 func (gear *GearStick) ExecuteBlock(state storage.JournaledState, transactions []core.Transaction) (*BlockResult, error) {
 	if gear == nil {
 		return nil, fmt.Errorf("gear stick cannot be nil")
+	}
+	if gear.config.Policy == PredictPolicy {
+		return gear.executePredictBlock(state, transactions)
 	}
 	var expectedWork uint64
 	if gear.config.Policy == RetryBasedPolicy && (gear.averageGasPerTx > 0 || gear.positiveGasSamples > 0) {

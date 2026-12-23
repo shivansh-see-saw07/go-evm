@@ -19,15 +19,16 @@ var (
 )
 
 func IsPrecompile(address storage.Address) bool {
-	return address == (storage.Address{19: 1}) ||
-		address == (storage.Address{19: 2}) ||
-		address == (storage.Address{19: 3}) ||
-		address == (storage.Address{19: 4}) ||
-		address == (storage.Address{19: 5}) ||
-		address == (storage.Address{19: 6}) ||
-		address == (storage.Address{19: 7}) ||
-		address == (storage.Address{19: 8}) ||
-		address == (storage.Address{19: 9})
+	last := address[len(address)-1]
+	if last == 0 || last > 9 {
+		return false
+	}
+	for _, prefixByte := range address[:len(address)-1] {
+		if prefixByte != 0 {
+			return false
+		}
+	}
+	return true
 }
 
 func Execute(

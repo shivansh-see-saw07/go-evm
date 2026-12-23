@@ -1,0 +1,16 @@
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/shared-to-independent
+    predict_test.go:433: interval=16 transition=shared-to-independent first-correct=2 first-10-consecutive=2 correct=499/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/independent-to-shared
+    predict_test.go:433: interval=16 transition=independent-to-shared first-correct=1 first-10-consecutive=3 correct=499/500 reexecutions=40
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/shared-to-independent
+    predict_test.go:433: interval=64 transition=shared-to-independent first-correct=2 first-10-consecutive=0 correct=5/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/independent-to-shared
+    predict_test.go:433: interval=64 transition=independent-to-shared first-correct=1 first-10-consecutive=6 correct=496/500 reexecutions=230
+--- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks (30.67s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/shared-to-independent (2.96s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/independent-to-shared (9.25s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/shared-to-independent (9.20s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/independent-to-shared (9.26s)
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	30.686s

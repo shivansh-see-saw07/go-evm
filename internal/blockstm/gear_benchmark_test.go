@@ -22,19 +22,430 @@ func BenchmarkGearWorkloads(b *testing.B) {
 	}{
 		{name: "light-independent", make: func() gearBenchmarkWorkload { return makeGearWorkload("light", 32, 8) }},
 		{name: "heavy-independent", make: func() gearBenchmarkWorkload { return makeGearWorkload("heavy", 32, 8) }},
+		{name: "mixed-light-heavy", make: func() gearBenchmarkWorkload { return makeGearWorkload("mixed", 32, 8) }},
 		{name: "hot-sender", make: func() gearBenchmarkWorkload { return makeGearWorkload("hot", 32, 8) }},
 		{name: "contended-storage", make: func() gearBenchmarkWorkload { return makeGearWorkload("storage", 64, 8) }},
 		{name: "alternating-light-heavy", make: func() gearBenchmarkWorkload { return makeGearWorkload("alternating", 32, 8) }},
 	}
 	for _, workload := range workloads {
 		b.Run(workload.name, func(b *testing.B) {
-			for _, mode := range []string{"serial", "serial-mode", "parallel-4", "auto-retry", "auto-timing"} {
+			for _, mode := range []string{"serial", "serial-mode", "parallel-4", "auto-retry", "auto-timing", "auto-predict"} {
 				b.Run(mode, func(b *testing.B) {
 					runGearWorkloadBenchmark(b, workload.make(), mode)
 				})
 			}
 		})
 	}
+}
+
+// BenchmarkPredictGeneralization keeps the policy's overhead setting fixed and
+// measures workloads kept separate from overhead calibration.
+func BenchmarkPredictGeneralization(b *testing.B) {
+	workloads := []struct {
+		name string
+		make func() gearBenchmarkWorkload
+	}{
+		{name: "light", make: func() gearBenchmarkWorkload { return makeGearWorkload("light", 64, 8) }},
+		{name: "heavy", make: func() gearBenchmarkWorkload { return makeGearWorkload("heavy", 64, 8) }},
+		{name: "mixed", make: func() gearBenchmarkWorkload { return makeGearWorkload("mixed", 64, 8) }},
+		{name: "alternating", make: func() gearBenchmarkWorkload { return makeGearWorkload("alternating", 64, 8) }},
+		{name: "shared-slots-25pct", make: func() gearBenchmarkWorkload { return makeRuntimeConflictWorkload(64, 25, 8) }},
+		{name: "shared-slots-50pct", make: func() gearBenchmarkWorkload { return makeRuntimeConflictWorkload(64, 50, 8) }},
+	}
+	for _, workload := range workloads {
+		b.Run(workload.name, func(b *testing.B) {
+			for _, mode := range []string{"serial-mode", "parallel-4", "auto-predict"} {
+				b.Run(mode, func(b *testing.B) {
+					runGearWorkloadBenchmark(b, workload.make(), mode)
+				})
+			}
+		})
+	}
+}
+
+// BenchmarkPredictOverheadCalibration measures serial and parallel execution of
+// light transfers. Use the measured per-block differences as an input to
+// PredictOverheadPerTx; do not tune this on the generalization workloads.
+func BenchmarkPredictOverheadCalibration(b *testing.B) {
+	for _, blockSize := range []int{16, 64, 256, 1_024} {
+		workload := makeGearWorkload("light", blockSize, 1)
+		b.Run(fmt.Sprintf("tx=%d", blockSize), func(b *testing.B) {
+			for _, mode := range []string{"serial-mode", "parallel-4"} {
+				b.Run(mode, func(b *testing.B) {
+					runGearWorkloadBenchmark(b, workload, mode)
+				})
+			}
+		})
+	}
+}
+
+// BenchmarkPredictDecisionTime measures planning and pure selection separately
+// from transaction execution. It reports nanoseconds per block decision.
+func BenchmarkPredictDecisionTime(b *testing.B) {
+	workloads := []struct {
+		name string
+		make func() gearBenchmarkWorkload
+	}{
+		{name: "light", make: func() gearBenchmarkWorkload { return makeGearWorkload("light", 64, 8) }},
+		{name: "heavy", make: func() gearBenchmarkWorkload { return makeGearWorkload("heavy", 64, 8) }},
+		{name: "mixed", make: func() gearBenchmarkWorkload { return makeGearWorkload("mixed", 64, 8) }},
+		{name: "alternating", make: func() gearBenchmarkWorkload { return makeGearWorkload("alternating", 64, 8) }},
+		{name: "shared-slots-25pct", make: func() gearBenchmarkWorkload { return makeRuntimeConflictWorkload(64, 25, 8) }},
+		{name: "shared-slots-50pct", make: func() gearBenchmarkWorkload { return makeRuntimeConflictWorkload(64, 50, 8) }},
+	}
+	for _, workloadCase := range workloads {
+		b.Run(workloadCase.name, func(b *testing.B) {
+			workload := workloadCase.make()
+			state := storage.NewMemoryState()
+			if len(workload.code) > 0 {
+				if err := state.SetCode(workload.contract, workload.code); err != nil {
+					b.Fatal(err)
+				}
+			}
+			config := DefaultGearConfig()
+			config.Policy = PredictPolicy
+			gear, err := NewGearStick(config, nil)
+			if err != nil {
+				b.Fatal(err)
+			}
+			for _, block := range workload.blocks {
+				for _, tx := range block {
+					if err := state.SetBalance(tx.From, storage.Word{31: 2}); err != nil {
+						b.Fatal(err)
+					}
+				}
+			}
+			for _, block := range workload.blocks {
+				plans, _, err := gear.planPredictBlock(state, block)
+				if err != nil {
+					b.Fatal(err)
+				}
+				result, elapsed, err := executePredictSerialBlock(state, block, plans)
+				if err != nil {
+					b.Fatal(err)
+				}
+				gear.updatePredictions(plans, result.Accesses, elapsed)
+			}
+			b.ReportAllocs()
+			b.ResetTimer()
+			for iteration := 0; iteration < b.N; iteration++ {
+				for _, block := range workload.blocks {
+					_, stats, err := gear.planPredictBlock(state, block)
+					if err != nil {
+						b.Fatal(err)
+					}
+					_, _, _ = SelectPredictMode(stats, gear.config)
+				}
+			}
+			if b.N > 0 {
+				decisions := float64(b.N * len(workload.blocks))
+				b.ReportMetric(float64(b.Elapsed().Nanoseconds())/decisions, "ns/decision")
+			}
+		})
+	}
+}
+
+// BenchmarkPredictStageBreakdown separates planning, the serial execution path
+// with optional tracking/timing, and cache-update work. Setup and warm-up are
+// outside the timed regions.
+func BenchmarkPredictStageBreakdown(b *testing.B) {
+	workloads := []struct {
+		name string
+		make func() gearBenchmarkWorkload
+	}{
+		{name: "light", make: func() gearBenchmarkWorkload { return makeGearWorkload("light", 64, 1) }},
+		{name: "shared-slots-25pct", make: func() gearBenchmarkWorkload { return makeRuntimeConflictWorkload(64, 25, 1) }},
+		{name: "shared-slots-50pct", make: func() gearBenchmarkWorkload { return makeRuntimeConflictWorkload(64, 50, 1) }},
+	}
+	for _, workloadCase := range workloads {
+		b.Run(workloadCase.name, func(b *testing.B) {
+			workload := workloadCase.make()
+			block := workload.blocks[0]
+			config := DefaultGearConfig()
+			config.Policy = PredictPolicy
+			gear, err := NewGearStick(config, nil)
+			if err != nil {
+				b.Fatal(err)
+			}
+
+			trainingState, err := newPredictBenchmarkState(workload, block)
+			if err != nil {
+				b.Fatal(err)
+			}
+			trainingPlans, _, err := gear.planPredictBlock(trainingState, block)
+			if err != nil {
+				b.Fatal(err)
+			}
+			trainingResult, elapsed, err := executePredictSerialBlock(trainingState, block, trainingPlans)
+			if err != nil {
+				b.Fatal(err)
+			}
+			gear.updatePredictions(trainingPlans, trainingResult.Accesses, elapsed)
+			warmPlans, _, err := gear.planPredictBlock(trainingState, block)
+			if err != nil {
+				b.Fatal(err)
+			}
+
+			b.Run("plan", func(b *testing.B) {
+				b.ReportAllocs()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					if _, _, err := gear.planPredictBlock(trainingState, block); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+			b.Run("serial-execute", func(b *testing.B) {
+				state, err := newPredictBenchmarkState(workload, block)
+				if err != nil {
+					b.Fatal(err)
+				}
+				b.ReportAllocs()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					reset := state.Snapshot()
+					if _, _, err := executePredictSerialBlock(state, block, warmPlans); err != nil {
+						b.Fatal(err)
+					}
+					if err := state.RevertToSnapshot(reset); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+			untrackedPlans := append([]predictedTransaction(nil), warmPlans...)
+			for index := range untrackedPlans {
+				untrackedPlans[index].profile = false
+			}
+			b.Run("serial-execute-untracked", func(b *testing.B) {
+				state, err := newPredictBenchmarkState(workload, block)
+				if err != nil {
+					b.Fatal(err)
+				}
+				b.ReportAllocs()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					reset := state.Snapshot()
+					if _, _, err := executePredictSerialBlock(state, block, untrackedPlans); err != nil {
+						b.Fatal(err)
+					}
+					if err := state.RevertToSnapshot(reset); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+			b.Run("profile-update", func(b *testing.B) {
+				b.ReportAllocs()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					gear.updatePredictions(warmPlans, trainingResult.Accesses, elapsed)
+				}
+			})
+		})
+	}
+}
+
+func BenchmarkPredictSamplingCosts(b *testing.B) {
+	for _, interval := range []int{1, 4, 16, 64} {
+		b.Run(fmt.Sprintf("interval=%d", interval), func(b *testing.B) {
+			workload := makeRuntimeConflictWorkload(64, 25, 2)
+			config := DefaultGearConfig()
+			config.Policy = PredictPolicy
+			config.PredictSampleInterval = interval
+			gear, err := NewGearStick(config, nil)
+			if err != nil {
+				b.Fatal(err)
+			}
+			state := storage.NewMemoryState()
+			if err := state.SetCode(workload.contract, workload.code); err != nil {
+				b.Fatal(err)
+			}
+			for _, block := range workload.blocks {
+				for _, tx := range block {
+					if err := state.SetBalance(tx.From, storage.Word{31: 2}); err != nil {
+						b.Fatal(err)
+					}
+				}
+			}
+			trainingPlans, _, err := gear.planPredictBlock(state, workload.blocks[0])
+			if err != nil {
+				b.Fatal(err)
+			}
+			trainingResult, elapsed, err := executePredictSerialBlock(state, workload.blocks[0], trainingPlans)
+			if err != nil {
+				b.Fatal(err)
+			}
+			gear.updatePredictions(trainingPlans, trainingResult.Accesses, elapsed)
+			plans, _, err := gear.planPredictBlock(state, workload.blocks[1])
+			if err != nil {
+				b.Fatal(err)
+			}
+			sampleCount := 0
+			for _, plan := range plans {
+				if plan.profile {
+					sampleCount++
+				}
+			}
+
+			for _, variant := range []string{"none", "timing-only", "tracking-only", "timing-and-tracking"} {
+				variant := variant
+				variantPlans := append([]predictedTransaction(nil), plans...)
+				for index := range variantPlans {
+					sampled := plans[index].profile
+					switch variant {
+					case "none":
+						variantPlans[index].profile = false
+						variantPlans[index].trackAccess = false
+					case "timing-only":
+						variantPlans[index].profile = sampled
+						variantPlans[index].trackAccess = false
+					case "tracking-only":
+						variantPlans[index].profile = false
+						variantPlans[index].trackAccess = sampled
+					case "timing-and-tracking":
+						variantPlans[index].profile = sampled
+						variantPlans[index].trackAccess = sampled
+					}
+				}
+				b.Run(variant, func(b *testing.B) {
+					b.ReportAllocs()
+					b.ReportMetric(float64(sampleCount), "samples/block")
+					for i := 0; i < b.N; i++ {
+						reset := state.Snapshot()
+						if _, _, err := executePredictSerialBlock(state, workload.blocks[1], variantPlans); err != nil {
+							b.Fatal(err)
+						}
+						if err := state.RevertToSnapshot(reset); err != nil {
+							b.Fatal(err)
+						}
+					}
+				})
+			}
+		})
+	}
+}
+
+func BenchmarkPredictSlotDrift(b *testing.B) {
+	for _, drift := range []struct {
+		name          string
+		trainingSlots []byte
+		targetSlots   []byte
+	}{
+		{name: "shared-to-independent", trainingSlots: repeatSlot(1, 64), targetSlots: sequentialSlots(2, 64)},
+		{name: "independent-to-shared", trainingSlots: sequentialSlots(2, 64), targetSlots: repeatSlot(1, 64)},
+	} {
+		b.Run(drift.name, func(b *testing.B) {
+			for _, mode := range []string{"serial", "parallel-4", "auto"} {
+				b.Run(mode, func(b *testing.B) {
+					b.ReportAllocs()
+					b.ResetTimer()
+					var retryCount uint64
+					var selectedMode ExecutionMode
+					for i := 0; i < b.N; i++ {
+						b.StopTimer()
+						state, gear, transactions, predictedMode, err := newPredictSlotDriftFixture(
+							drift.trainingSlots, drift.targetSlots,
+						)
+						if err != nil {
+							b.Fatal(err)
+						}
+						b.StartTimer()
+						var result *BlockResult
+						switch mode {
+						case "serial":
+							result, err = ExecuteBlockWithMode(state, transactions, ModeSerial, 0)
+						case "parallel-4":
+							result, err = ExecuteBlock(state, transactions, 4)
+						case "auto":
+							selectedMode = predictedMode
+							result, err = gear.ExecuteBlock(state, transactions)
+						}
+						if err != nil {
+							b.Fatal(err)
+						}
+						b.StopTimer()
+						for _, reexecutions := range result.Reexecutions {
+							retryCount += reexecutions
+						}
+					}
+					if b.N > 0 {
+						b.ReportMetric(float64(retryCount)/float64(b.N), "reexec/block")
+						if mode == "auto" {
+							b.ReportMetric(float64(selectedMode), "selected-mode")
+						}
+					}
+				})
+			}
+		})
+	}
+}
+
+func newPredictSlotDriftFixture(
+	trainingSlots, targetSlots []byte,
+) (*storage.MemoryState, *GearStick, []core.Transaction, ExecutionMode, error) {
+	contract := storage.Address{19: 244}
+	code := append(keccakLoopCode(255), runtimeStorageUpdateCode()...)
+	state := storage.NewMemoryState()
+	if err := state.SetCode(contract, code); err != nil {
+		return nil, nil, nil, ModeSerial, err
+	}
+	training := makeSlotTransactions(contract, trainingSlots, 0)
+	target := makeSlotTransactions(contract, targetSlots, 1)
+	for _, tx := range append(training, target...) {
+		if err := state.SetBalance(tx.From, storage.Word{31: 2}); err != nil {
+			return nil, nil, nil, ModeSerial, err
+		}
+	}
+	for index := range training {
+		training[index].GasLimit = 1_000_000
+		target[index].GasLimit = 1_000_000
+	}
+	config := DefaultGearConfig()
+	config.Policy = PredictPolicy
+	config.PredictSampleInterval = 1
+	gear, err := NewGearStick(config, nil)
+	if err != nil {
+		return nil, nil, nil, ModeSerial, err
+	}
+	if _, err := gear.ExecuteBlock(state, training); err != nil {
+		return nil, nil, nil, ModeSerial, err
+	}
+	_, stats, err := gear.planPredictBlock(state, target)
+	if err != nil {
+		return nil, nil, nil, ModeSerial, err
+	}
+	mode, _, _ := SelectPredictMode(stats, gear.config)
+	return state, gear, target, mode, nil
+}
+
+func repeatSlot(slot byte, count int) []byte {
+	slots := make([]byte, count)
+	for index := range slots {
+		slots[index] = slot
+	}
+	return slots
+}
+
+func sequentialSlots(first byte, count int) []byte {
+	slots := make([]byte, count)
+	for index := range slots {
+		slots[index] = first + byte(index)
+	}
+	return slots
+}
+
+func newPredictBenchmarkState(workload gearBenchmarkWorkload, block []core.Transaction) (*storage.MemoryState, error) {
+	state := storage.NewMemoryState()
+	if len(workload.code) > 0 {
+		if err := state.SetCode(workload.contract, workload.code); err != nil {
+			return nil, err
+		}
+	}
+	for _, tx := range block {
+		if err := state.SetBalance(tx.From, storage.Word{31: 2}); err != nil {
+			return nil, err
+		}
+	}
+	return state, nil
 }
 
 func BenchmarkGearWorkThreshold(b *testing.B) {
@@ -269,7 +680,10 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 	var selectedParallel int
 	var reexecutions uint64
 	var gear *GearStick
-	if mode == "auto" || mode == "auto-retry" || mode == "auto-timing" {
+	if mode == "auto" || mode == "auto-retry" || mode == "auto-timing" || mode == "auto-predict" {
+		if mode == "auto-predict" {
+			config.Policy = PredictPolicy
+		}
 		if mode == "auto-timing" {
 			config.Policy = TimingBasedPolicy
 			config.ProbeInterval = 8
@@ -332,7 +746,7 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 				for _, count := range result.Reexecutions {
 					reexecutions += count
 				}
-			case "auto", "auto-retry", "auto-timing":
+			case "auto", "auto-retry", "auto-timing", "auto-predict":
 				result, err := gear.ExecuteBlock(state, block)
 				if err != nil {
 					b.Fatal(err)
@@ -482,6 +896,8 @@ func makeGearWorkload(kind string, blockSize, blockCount int) gearBenchmarkWorkl
 	switch kind {
 	case "heavy":
 		workload.code = keccakLoopCode(64)
+	case "mixed":
+		workload.code = keccakLoopCode(64)
 	case "storage":
 		workload.code = runtimeStorageUpdateCode()
 	case "alternating":
@@ -505,6 +921,12 @@ func makeGearWorkload(kind string, blockSize, blockCount int) gearBenchmarkWorkl
 			switch kind {
 			case "heavy":
 				target = workload.contract
+			case "mixed":
+				if txIndex%2 == 0 {
+					target = workload.contract
+				} else {
+					target = storage.Address{18: 4, 19: byte(txIndex + 1)}
+				}
 			case "storage":
 				target = workload.contract
 			case "alternating":
@@ -521,11 +943,11 @@ func makeGearWorkload(kind string, blockSize, blockCount int) gearBenchmarkWorkl
 				nonce = uint64(blockIndex*blockSize + txIndex)
 			}
 			gasLimit := uint64(30_000)
-			if kind == "heavy" || (kind == "alternating" && blockIndex%2 == 1) {
+			if kind == "heavy" || (kind == "mixed" && txIndex%2 == 0) || (kind == "alternating" && blockIndex%2 == 1) {
 				gasLimit = 1_000_000
 			}
 			value := storage.Word{31: 1}
-			if kind == "hot" || kind == "heavy" || kind == "storage" || (kind == "alternating" && blockIndex%2 == 1) {
+			if kind == "hot" || kind == "heavy" || kind == "storage" || (kind == "mixed" && txIndex%2 == 0) || (kind == "alternating" && blockIndex%2 == 1) {
 				value = storage.Word{}
 			}
 			transactions[txIndex] = core.Transaction{

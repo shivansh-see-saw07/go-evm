@@ -119,27 +119,26 @@ func FuzzExecuteBlockMatchesSerialExecution(f *testing.F) {
 				secondSerialResults = append(secondSerialResults, result)
 			}
 		}
-		for _, policy := range []GearPolicy{RetryBasedPolicy, TimingBasedPolicy} {
+		for _, policy := range []GearPolicy{RetryBasedPolicy, TimingBasedPolicy, PredictPolicy} {
 			autoState := storage.NewMemoryState()
 			for _, address := range accounts[:senderCount] {
 				if err := autoState.SetBalance(address, storage.Word{30: 0xff, 31: 0xff}); err != nil {
 					t.Fatalf("initialize %v auto balance: %v", policy, err)
 				}
 			}
-			config := GearConfig{
-				Policy:                 policy,
-				Workers:                4,
-				MinTransactions:        1,
-				MinExpectedWork:        0,
-				SerialRetryThreshold:   0.30,
-				ParallelRetryThreshold: 0.10,
-				ProbeInterval:          1,
-				MaxProbeInterval:       512,
-				ProbeBackoff:           ExponentialProbeBackoff,
-				TimingImprovement:      0.10,
-				TimingSmoothing:        0.25,
-				MaxTargetSamples:       64,
-			}
+			config := DefaultGearConfig()
+			config.Policy = policy
+			config.Workers = 4
+			config.MinTransactions = 1
+			config.MinExpectedWork = 0
+			config.SerialRetryThreshold = 0.30
+			config.ParallelRetryThreshold = 0.10
+			config.ProbeInterval = 1
+			config.MaxProbeInterval = 512
+			config.ProbeBackoff = ExponentialProbeBackoff
+			config.TimingImprovement = 0.10
+			config.TimingSmoothing = 0.25
+			config.MaxTargetSamples = 64
 			gear, err := NewGearStick(config, nil)
 			if err != nil {
 				t.Fatalf("create %v auto gear: %v", policy, err)
