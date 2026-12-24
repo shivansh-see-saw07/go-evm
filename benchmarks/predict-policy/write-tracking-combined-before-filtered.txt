@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     723	    143330 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     728	    146829 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     859	    135398 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     795	    138660 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     801	    139156 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     741	    137228 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     710	    152336 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     766	    138305 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     801	    136002 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     718	    140267 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     738	    170940 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     570	    222677 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     628	    161885 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     726	    158633 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     667	    208525 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     686	    179900 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     742	    176438 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     632	    163519 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     626	    176759 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	     656	    160337 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op

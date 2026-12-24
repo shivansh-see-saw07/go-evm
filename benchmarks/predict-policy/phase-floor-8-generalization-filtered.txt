@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21260598 ns/op	   2657542 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809307 B/op	   21294 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21719741 ns/op	   2714936 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809803 B/op	   21297 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21519359 ns/op	   2689876 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809320 B/op	   21294 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21730859 ns/op	   2716323 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809617 B/op	   21296 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21668440 ns/op	   2708525 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809339 B/op	   21294 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21624362 ns/op	   2703013 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809995 B/op	   21298 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21361780 ns/op	   2670194 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2810232 B/op	   21298 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  22139564 ns/op	   2767410 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809304 B/op	   21294 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21103114 ns/op	   2637855 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809336 B/op	   21294 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8        	       5	  21742185 ns/op	   2717741 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2809089 B/op	   21292 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11240700 ns/op	   1405062 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616578 B/op	   12814 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11256090 ns/op	   1406989 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1617088 B/op	   12817 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11537969 ns/op	   1442230 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616735 B/op	   12815 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11225033 ns/op	   1403108 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616745 B/op	   12815 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11512994 ns/op	   1439106 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616680 B/op	   12814 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11378599 ns/op	   1422306 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616619 B/op	   12814 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11341325 ns/op	   1417647 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616808 B/op	   12815 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	      10	  10821402 ns/op	   1352661 ns/block	         3.200 parallel-blocks/op	         0 reexec/block	 1647420 B/op	   13017 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       8	  13024921 ns/op	   1628087 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1577803 B/op	   12559 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8  	       9	  11491499 ns/op	   1436420 ns/block	         3.111 parallel-blocks/op	         0 reexec/block	 1616500 B/op	   12813 allocs/op

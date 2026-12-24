@@ -1,0 +1,10 @@
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/phases=6/interval=64/shared-to-independent
+    predict_test.go:502: phase-floor=6 interval=64 transition=shared-to-independent first-correct=6 first-10-consecutive=6 correct=490/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/phases=6/interval=64/independent-to-shared
+    predict_test.go:502: phase-floor=6 interval=64 transition=independent-to-shared first-correct=1 first-10-consecutive=1 correct=500/500 reexecutions=0
+--- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks (12.54s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/phases=6/interval=64/shared-to-independent (3.28s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/phases=6/interval=64/independent-to-shared (9.25s)
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	12.548s

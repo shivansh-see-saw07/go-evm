@@ -1,0 +1,66 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictDecisionTime/light-8         	     130	    829927 ns/op	    103738 ns/decision	  603882 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     140	    851665 ns/op	    106457 ns/decision	  603844 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     139	    830228 ns/op	    103777 ns/decision	  603842 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     140	    845485 ns/op	    105684 ns/decision	  603886 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     142	    786112 ns/op	     98263 ns/decision	  603844 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     141	    879052 ns/op	    109880 ns/decision	  603844 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     132	    864700 ns/op	    108086 ns/decision	  603847 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     138	    878214 ns/op	    109774 ns/decision	  603849 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     133	    871949 ns/op	    108992 ns/decision	  603845 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/light-8         	     141	    851060 ns/op	    106381 ns/decision	  603843 B/op	     752 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     141	    817686 ns/op	    102209 ns/decision	  310531 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     141	    830859 ns/op	    103856 ns/decision	  310529 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     134	    824048 ns/op	    103003 ns/decision	  310528 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     136	    835014 ns/op	    104375 ns/decision	  310530 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     138	    823292 ns/op	    102907 ns/decision	  310531 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     145	    822080 ns/op	    102758 ns/decision	  310531 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     142	    824907 ns/op	    103111 ns/decision	  310531 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     138	    821505 ns/op	    102687 ns/decision	  310530 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     142	    856485 ns/op	    107059 ns/decision	  310531 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/heavy-8         	     142	    816674 ns/op	    102083 ns/decision	  310530 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     124	    911987 ns/op	    113997 ns/decision	  526725 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     128	    922007 ns/op	    115249 ns/decision	  526724 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     127	    915964 ns/op	    114494 ns/decision	  526729 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     127	    880478 ns/op	    110058 ns/decision	  526723 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     130	    919776 ns/op	    114970 ns/decision	  526722 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     127	    944640 ns/op	    118078 ns/decision	  526724 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     130	    902575 ns/op	    112820 ns/decision	  526723 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     124	    896794 ns/op	    112098 ns/decision	  526730 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     126	    901337 ns/op	    112665 ns/decision	  526726 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/mixed-8         	     123	    897799 ns/op	    112223 ns/decision	  526722 B/op	     728 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     136	    849755 ns/op	    106218 ns/decision	  457186 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     138	    833837 ns/op	    104228 ns/decision	  457188 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     136	    850430 ns/op	    106302 ns/decision	  457190 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     138	    834755 ns/op	    104343 ns/decision	  457185 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     139	    837197 ns/op	    104648 ns/decision	  457192 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     132	    866265 ns/op	    108281 ns/decision	  457189 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     138	    857048 ns/op	    107130 ns/decision	  457192 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     132	    841308 ns/op	    105162 ns/decision	  457187 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     139	    824525 ns/op	    103064 ns/decision	  457190 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/alternating-8   	     133	    861534 ns/op	    107690 ns/decision	  457189 B/op	     676 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     100	   1113810 ns/op	    139223 ns/decision	  458177 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     100	   1015452 ns/op	    126929 ns/decision	  458176 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     111	   1026566 ns/op	    128318 ns/decision	  458177 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     116	   1023192 ns/op	    127893 ns/decision	  458179 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     100	   1012182 ns/op	    126520 ns/decision	  458177 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     116	   1020320 ns/op	    127538 ns/decision	  458178 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     116	   1004140 ns/op	    125516 ns/decision	  458177 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     100	   1027511 ns/op	    128436 ns/decision	  458178 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	      99	   1073352 ns/op	    134165 ns/decision	  458176 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-25pct-8         	     100	   1054589 ns/op	    131821 ns/decision	  458183 B/op	     616 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     132	    875799 ns/op	    109473 ns/decision	  310466 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     135	    882990 ns/op	    110372 ns/decision	  310466 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     135	    862420 ns/op	    107801 ns/decision	  310464 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     136	    907799 ns/op	    113473 ns/decision	  310465 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     134	    872516 ns/op	    109063 ns/decision	  310464 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     134	    878569 ns/op	    109819 ns/decision	  310466 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     136	    905371 ns/op	    113170 ns/decision	  310464 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     136	    892553 ns/op	    111568 ns/decision	  310466 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     136	    867871 ns/op	    108482 ns/decision	  310464 B/op	     600 allocs/op
+BenchmarkPredictDecisionTime/shared-slots-50pct-8         	     135	    883340 ns/op	    110416 ns/decision	  310464 B/op	     600 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	14.469s

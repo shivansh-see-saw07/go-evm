@@ -20,35 +20,22 @@ The gear chooses a mode **once per block**; it does not change execution mode in
 
 Predict and timing do not consistently meet the original goal of staying within 10% of the faster fixed mode. Predict can be worse during cold start, on mixed workloads, or after access patterns change. See the benchmark tables and the [detailed gear reports](gear-stage1-timing-report.md) for measured limitations.
 
-## Predict policy: cold start and steady state
+## Predict gear vs Geth: matched KECCAK workload
 
-These matched synthetic call-batch runs use the same KECCAK bytecode and call workload across go-evm modes and Geth's `runtime.Call`. Times are **µs per block**; each operation is one block of the listed transaction count. Cold start uses three untimed warm-up blocks; steady state uses ten. The predictor used serial for timed 8-loop cases and parallel for timed 64-loop cases in the steady-state run. Cold-start 64-loop cases took longer to learn: only the 64-transaction case switched during its timed sample.
+This table reports **only go-evm predict mode and Geth**. The benchmark runs the same KECCAK bytecode, number of calls, gas limit, empty input, zero value, and initial contract code. It uses ten samples (`-benchtime=100ms -count=10 -benchmem`), ten untimed warm-up blocks, and setup outside the timer. Times are median **µs per block-sized batch**; the percentage is `(predict / Geth) - 1`, so a negative value means predict took less time.
 
-**Cold start: 3 untimed warm-up blocks**
+| KECCAK loops/call | Calls/block | go-evm predict | Geth sequential `EVM.Run` | Predict vs Geth | Predict mode in timed blocks | Gas/block, both sides |
+|---:|---:|---:|---:|---:|---|---:|
+| 8 | 64 | 821.3 | 773.8 | +6.1% | Serial | 40,448 |
+| 8 | 1,000 | 12,680 | 11,990 | +5.8% | Serial | 632,000 |
+| 8 | 5,000 | 64,040 | 60,260 | +6.3% | Serial | 3,160,000 |
+| 64 | 64 | 2,455 | 4,761 | -48.4% | Parallel | 320,000 |
+| 64 | 1,000 | 34,620 | 71,240 | -51.4% | Parallel | 5,000,000 |
+| 64 | 5,000 | 162,200 | 361,600 | -55.1% | Parallel | 25,000,000 |
 
-| KECCAK loops/call | Tx/block | Serial | Block-STM, 4 workers | Retry gear | Predict gear | Geth `runtime.Call` | Faster fixed | Predict vs faster fixed | Predict timed mode |
-|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
-| 8 | 64 | 888.5 | 1,475 | 807.9 | 846.7 | 1,134 | Serial | -4.7% | Serial |
-| 8 | 1,000 | 12,660 | 14,980 | 15,010 | 13,090 | 17,270 | Serial | +3.4% | Serial |
-| 8 | 5,000 | 63,030 | 61,400 | 62,350 | 64,490 | 94,770 | Block-STM | +5.0% | Serial |
-| 64 | 64 | 5,604 | 2,503 | 2,761 | 3,007 | 5,700 | Block-STM | +20.1% | Serial, then parallel |
-| 64 | 1,000 | 84,870 | 34,260 | 37,050 | 84,270 | 77,440 | Block-STM | +146.0% | Serial |
-| 64 | 5,000 | 432,800 | 167,900 | 162,600 | 422,800 | 391,800 | Block-STM | +151.8% | Serial |
+For these workloads, predict stayed serial on light calls and selected parallel on heavy calls after learning. The timings show a useful heavy-compute result, but they are **not a strict apples-to-apples EVM or client comparison**: go-evm's predict path executes transactions and a block, while the Geth side runs direct frames sequentially. The benchmark measures the overhead and benefit of those respective paths, not identical APIs. Do not interpret the percentages as a general go-evm-vs-Geth performance claim.
 
-**Steady state: 10 untimed warm-up blocks**
-
-| KECCAK loops/call | Tx/block | Serial | Block-STM, 4 workers | Retry gear | Predict gear | Geth `runtime.Call` | Faster fixed | Predict vs faster fixed | Predict timed mode |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 8 | 64 | 835.2 | 1,228 | 814.8 | 842.9 | 1,276 | Serial | +0.9% | Serial |
-| 8 | 1,000 | 12,270 | 14,710 | 14,510 | 12,840 | 17,390 | Serial | +4.6% | Serial |
-| 8 | 5,000 | 63,290 | 62,650 | 62,350 | 63,940 | 86,100 | Block-STM | +2.1% | Serial |
-| 64 | 64 | 5,438 | 2,445 | 2,497 | 2,528 | 5,063 | Block-STM | +3.4% | Parallel |
-| 64 | 1,000 | 84,680 | 34,520 | 33,980 | 35,020 | 77,560 | Block-STM | +1.4% | Parallel |
-| 64 | 5,000 | 446,000 | 174,000 | 174,600 | 163,200 | 385,700 | Block-STM | -6.2% | Parallel |
-
-The nominal -6.2% at 64 loops / 5,000 transactions is within substantial fixed-parallel sample variation; it is not evidence that auto makes execution faster. Predict's per-block decision work and learning delay are included in its time. Geth here runs sequential `runtime.Call` calls; it is not Geth's transaction/block processor, so these rows are **not** a full EVM or client apples-to-apples result.
-
-Details, reproduction commands, raw samples, and `benchstat` files: [`benchmarks/gethcompare/gear_predict_report.md`](benchmarks/gethcompare/gear_predict_report.md).
+Detailed methodology, limitations, raw samples, and `benchstat` output: [`benchmarks/gethcompare/shanghai_gear_switch_report.md`](benchmarks/gethcompare/shanghai_gear_switch_report.md). The raw full matrix is [`shanghai_full_matrix_bench.txt`](benchmarks/gethcompare/shanghai_full_matrix_bench.txt).
 
 ## Fresh predict shared-slot and slot-drift benchmarks
 
@@ -90,11 +77,13 @@ The store now indexes keys by transaction, including estimate markers. Retry cle
 
 These are internal 4-worker Block-STM benchmarks with 25% of transactions sharing a storage key, compared across ten samples. The index adds a small allocation cost (about 2–3% more bytes in these cases).
 
-## Comparison with go-ethereum
+## Comparison scope and limits
 
-A scoped synthetic call benchmark compares the same KECCAK bytecode, call counts, gas limit, input, value, and initial contract code using go-evm's `RunWithState` and official go-ethereum v1.16.9's `runtime.Call`. These are public API-path measurements, not a pure interpreter comparison: the wrappers do different setup work. The benchmark is not a full transaction- or block-processor comparison. go-evm's simplified transaction path omits intrinsic transaction gas and fee processing, so its serial and Block-STM block results must not be presented as a general speed comparison with Geth's transaction pipeline.
+The Geth version in this benchmark is official go-ethereum v1.16.9, configured for the mainnet Shanghai activation context (block 17,034,870; timestamp 1,681,338,455). The measured Geth baseline is **sequential direct `vm.EVM.Run` frames**; the benchmark does not invoke Geth's transaction or block processor. Geth v1.16.9's block processor also applies transactions in order ([source](https://github.com/ethereum/go-ethereum/blob/v1.16.9/core/state_processor.go)). Newer Geth source has a BAL-driven parallel block path that requires Amsterdam and a block access list, and uses `GOMAXPROCS` workers; that later-fork path is not active in this Shanghai comparison ([source](https://github.com/ethereum/go-ethereum/blob/v1.17.10/core/state_processor_parallel.go)).
 
-The comparison also found a gas-accounting mismatch: Geth charges 3 more gas per call for expanding fresh memory to 32 bytes; go-evm currently omits that charge. See the detailed report linked above for the exact results and caveats.
+The tested opcode subset has matching gas totals, including the tested KECCAK memory expansion. This does not establish full Shanghai gas or state equivalence. The benchmark does not cover full transaction validity, intrinsic gas, fees, receipts, all opcodes, state-heavy contracts, failure behavior across the full fork rules, or Geth's block pipeline. go-evm has no fork selector and is a partial EVM. Therefore, report only the workload results above, with their path mismatch stated; do not claim go-evm is generally faster than Geth.
+
+The Geth comparison intentionally does not put go-evm's fixed 4/8-worker rows in the Geth table. Those are go-evm-only controls that help measure predict's internal decision quality; Geth v1.16.9's tested Shanghai frame path does not expose corresponding fixed worker settings.
 
 ## Limits
 
@@ -102,4 +91,4 @@ The comparison also found a gas-accounting mismatch: Geth charges 3 more gas per
 - Gear selection is experimental, once per block, and does not interrupt or switch a block already executing.
 - Predictor decisions depend on learned call and slot histories; cold start and workload drift can make them substantially slower than the faster fixed mode.
 - Internal synthetic benchmarks are not production traces or a substitute for fork-specific conformance testing.
-- The Geth comparison uses sequential `runtime.Call`, not Geth's transaction pipeline. No claim is made that go-evm is faster than Geth in general.
+- The reported Geth baseline is sequential direct `vm.EVM.Run` frames, not Geth's transaction or block pipeline. The workload and tested gas match, but the execution scopes do not; no claim is made that go-evm is faster than Geth in general.

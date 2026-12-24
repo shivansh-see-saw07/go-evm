@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  248277	       457.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  262186	       546.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  281398	       439.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  275401	       456.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  275874	       434.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  279546	       452.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  273195	       452.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  270936	       435.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  274544	       433.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/light/profile-update-8         	  272662	       433.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23005	      5230 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23473	      5330 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23506	      5136 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   22743	      5846 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23160	      5794 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23708	      5450 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23428	      5389 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23451	      5550 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23625	      5112 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPredictStageBreakdown/shared-slots-25pct/profile-update-8         	   23252	      5186 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	3.167s

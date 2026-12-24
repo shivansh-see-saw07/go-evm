@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     723	    143330 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     728	    146829 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     859	    135398 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     795	    138660 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     801	    139156 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     741	    137228 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     710	    152336 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     766	    138305 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     801	    136002 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8               	     718	    140267 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     698	    163966 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     651	    168051 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     750	    150226 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     692	    152532 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     787	    149429 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     738	    159469 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     702	    150671 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     717	    152165 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     672	    156969 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/tracking-only-8      	     718	    160898 ns/op	         4.000 samples/block	   70232 B/op	     961 allocs/op

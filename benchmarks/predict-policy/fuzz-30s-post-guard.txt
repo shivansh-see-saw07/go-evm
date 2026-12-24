@@ -1,0 +1,15 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/513 completed
+fuzz: elapsed: 1s, gathering baseline coverage: 513/513 completed, now fuzzing with 8 workers
+fuzz: elapsed: 3s, execs: 1613 (538/sec), new interesting: 2 (total: 515)
+fuzz: elapsed: 6s, execs: 4240 (876/sec), new interesting: 2 (total: 515)
+fuzz: elapsed: 9s, execs: 7554 (1105/sec), new interesting: 4 (total: 517)
+fuzz: elapsed: 12s, execs: 11960 (1467/sec), new interesting: 4 (total: 517)
+fuzz: elapsed: 15s, execs: 15884 (1310/sec), new interesting: 5 (total: 518)
+fuzz: elapsed: 18s, execs: 19714 (1277/sec), new interesting: 6 (total: 519)
+fuzz: elapsed: 21s, execs: 23667 (1317/sec), new interesting: 6 (total: 519)
+fuzz: elapsed: 24s, execs: 28071 (1469/sec), new interesting: 7 (total: 520)
+fuzz: elapsed: 27s, execs: 32250 (1393/sec), new interesting: 7 (total: 520)
+fuzz: elapsed: 30s, execs: 36465 (1405/sec), new interesting: 8 (total: 521)
+fuzz: elapsed: 30s, execs: 36465 (0/sec), new interesting: 8 (total: 521)
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	30.427s

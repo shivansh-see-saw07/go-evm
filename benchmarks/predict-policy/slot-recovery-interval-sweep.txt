@@ -1,0 +1,28 @@
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=8/shared-to-independent
+    predict_test.go:434: interval=8 transition=shared-to-independent first-correct=2 first-10-consecutive=2 correct=499/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=8/independent-to-shared
+    predict_test.go:434: interval=8 transition=independent-to-shared first-correct=1 first-10-consecutive=1 correct=500/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/shared-to-independent
+    predict_test.go:434: interval=16 transition=shared-to-independent first-correct=2 first-10-consecutive=2 correct=499/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/independent-to-shared
+    predict_test.go:434: interval=16 transition=independent-to-shared first-correct=1 first-10-consecutive=1 correct=500/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=32/shared-to-independent
+    predict_test.go:434: interval=32 transition=shared-to-independent first-correct=2 first-10-consecutive=2 correct=499/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=32/independent-to-shared
+    predict_test.go:434: interval=32 transition=independent-to-shared first-correct=1 first-10-consecutive=1 correct=500/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/shared-to-independent
+    predict_test.go:434: interval=64 transition=shared-to-independent first-correct=0 first-10-consecutive=0 correct=0/500 reexecutions=0
+=== RUN   TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/independent-to-shared
+    predict_test.go:434: interval=64 transition=independent-to-shared first-correct=1 first-10-consecutive=1 correct=500/500 reexecutions=0
+--- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks (55.49s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=8/shared-to-independent (3.01s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=8/independent-to-shared (9.33s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/shared-to-independent (2.97s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=16/independent-to-shared (9.33s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=32/shared-to-independent (2.98s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=32/independent-to-shared (9.29s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/shared-to-independent (9.31s)
+    --- PASS: TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks/interval=64/independent-to-shared (9.27s)
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	55.497s

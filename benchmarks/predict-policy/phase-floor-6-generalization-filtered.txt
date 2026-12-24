@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      62	  18861970 ns/op	   2357743 ns/block	         7.903 parallel-blocks/op	         0 reexec/block	 3332022 B/op	   24730 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      64	  18437390 ns/op	   2304671 ns/block	         7.906 parallel-blocks/op	         0 reexec/block	 3332974 B/op	   24738 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      62	  17542898 ns/op	   2192860 ns/block	         7.903 parallel-blocks/op	         0 reexec/block	 3331461 B/op	   24729 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      68	  17943035 ns/op	   2242877 ns/block	         7.912 parallel-blocks/op	         0 reexec/block	 3334240 B/op	   24748 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      66	  18461122 ns/op	   2307637 ns/block	         7.909 parallel-blocks/op	         0 reexec/block	 3333319 B/op	   24742 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      66	  17696604 ns/op	   2212073 ns/block	         7.909 parallel-blocks/op	         0 reexec/block	 3333349 B/op	   24742 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      66	  17742804 ns/op	   2217848 ns/block	         7.909 parallel-blocks/op	         0 reexec/block	 3333443 B/op	   24742 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      63	  16841227 ns/op	   2105151 ns/block	         7.905 parallel-blocks/op	         0 reexec/block	 3331968 B/op	   24733 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      68	  17164009 ns/op	   2145498 ns/block	         7.912 parallel-blocks/op	         0 reexec/block	 3334358 B/op	   24748 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-8         	      70	  17348754 ns/op	   2168592 ns/block	         7.914 parallel-blocks/op	         0 reexec/block	 3335436 B/op	   24755 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     123	   8920725 ns/op	   1115090 ns/block	         3.951 parallel-blocks/op	         0 reexec/block	 1908831 B/op	   14737 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     130	   9199578 ns/op	   1149946 ns/block	         3.954 parallel-blocks/op	         0 reexec/block	 1909667 B/op	   14742 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     129	   9096391 ns/op	   1137048 ns/block	         3.953 parallel-blocks/op	         0 reexec/block	 1909576 B/op	   14742 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     121	   9534761 ns/op	   1191844 ns/block	         3.950 parallel-blocks/op	         0 reexec/block	 1908558 B/op	   14735 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     121	   9637862 ns/op	   1204731 ns/block	         3.950 parallel-blocks/op	         0 reexec/block	 1908447 B/op	   14734 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     122	   9559062 ns/op	   1194882 ns/block	         3.951 parallel-blocks/op	         0 reexec/block	 1908836 B/op	   14737 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     126	   9441266 ns/op	   1180157 ns/block	         3.952 parallel-blocks/op	         0 reexec/block	 1909158 B/op	   14739 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     122	   9402302 ns/op	   1175286 ns/block	         3.951 parallel-blocks/op	         0 reexec/block	 1908711 B/op	   14736 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     126	   9358249 ns/op	   1169780 ns/block	         3.952 parallel-blocks/op	         0 reexec/block	 1909165 B/op	   14739 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-8   	     127	   9422079 ns/op	   1177758 ns/block	         3.953 parallel-blocks/op	         0 reexec/block	 1909199 B/op	   14739 allocs/op

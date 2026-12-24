@@ -1,0 +1,152 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/benchmarks/gethcompare
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+                                                                │ shanghai_parallel_bench.txt │
+                                                                │           sec/op            │
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                        5.522m ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                  2.407m ±  2%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-8-workers-8                  2.169m ± 11%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                        2.484m ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/geth-evm-run-8                        4.788m ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                        84.27m ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                  35.13m ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-8-workers-8                  25.99m ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                        34.18m ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/geth-evm-run-8                        72.00m ±  2%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                        426.3m ±  1%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                  160.2m ±  4%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-8-workers-8                  108.9m ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                        161.4m ± 27%
+GearVersusGethCallBatches/work=064/tx=5000/geth-evm-run-8                        378.0m ± 13%
+geomean                                                                          31.47m
+
+                                                                │ shanghai_parallel_bench.txt │
+                                                                │          gas/block          │
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                         320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                   320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-8-workers-8                   320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                         320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/geth-evm-run-8                         320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                         5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                   5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-8-workers-8                   5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                         5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/geth-evm-run-8                         5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                         25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                   25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-8-workers-8                   25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                         25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/geth-evm-run-8                         25.00M ± 0%
+geomean                                                                           3.420M
+
+                                                                │ shanghai_parallel_bench.txt │
+                                                                │          sec/block          │
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                        5.522m ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                  2.407m ±  2%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-8-workers-8                  2.169m ± 11%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                        2.484m ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/geth-evm-run-8                        4.788m ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                        84.26m ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                  35.12m ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-8-workers-8                  25.99m ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                        34.18m ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/geth-evm-run-8                        72.00m ±  2%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                        426.3m ±  1%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                  160.2m ±  4%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-8-workers-8                  108.9m ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                        161.4m ± 27%
+GearVersusGethCallBatches/work=064/tx=5000/geth-evm-run-8                        378.0m ± 13%
+geomean                                                                          31.47m
+
+                                                                │ shanghai_parallel_bench.txt │
+                                                                │           sec/tx            │
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                        86.28µ ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                  37.61µ ±  2%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-8-workers-8                  33.89µ ± 11%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                        38.82µ ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/geth-evm-run-8                        74.82µ ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                        84.26µ ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                  35.12µ ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-8-workers-8                  25.99µ ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                        34.18µ ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/geth-evm-run-8                        72.00µ ±  2%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                        85.25µ ±  1%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                  32.05µ ±  4%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-8-workers-8                  21.78µ ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                        32.28µ ± 27%
+GearVersusGethCallBatches/work=064/tx=5000/geth-evm-run-8                        75.59µ ± 13%
+geomean                                                                          46.01µ
+
+                                                                │ shanghai_parallel_bench.txt │
+                                                                │            B/op             │
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                        50.62Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                  404.0Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-8-workers-8                  404.4Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                        404.0Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/geth-evm-run-8                        98.16Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                        791.1Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                  6.300Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-8-workers-8                  6.301Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                        6.301Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/geth-evm-run-8                        1.497Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                        3.926Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                  30.57Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-8-workers-8                  30.57Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                        30.57Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/geth-evm-run-8                        7.492Mi ± 0%
+geomean                                                                          2.105Mi
+
+                                                                │ shanghai_parallel_bench.txt │
+                                                                │          allocs/op          │
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                          842.0 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                   3.181k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-8-workers-8                   3.189k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                         3.188k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/geth-evm-run-8                          832.0 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                         13.01k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                   49.37k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-8-workers-8                   49.38k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                         49.38k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/geth-evm-run-8                         13.01k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                         65.02k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                   247.1k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-8-workers-8                   247.1k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                         247.1k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/geth-evm-run-8                         65.04k ± 0%
+geomean                                                                           19.86k
+
+                                                          │ shanghai_parallel_bench.txt │
+                                                          │   parallel-warmup-blocks    │
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                    4.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                    4.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                    4.000 ± 0%
+geomean                                                                      4.000
+
+                                                          │ shanghai_parallel_bench.txt │
+                                                          │      postrun-parallel       │
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                    1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                    1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                    1.000 ± 0%
+geomean                                                                      1.000
+
+                                                          │ shanghai_parallel_bench.txt │
+                                                          │    postrun-probe-blocks     │
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                    1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                    1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                    1.000 ± 0%
+geomean                                                                      1.000
+
+                                                          │ shanghai_parallel_bench.txt │
+                                                          │    serial-warmup-blocks     │
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                    6.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                    6.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                    6.000 ± 0%
+geomean                                                                      6.000
+
+                                                          │ shanghai_parallel_bench.txt │
+                                                          │        warmup-blocks        │
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                    10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                    10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                    10.00 ± 0%
+geomean                                                                      10.00

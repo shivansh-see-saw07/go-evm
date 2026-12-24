@@ -1,0 +1,66 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18807574 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18984386 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18609859 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18742024 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18855322 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18766058 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  19136597 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18568432 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  18718733 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8  	       6	  19032250 ns/op	         0 reexec/block	   82784 B/op	     916 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      19	   6027864 ns/op	         0 reexec/block	  560078 B/op	    4203 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      21	   5809453 ns/op	         0 reexec/block	  560183 B/op	    4204 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      19	   5772302 ns/op	         0 reexec/block	  560237 B/op	    4203 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      21	   5878682 ns/op	         0 reexec/block	  559669 B/op	    4202 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      21	   5782833 ns/op	         0 reexec/block	  559712 B/op	    4202 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      20	   5949227 ns/op	         0 reexec/block	  559941 B/op	    4203 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      21	   5894790 ns/op	         0 reexec/block	  559531 B/op	    4202 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      19	   5912630 ns/op	         0 reexec/block	  559711 B/op	    4203 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      20	   5801572 ns/op	         0 reexec/block	  559931 B/op	    4203 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8         	      21	   5840758 ns/op	         0 reexec/block	  559571 B/op	    4202 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  19242984 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  18667992 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  18771233 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  19279409 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  19859878 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  19086510 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  18876982 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  18816788 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  18913716 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8               	       6	  20006502 ns/op	         0 reexec/block	         0 selected-mode	  202152 B/op	    1759 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18571341 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  19142064 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18807835 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  19680758 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18756226 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18615195 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18300211 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18512079 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18392013 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8             	       6	  18890119 ns/op	         0 reexec/block	   61144 B/op	     907 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  22591473 ns/op	        53.00 reexec/block	  841870 B/op	    6855 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  24591053 ns/op	        60.00 reexec/block	  882564 B/op	    7211 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  21805808 ns/op	        51.80 reexec/block	  834462 B/op	    6792 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  22605976 ns/op	        56.00 reexec/block	  859236 B/op	    7007 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       4	  25855160 ns/op	        60.50 reexec/block	  885932 B/op	    7238 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       6	  24193526 ns/op	        59.33 reexec/block	  878570 B/op	    7176 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  22543235 ns/op	        54.00 reexec/block	  847307 B/op	    6904 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  24589999 ns/op	        61.00 reexec/block	  888571 B/op	    7262 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  22674899 ns/op	        56.20 reexec/block	  861144 B/op	    7020 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8         	       5	  22521316 ns/op	        53.40 reexec/block	  844036 B/op	    6875 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       5	  24028246 ns/op	        59.00 reexec/block	         1.000 selected-mode	  876619 B/op	    7159 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       6	  25055724 ns/op	        60.33 reexec/block	         1.000 selected-mode	  884434 B/op	    7227 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       4	  26506246 ns/op	        55.75 reexec/block	         1.000 selected-mode	  857700 B/op	    6994 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       4	  25059680 ns/op	        59.00 reexec/block	         1.000 selected-mode	  876232 B/op	    7157 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       5	  21086057 ns/op	        51.60 reexec/block	         1.000 selected-mode	  833326 B/op	    6782 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       5	  23220536 ns/op	        57.60 reexec/block	         1.000 selected-mode	  868644 B/op	    7090 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       5	  24398859 ns/op	        60.60 reexec/block	         1.000 selected-mode	  885940 B/op	    7241 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       4	  25109724 ns/op	        59.25 reexec/block	         1.000 selected-mode	  878480 B/op	    7175 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       5	  21246056 ns/op	        50.00 reexec/block	         1.000 selected-mode	  823998 B/op	    6700 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8               	       5	  22593584 ns/op	        54.60 reexec/block	         1.000 selected-mode	  850766 B/op	    6934 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	21.642s

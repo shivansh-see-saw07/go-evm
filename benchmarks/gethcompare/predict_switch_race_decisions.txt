@@ -1,0 +1,6 @@
+=== RUN   TestPredictSwitchesFromLightToHeavyAgainstShanghai
+    compare_test.go:236: predict workload=light loops=8 modes=[serial serial serial serial serial serial parallel parallel parallel parallel]
+    compare_test.go:236: predict workload=heavy loops=255 modes=[serial serial serial serial serial serial parallel parallel parallel parallel]
+--- PASS: TestPredictSwitchesFromLightToHeavyAgainstShanghai (1.17s)
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/benchmarks/gethcompare	2.235s

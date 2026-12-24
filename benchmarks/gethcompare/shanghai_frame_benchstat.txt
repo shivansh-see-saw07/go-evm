@@ -1,0 +1,115 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/benchmarks/gethcompare
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+                                              │ shanghai_frame_bench.txt │
+                                              │          sec/op          │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8                757.3µ ± 3%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8                781.6µ ± 1%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8                11.89m ± 2%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8                12.37m ± 4%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8                59.40m ± 3%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8                62.58m ± 2%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8                5.443m ± 2%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8                4.780m ± 2%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8                82.57m ± 5%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8                74.06m ± 1%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8                421.7m ± 1%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8                366.0m ± 2%
+geomean                                                      21.14m
+
+                                              │ shanghai_frame_bench.txt │
+                                              │       calls/block        │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8                 64.00 ± 0%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8                 64.00 ± 0%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8                1.000k ± 0%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8                1.000k ± 0%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8                5.000k ± 0%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8                5.000k ± 0%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8                 64.00 ± 0%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8                 64.00 ± 0%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8                1.000k ± 0%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8                1.000k ± 0%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8                5.000k ± 0%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8                5.000k ± 0%
+geomean                                                       684.0
+
+                                              │ shanghai_frame_bench.txt │
+                                              │        gas/block         │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8                40.45k ± 0%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8                40.45k ± 0%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8                632.0k ± 0%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8                632.0k ± 0%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8                3.160M ± 0%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8                3.160M ± 0%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8                320.0k ± 0%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8                320.0k ± 0%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8                5.000M ± 0%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8                5.000M ± 0%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8                25.00M ± 0%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8                25.00M ± 0%
+geomean                                                      1.216M
+
+                                              │ shanghai_frame_bench.txt │
+                                              │        sec/block         │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8                757.3µ ± 3%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8                781.6µ ± 1%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8                11.89m ± 2%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8                12.37m ± 4%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8                59.40m ± 3%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8                62.58m ± 2%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8                5.442m ± 2%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8                4.780m ± 2%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8                82.57m ± 5%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8                74.06m ± 1%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8                421.7m ± 1%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8                366.0m ± 2%
+geomean                                                      21.14m
+
+                                              │ shanghai_frame_bench.txt │
+                                              │         sec/call         │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8                11.83µ ± 3%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8                12.21µ ± 1%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8                11.89µ ± 2%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8                12.37µ ± 4%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8                11.88µ ± 3%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8                12.52µ ± 2%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8                85.04µ ± 2%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8                74.69µ ± 2%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8                82.57µ ± 5%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8                74.06µ ± 1%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8                84.34µ ± 1%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8                73.20µ ± 2%
+geomean                                                      30.90µ
+
+                                              │ shanghai_frame_bench.txt │
+                                              │           B/op           │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8               43.00Ki ± 0%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8               98.13Ki ± 0%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8               671.9Ki ± 0%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8               1.497Mi ± 0%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8               3.281Mi ± 0%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8               7.488Mi ± 0%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8               43.00Ki ± 0%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8               98.12Ki ± 0%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8               671.9Ki ± 0%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8               1.499Mi ± 0%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8               3.281Mi ± 0%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8               7.487Mi ± 0%
+geomean                                                     694.3Ki
+
+                                              │ shanghai_frame_bench.txt │
+                                              │        allocs/op         │
+KECCAKLoop/work=008/calls=0064/go-evm-frame-8                 704.0 ± 0%
+KECCAKLoop/work=008/calls=0064/geth-evm-run-8                 832.0 ± 0%
+KECCAKLoop/work=008/calls=1000/go-evm-frame-8                11.00k ± 0%
+KECCAKLoop/work=008/calls=1000/geth-evm-run-8                13.01k ± 0%
+KECCAKLoop/work=008/calls=5000/go-evm-frame-8                55.00k ± 0%
+KECCAKLoop/work=008/calls=5000/geth-evm-run-8                65.03k ± 0%
+KECCAKLoop/work=064/calls=0064/go-evm-frame-8                 704.0 ± 0%
+KECCAKLoop/work=064/calls=0064/geth-evm-run-8                 832.0 ± 0%
+KECCAKLoop/work=064/calls=1000/go-evm-frame-8                11.00k ± 0%
+KECCAKLoop/work=064/calls=1000/geth-evm-run-8                13.01k ± 0%
+KECCAKLoop/work=064/calls=5000/go-evm-frame-8                55.00k ± 0%
+KECCAKLoop/work=064/calls=5000/geth-evm-run-8                65.03k ± 0%
+geomean                                                      8.181k

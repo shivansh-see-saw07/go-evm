@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8001	    154229 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8276	    153153 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    7478	    140059 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8409	    143013 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8202	    149289 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8570	    143299 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8403	    139473 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8673	    137499 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8420	    136815 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/none-8    	    8835	    139218 ns/op	         4.000 samples/block	   63704 B/op	     909 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    8193	    145568 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    8095	    147340 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    8288	    150347 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7059	    156430 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7888	    155370 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7816	    152340 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7981	    149581 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7806	    154077 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7261	    149888 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+BenchmarkPredictSamplingCosts/interval=16/timing-and-tracking-8         	    7191	    146390 ns/op	         4.000 samples/block	   66776 B/op	     937 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	37.450s
