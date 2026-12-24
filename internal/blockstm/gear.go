@@ -80,6 +80,7 @@ type GearConfig struct {
 
 func DefaultGearConfig() GearConfig {
 	return GearConfig{
+		Policy:                    PredictPolicy,
 		Workers:                   4,
 		MinTransactions:           2,
 		MinExpectedWork:           50_000,

@@ -1,0 +1,306 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+BenchmarkPredictGeneralization/light/serial-mode-8         	     133	    876682 ns/op	    109584 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446973 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     144	    807709 ns/op	    100962 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446972 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     134	    867141 ns/op	    108392 ns/block	         0 parallel-blocks/op	         0 reexec/block	  447010 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     134	    830115 ns/op	    103763 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446970 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     136	    830146 ns/op	    103767 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446971 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     139	    835406 ns/op	    104425 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446968 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     138	    834344 ns/op	    104292 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446973 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     134	    846135 ns/op	    105766 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446971 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     138	    841133 ns/op	    105141 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446969 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/serial-mode-8         	     134	    829230 ns/op	    103653 ns/block	         0 parallel-blocks/op	         0 reexec/block	  446970 B/op	    4723 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      10	  10289266 ns/op	   1286148 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4895638 B/op	   34618 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      10	  10050260 ns/op	   1256262 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4893852 B/op	   34615 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      13	   9837428 ns/op	   1229670 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4895201 B/op	   34617 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      12	   9848534 ns/op	   1231056 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4894242 B/op	   34617 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      10	  10159340 ns/op	   1269903 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4892691 B/op	   34615 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      10	  10498162 ns/op	   1312257 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4892793 B/op	   34614 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      12	  10447242 ns/op	   1305891 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4893232 B/op	   34617 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      12	  10262560 ns/op	   1282804 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4892572 B/op	   34613 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      12	  10114551 ns/op	   1264310 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4893398 B/op	   34616 allocs/op
+BenchmarkPredictGeneralization/light/parallel-4-8          	      10	  10086753 ns/op	   1260829 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4892798 B/op	   34614 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     124	    915208 ns/op	    114400 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     127	    929453 ns/op	    116181 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483880 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     122	    956589 ns/op	    119573 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483882 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     121	    956885 ns/op	    119610 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483884 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     127	    928890 ns/op	    116110 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     126	    932106 ns/op	    116512 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483880 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     126	    946056 ns/op	    118256 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     123	    940704 ns/op	    117587 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     124	    917533 ns/op	    114691 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-6-8         	     127	    925540 ns/op	    115692 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     126	    961012 ns/op	    120126 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483883 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     121	    946390 ns/op	    118298 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483885 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     123	    920303 ns/op	    115037 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483882 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     126	    953370 ns/op	    119170 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483882 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     100	   1036748 ns/op	    129591 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483895 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     100	   1002726 ns/op	    125340 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483893 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     100	   1021954 ns/op	    127742 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483895 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     124	    946855 ns/op	    118356 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483883 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     122	    950505 ns/op	    118812 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483886 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/light/auto-predict-floor-8-8         	     124	    951318 ns/op	    118914 ns/block	         0 parallel-blocks/op	         0 reexec/block	  483881 B/op	    4739 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43922465 ns/op	   5490258 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  44183961 ns/op	   5522938 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43148028 ns/op	   5393449 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43703620 ns/op	   5462875 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43778262 ns/op	   5472231 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43402279 ns/op	   5425207 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43221000 ns/op	   5402457 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43002653 ns/op	   5375197 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  43929793 ns/op	   5491171 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/serial-mode-8                  	       3	  42968256 ns/op	   5370975 ns/block	         0 parallel-blocks/op	         0 reexec/block	  493048 B/op	    6755 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18447548 ns/op	   2305924 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3391069 B/op	   25474 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18190316 ns/op	   2273754 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3390877 B/op	   25472 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  17961949 ns/op	   2245214 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3390858 B/op	   25472 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18900262 ns/op	   2362499 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3390890 B/op	   25473 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18908017 ns/op	   2363473 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3390717 B/op	   25471 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18471270 ns/op	   2308887 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3390821 B/op	   25472 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18483872 ns/op	   2310460 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3390877 B/op	   25472 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18690914 ns/op	   2336342 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3391634 B/op	   25477 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18609825 ns/op	   2326209 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3391186 B/op	   25472 allocs/op
+BenchmarkPredictGeneralization/heavy/parallel-4-8                   	       6	  18381777 ns/op	   2297697 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3391242 B/op	   25475 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22639874 ns/op	   2829956 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970428 B/op	   22703 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22527329 ns/op	   2815886 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970592 B/op	   22704 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22883536 ns/op	   2860418 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970361 B/op	   22703 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22683083 ns/op	   2835363 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970451 B/op	   22703 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       4	  26970224 ns/op	   3371242 ns/block	         6.500 parallel-blocks/op	         0 reexec/block	 2864238 B/op	   22004 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22711704 ns/op	   2838935 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2969568 B/op	   22698 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  25759133 ns/op	   3219864 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970422 B/op	   22703 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22561199 ns/op	   2820110 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970470 B/op	   22703 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  23407850 ns/op	   2925951 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970278 B/op	   22702 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-6-8         	       5	  22452759 ns/op	   2806570 ns/block	         6.800 parallel-blocks/op	         0 reexec/block	 2970416 B/op	   22703 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25234691 ns/op	   3154294 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2686264 B/op	   20842 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25174061 ns/op	   3146709 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2687012 B/op	   20847 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25868700 ns/op	   3233547 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2688828 B/op	   20858 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       5	  23741513 ns/op	   2967668 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2828430 B/op	   21776 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       5	  23501113 ns/op	   2937601 ns/block	         6.400 parallel-blocks/op	         0 reexec/block	 2828094 B/op	   21774 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25184298 ns/op	   3147983 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2687724 B/op	   20851 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25032630 ns/op	   3129040 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2687984 B/op	   20853 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  26236559 ns/op	   3279538 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2688112 B/op	   20854 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25226776 ns/op	   3153318 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2688080 B/op	   20854 allocs/op
+BenchmarkPredictGeneralization/heavy/auto-predict-floor-8-8         	       4	  25818197 ns/op	   3227240 ns/block	         6.000 parallel-blocks/op	         0 reexec/block	 2687024 B/op	   20847 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22490377 ns/op	   2811271 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22118395 ns/op	   2764774 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22098473 ns/op	   2762282 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22418486 ns/op	   2802272 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22331715 ns/op	   2791436 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22130657 ns/op	   2766287 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22798728 ns/op	   2849810 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22338567 ns/op	   2792287 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22669532 ns/op	   2833648 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/serial-mode-8                  	       5	  22483088 ns/op	   2810358 ns/block	         0 parallel-blocks/op	         0 reexec/block	  465400 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       7	  14332570 ns/op	   1791552 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4000320 B/op	   30005 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       7	  14533348 ns/op	   1816642 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4000096 B/op	   30003 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       8	  13739630 ns/op	   1717432 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999784 B/op	   30001 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       7	  14807805 ns/op	   1850958 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999179 B/op	   29997 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       8	  14352850 ns/op	   1794086 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999798 B/op	   30001 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       8	  14583578 ns/op	   1822931 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999576 B/op	   30000 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       8	  15174024 ns/op	   1896738 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999740 B/op	   30001 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       8	  14178606 ns/op	   1772313 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999754 B/op	   30001 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       7	  14462865 ns/op	   1807840 ns/block	         0 parallel-blocks/op	         0 reexec/block	 3999702 B/op	   30001 allocs/op
+BenchmarkPredictGeneralization/mixed/parallel-4-8                   	       8	  14180065 ns/op	   1772493 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4000056 B/op	   30003 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  15988098 ns/op	   1998497 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3632714 B/op	   27419 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  16139164 ns/op	   2017378 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3634476 B/op	   27424 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  16284802 ns/op	   2035580 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3633393 B/op	   27424 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  16576643 ns/op	   2072062 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3632942 B/op	   27421 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  15798685 ns/op	   1974817 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3632760 B/op	   27420 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  15750756 ns/op	   1968829 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3632595 B/op	   27419 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  16279757 ns/op	   2034953 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3633413 B/op	   27424 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  15792245 ns/op	   1974014 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3632901 B/op	   27421 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       7	  15789503 ns/op	   1973667 ns/block	         7.143 parallel-blocks/op	         0 reexec/block	 3632693 B/op	   27419 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-6-8         	       6	  16943188 ns/op	   2117882 ns/block	         7.000 parallel-blocks/op	         0 reexec/block	 3571452 B/op	   26989 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       6	  16805821 ns/op	   2100710 ns/block	         6.667 parallel-blocks/op	         0 reexec/block	 3426006 B/op	   25981 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       7	  15975570 ns/op	   1996928 ns/block	         6.857 parallel-blocks/op	         0 reexec/block	 3508046 B/op	   26556 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       7	  15558282 ns/op	   1944770 ns/block	         6.857 parallel-blocks/op	         0 reexec/block	 3508145 B/op	   26556 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       6	  16936616 ns/op	   2117058 ns/block	         6.667 parallel-blocks/op	         0 reexec/block	 3426508 B/op	   25984 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       6	  16861221 ns/op	   2107628 ns/block	         6.667 parallel-blocks/op	         0 reexec/block	 3426657 B/op	   25985 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       6	  16897715 ns/op	   2112190 ns/block	         6.667 parallel-blocks/op	         0 reexec/block	 3426340 B/op	   25983 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       7	  15965490 ns/op	   1995668 ns/block	         6.857 parallel-blocks/op	         0 reexec/block	 3508723 B/op	   26560 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       7	  16005682 ns/op	   2000695 ns/block	         6.857 parallel-blocks/op	         0 reexec/block	 3508026 B/op	   26556 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       7	  15626972 ns/op	   1953341 ns/block	         6.857 parallel-blocks/op	         0 reexec/block	 3507205 B/op	   26550 allocs/op
+BenchmarkPredictGeneralization/mixed/auto-predict-floor-8-8         	       6	  17366910 ns/op	   2170830 ns/block	         6.667 parallel-blocks/op	         0 reexec/block	 3425470 B/op	   25978 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       4	  25077876 ns/op	   3134690 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22340066 ns/op	   2792489 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22919293 ns/op	   2864887 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22570217 ns/op	   2821251 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22296906 ns/op	   2787094 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22885693 ns/op	   2860686 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22761173 ns/op	   2845118 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22582018 ns/op	   2822705 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22454509 ns/op	   2806781 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/serial-mode-8            	       5	  22406903 ns/op	   2800835 ns/block	         0 parallel-blocks/op	         0 reexec/block	  470008 B/op	    5739 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       8	  14114251 ns/op	   1764260 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126098 B/op	   30024 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       8	  15038227 ns/op	   1879758 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126614 B/op	   30028 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       7	  14745459 ns/op	   1843150 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4125568 B/op	   30021 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       7	  14754767 ns/op	   1844327 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126434 B/op	   30027 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       8	  14496916 ns/op	   1812098 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126710 B/op	   30028 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       8	  14636386 ns/op	   1829532 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126418 B/op	   30026 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       7	  14484677 ns/op	   1810567 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126610 B/op	   30025 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       7	  14683069 ns/op	   1835357 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4127030 B/op	   30030 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       7	  14519140 ns/op	   1814865 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126667 B/op	   30028 allocs/op
+BenchmarkPredictGeneralization/alternating/parallel-4-8             	       8	  13980533 ns/op	   1747549 ns/block	         0 parallel-blocks/op	         0 reexec/block	 4126278 B/op	   30026 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       8	  12690503 ns/op	   1586295 ns/block	         3.250 parallel-blocks/op	         0 reexec/block	 1675524 B/op	   13375 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       8	  12546224 ns/op	   1568264 ns/block	         3.250 parallel-blocks/op	         0 reexec/block	 1675502 B/op	   13375 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  12057596 ns/op	   1507188 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1704664 B/op	   13567 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  12090949 ns/op	   1511355 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1704775 B/op	   13567 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  12030132 ns/op	   1503751 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1704632 B/op	   13567 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  12450283 ns/op	   1556274 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1704421 B/op	   13565 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       8	  12571301 ns/op	   1571398 ns/block	         3.250 parallel-blocks/op	         0 reexec/block	 1675314 B/op	   13373 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  11959333 ns/op	   1494901 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1704940 B/op	   13568 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  12013298 ns/op	   1501649 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1705002 B/op	   13569 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-6-8   	       9	  11964950 ns/op	   1495600 ns/block	         3.333 parallel-blocks/op	         0 reexec/block	 1704716 B/op	   13567 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13100411 ns/op	   1637537 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1587251 B/op	   12795 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13204152 ns/op	   1650449 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586053 B/op	   12791 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13514257 ns/op	   1689264 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1587079 B/op	   12798 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13375968 ns/op	   1671982 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586311 B/op	   12793 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13089867 ns/op	   1636219 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586787 B/op	   12796 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13126400 ns/op	   1640774 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586705 B/op	   12795 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13374796 ns/op	   1671834 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586487 B/op	   12794 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13125607 ns/op	   1640686 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586869 B/op	   12796 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13121157 ns/op	   1640122 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586543 B/op	   12794 allocs/op
+BenchmarkPredictGeneralization/alternating/auto-predict-floor-8-8   	       8	  13190531 ns/op	   1648801 ns/block	         3.000 parallel-blocks/op	         0 reexec/block	 1586137 B/op	   12792 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	      98	   1253544 ns/op	    156692 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	      96	   1212413 ns/op	    151550 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562849 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1224289 ns/op	    153035 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1238814 ns/op	    154850 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1207844 ns/op	    150979 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1212169 ns/op	    151520 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1245192 ns/op	    155648 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562850 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1215783 ns/op	    151972 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	     100	   1249300 ns/op	    156161 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/serial-mode-8     	      99	   1297711 ns/op	    162213 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  11737251 ns/op	   1467145 ns/block	         0 parallel-blocks/op	        10.89 reexec/block	 4973197 B/op	   37988 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  11994122 ns/op	   1499255 ns/block	         0 parallel-blocks/op	        11.04 reexec/block	 4982503 B/op	   38058 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	      10	  11544319 ns/op	   1443029 ns/block	         0 parallel-blocks/op	        11.32 reexec/block	 4995037 B/op	   38170 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  11325133 ns/op	   1414130 ns/block	         0 parallel-blocks/op	        10.90 reexec/block	 4976919 B/op	   38004 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  11292449 ns/op	   1411543 ns/block	         0 parallel-blocks/op	        11.15 reexec/block	 4989048 B/op	   38105 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  12330457 ns/op	   1541295 ns/block	         0 parallel-blocks/op	        10.83 reexec/block	 4973784 B/op	   37972 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  11588390 ns/op	   1448529 ns/block	         0 parallel-blocks/op	        11.07 reexec/block	 4983468 B/op	   38066 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  12250497 ns/op	   1531300 ns/block	         0 parallel-blocks/op	        10.46 reexec/block	 4954496 B/op	   37818 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	      10	  11654177 ns/op	   1456761 ns/block	         0 parallel-blocks/op	        11.03 reexec/block	 4980168 B/op	   38044 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/parallel-4-8      	       9	  11744748 ns/op	   1468081 ns/block	         0 parallel-blocks/op	        10.83 reexec/block	 4971496 B/op	   37967 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      98	   1551408 ns/op	    193925 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624502 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	     100	   1468435 ns/op	    183553 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      81	   1532008 ns/op	    191500 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624547 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      90	   1509513 ns/op	    188688 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624521 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      86	   1496819 ns/op	    187101 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624532 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      93	   1544918 ns/op	    193114 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624514 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      99	   1528768 ns/op	    191095 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624500 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	     100	   1567955 ns/op	    195993 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      88	   1510216 ns/op	    188776 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624526 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8         	      85	   1556538 ns/op	    194566 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624534 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      86	   1478899 ns/op	    184861 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624532 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	     100	   1517241 ns/op	    189654 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      87	   1518898 ns/op	    189861 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624529 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      98	   1587010 ns/op	    198375 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624502 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      87	   1564286 ns/op	    195534 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624529 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      84	   1543879 ns/op	    192983 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624537 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      99	   1510078 ns/op	    188758 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624500 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      98	   1515376 ns/op	    189421 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624502 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      85	   1517554 ns/op	    189693 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624534 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8         	      96	   1509219 ns/op	    188651 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624506 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1201323 ns/op	    150164 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1236365 ns/op	    154544 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1256828 ns/op	    157102 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	      98	   1241844 ns/op	    155229 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1171511 ns/op	    146438 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1271068 ns/op	    158882 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1224919 ns/op	    153114 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1178747 ns/op	    147342 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1340602 ns/op	    167574 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562848 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/serial-mode-8                  	     100	   1216312 ns/op	    152038 ns/block	         0 parallel-blocks/op	         0 reexec/block	  562850 B/op	    7283 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       7	  14638784 ns/op	   1829829 ns/block	         0 parallel-blocks/op	        26.48 reexec/block	 5672285 B/op	   44301 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       7	  14462951 ns/op	   1807856 ns/block	         0 parallel-blocks/op	        26.39 reexec/block	 5669561 B/op	   44272 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       8	  13929899 ns/op	   1741224 ns/block	         0 parallel-blocks/op	        27.16 reexec/block	 5704409 B/op	   44581 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       8	  13941832 ns/op	   1742713 ns/block	         0 parallel-blocks/op	        26.06 reexec/block	 5653824 B/op	   44140 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       8	  14203450 ns/op	   1775419 ns/block	         0 parallel-blocks/op	        26.67 reexec/block	 5681624 B/op	   44383 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       8	  13899871 ns/op	   1737471 ns/block	         0 parallel-blocks/op	        26.86 reexec/block	 5691152 B/op	   44461 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       9	  13831540 ns/op	   1728928 ns/block	         0 parallel-blocks/op	        26.71 reexec/block	 5685004 B/op	   44403 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       8	  14761048 ns/op	   1845114 ns/block	         0 parallel-blocks/op	        26.67 reexec/block	 5682611 B/op	   44385 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       7	  15731050 ns/op	   1966358 ns/block	         0 parallel-blocks/op	        26.91 reexec/block	 5694429 B/op	   44485 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/parallel-4-8                   	       7	  14424841 ns/op	   1803086 ns/block	         0 parallel-blocks/op	        26.73 reexec/block	 5686156 B/op	   44413 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      88	   1502665 ns/op	    187832 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624528 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      96	   1474458 ns/op	    184306 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624506 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      97	   1479417 ns/op	    184926 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624504 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	     100	   1459097 ns/op	    182386 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      93	   1489673 ns/op	    186208 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624513 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      94	   1511235 ns/op	    188903 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624511 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      88	   1575991 ns/op	    196997 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624526 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      81	   1560127 ns/op	    195014 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624547 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	      88	   1503780 ns/op	    187970 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624526 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8         	     100	   1461732 ns/op	    182715 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	      87	   1477104 ns/op	    184637 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624529 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	      97	   1483147 ns/op	    185392 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624504 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	     100	   1473729 ns/op	    184215 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	     100	   1527640 ns/op	    190954 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	     100	   1576233 ns/op	    197027 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	      92	   1501919 ns/op	    187739 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624516 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	     100	   1466129 ns/op	    183265 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624497 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	      94	   1488032 ns/op	    186003 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624511 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	      74	   1510395 ns/op	    188798 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624571 B/op	    7523 allocs/op
+BenchmarkPredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8         	      90	   1497583 ns/op	    187197 ns/block	         0 parallel-blocks/op	         0 reexec/block	  624525 B/op	    7523 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21174983 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21031195 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  20992681 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21474623 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21178538 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21043541 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21086436 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21129695 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21504921 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/serial-8                         	       5	  21859318 ns/op	         0 reexec/block	   84864 B/op	     980 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      18	   7007508 ns/op	         0 reexec/block	  562784 B/op	    4267 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      16	   7151729 ns/op	         0 reexec/block	  562820 B/op	    4267 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      16	   7169995 ns/op	         0 reexec/block	  563000 B/op	    4268 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      18	   7052708 ns/op	         0 reexec/block	  562803 B/op	    4267 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      16	   7048485 ns/op	         0 reexec/block	  562624 B/op	    4266 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      16	   7075495 ns/op	         0 reexec/block	  563155 B/op	    4268 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      18	   6961818 ns/op	         0 reexec/block	  562735 B/op	    4267 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      18	   7074943 ns/op	         0 reexec/block	  563030 B/op	    4269 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      16	   6897560 ns/op	         0 reexec/block	  562972 B/op	    4267 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/parallel-4-8                     	      16	   7305795 ns/op	         0 reexec/block	  562848 B/op	    4267 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22091266 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22061016 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22127368 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22240857 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22154530 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22076895 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22029388 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22489745 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  22162900 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/shared-to-independent/auto-8                           	       5	  21872404 ns/op	         0 reexec/block	         0 selected-mode	  164976 B/op	    1456 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21262419 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21317176 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21772313 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21205387 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21788845 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21121952 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21010220 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21196338 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21741518 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/serial-8                         	       5	  21159972 ns/op	         0 reexec/block	   63224 B/op	     971 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  26316136 ns/op	        54.25 reexec/block	  854028 B/op	    7038 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  28512916 ns/op	        59.00 reexec/block	  882116 B/op	    7286 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  28207127 ns/op	        60.00 reexec/block	  887636 B/op	    7336 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  27055348 ns/op	        58.25 reexec/block	  877028 B/op	    7243 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  27037596 ns/op	        56.50 reexec/block	  866860 B/op	    7152 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  27972720 ns/op	        59.50 reexec/block	  884684 B/op	    7310 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  27977785 ns/op	        60.25 reexec/block	  889152 B/op	    7349 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  25714660 ns/op	        52.00 reexec/block	  840392 B/op	    6918 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  27928242 ns/op	        58.75 reexec/block	  880500 B/op	    7272 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/parallel-4-8                     	       4	  27547238 ns/op	        57.25 reexec/block	  871728 B/op	    7194 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  26621100 ns/op	        55.00 reexec/block	         1.000 selected-mode	  858856 B/op	    7081 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  28049442 ns/op	        59.75 reexec/block	         1.000 selected-mode	  887060 B/op	    7330 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  28360274 ns/op	        60.50 reexec/block	         1.000 selected-mode	  891400 B/op	    7369 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       8	  28219234 ns/op	        60.38 reexec/block	         1.000 selected-mode	  890898 B/op	    7364 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  26258473 ns/op	        54.25 reexec/block	         1.000 selected-mode	  854256 B/op	    7041 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  28304867 ns/op	        60.50 reexec/block	         1.000 selected-mode	  891208 B/op	    7367 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  27343579 ns/op	        57.00 reexec/block	         1.000 selected-mode	  870588 B/op	    7185 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  30002318 ns/op	        61.25 reexec/block	         1.000 selected-mode	  895808 B/op	    7407 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  28652114 ns/op	        60.75 reexec/block	         1.000 selected-mode	  892828 B/op	    7381 allocs/op
+BenchmarkPredictSlotDrift/independent-to-shared/auto-8                           	       4	  28324664 ns/op	        60.50 reexec/block	         1.000 selected-mode	  891316 B/op	    7368 allocs/op
+PASS
+ok  	github.com/shivansh-see-saw07/go-evm/internal/blockstm	80.047s

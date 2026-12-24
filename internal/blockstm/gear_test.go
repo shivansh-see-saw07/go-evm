@@ -79,6 +79,24 @@ func TestSelectMode(t *testing.T) {
 	}
 }
 
+func TestDefaultGearPolicyIsPredictAndOtherPoliciesRemainSelectable(t *testing.T) {
+	if config := DefaultGearConfig(); config.Policy != PredictPolicy {
+		t.Fatalf("default policy = %v, want predict", config.Policy)
+	}
+
+	for _, policy := range []GearPolicy{RetryBasedPolicy, TimingBasedPolicy, PredictPolicy} {
+		config := DefaultGearConfig()
+		config.Policy = policy
+		gear, err := NewGearStick(config, nil)
+		if err != nil {
+			t.Fatalf("create gear with policy %v: %v", policy, err)
+		}
+		if gear.config.Policy != policy {
+			t.Fatalf("created gear policy = %v, want %v", gear.config.Policy, policy)
+		}
+	}
+}
+
 func TestSelectTimingModeUsesTenPercentMarginAndExponentialProbe(t *testing.T) {
 	config := DefaultGearConfig()
 	config.Policy = TimingBasedPolicy
@@ -251,7 +269,9 @@ func TestNearThresholdWorkloadCrossesTheDefaultParallelGate(t *testing.T) {
 			}
 		}
 	}
-	gear, err := NewGearStick(DefaultGearConfig(), nil)
+	config := DefaultGearConfig()
+	config.Policy = RetryBasedPolicy
+	gear, err := NewGearStick(config, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

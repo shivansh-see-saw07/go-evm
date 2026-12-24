@@ -462,6 +462,7 @@ func BenchmarkGearWorkThreshold(b *testing.B) {
 			for _, threshold := range []uint64{0, 50_000, 100_000, 250_000, 500_000, 1_000_000} {
 				b.Run(fmt.Sprintf("gas=%d", threshold), func(b *testing.B) {
 					config := DefaultGearConfig()
+					config.Policy = RetryBasedPolicy
 					config.MinExpectedWork = threshold
 					runGearWorkloadBenchmarkWithConfig(b, workload.data, "auto", config)
 				})
@@ -483,6 +484,7 @@ func BenchmarkGearTransactionThreshold(b *testing.B) {
 			for _, minimum := range []int{1, 2, 8, 16, 32, 64} {
 				b.Run(fmt.Sprintf("transactions=%d", minimum), func(b *testing.B) {
 					config := DefaultGearConfig()
+					config.Policy = RetryBasedPolicy
 					config.MinTransactions = minimum
 					runGearWorkloadBenchmarkWithConfig(b, workload.data, "auto", config)
 				})
@@ -496,6 +498,7 @@ func BenchmarkGearProbeInterval(b *testing.B) {
 	for _, interval := range []int{16, 64, 128, 256, 512} {
 		b.Run(fmt.Sprintf("blocks=%d", interval), func(b *testing.B) {
 			config := DefaultGearConfig()
+			config.Policy = RetryBasedPolicy
 			config.ProbeInterval = interval
 			runGearWorkloadBenchmarkWithConfig(b, workload, "auto", config)
 		})
@@ -632,6 +635,7 @@ func BenchmarkGearBackoffContendedCost(b *testing.B) {
 	} {
 		b.Run(policy.name, func(b *testing.B) {
 			config := DefaultGearConfig()
+			config.Policy = RetryBasedPolicy
 			config.ProbeInterval = policy.interval
 			config.MaxProbeInterval = policy.max
 			config.ProbeBackoff = policy.backoff
@@ -681,6 +685,9 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 	var reexecutions uint64
 	var gear *GearStick
 	if mode == "auto" || mode == "auto-retry" || mode == "auto-timing" || mode == "auto-predict" || mode == "auto-predict-floor-6" || mode == "auto-predict-floor-8" {
+		if mode == "auto-retry" {
+			config.Policy = RetryBasedPolicy
+		}
 		if mode == "auto-predict" || mode == "auto-predict-floor-6" || mode == "auto-predict-floor-8" {
 			config.Policy = PredictPolicy
 		}
@@ -822,6 +829,7 @@ func runGearRecoverySequence(b *testing.B, interval, maxInterval int, backoff Pr
 	}
 
 	config := DefaultGearConfig()
+	config.Policy = RetryBasedPolicy
 	config.ProbeInterval = interval
 	config.MaxProbeInterval = maxInterval
 	config.ProbeBackoff = backoff

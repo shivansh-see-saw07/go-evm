@@ -1,0 +1,204 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/internal/blockstm
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+                                                                │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                                                │                             sec/op                              │
+PredictGeneralization/light/serial-mode-8                                                                            834.9µ ±  4%
+PredictGeneralization/light/parallel-4-8                                                                             10.14m ±  3%
+PredictGeneralization/light/auto-predict-floor-6-8                                                                   930.8µ ±  3%
+PredictGeneralization/light/auto-predict-floor-8-8                                                                   952.3µ ±  7%
+PredictGeneralization/heavy/serial-mode-8                                                                            43.55m ±  1%
+PredictGeneralization/heavy/parallel-4-8                                                                             18.48m ±  2%
+PredictGeneralization/heavy/auto-predict-floor-6-8                                                                   22.70m ± 13%
+PredictGeneralization/heavy/auto-predict-floor-8-8                                                                   25.21m ±  6%
+PredictGeneralization/mixed/serial-mode-8                                                                            22.38m ±  1%
+PredictGeneralization/mixed/parallel-4-8                                                                             14.41m ±  3%
+PredictGeneralization/mixed/auto-predict-floor-6-8                                                                   16.06m ±  3%
+PredictGeneralization/mixed/auto-predict-floor-8-8                                                                   16.41m ±  5%
+PredictGeneralization/alternating/serial-mode-8                                                                      22.58m ±  2%
+PredictGeneralization/alternating/parallel-4-8                                                                       14.58m ±  3%
+PredictGeneralization/alternating/auto-predict-floor-6-8                                                             12.07m ±  4%
+PredictGeneralization/alternating/auto-predict-floor-8-8                                                             13.16m ±  2%
+PredictGeneralization/shared-slots-25pct/serial-mode-8                                                               1.232m ±  2%
+PredictGeneralization/shared-slots-25pct/parallel-4-8                                                                11.70m ±  5%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8                                                      1.530m ±  2%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8                                                      1.517m ±  3%
+PredictGeneralization/shared-slots-50pct/serial-mode-8                                                               1.231m ±  4%
+PredictGeneralization/shared-slots-50pct/parallel-4-8                                                                14.31m ±  3%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8                                                      1.496m ±  4%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8                                                      1.493m ±  2%
+PredictSlotDrift/shared-to-independent/serial-8                                                                      21.15m ±  2%
+PredictSlotDrift/shared-to-independent/parallel-4-8                                                                  7.064m ±  2%
+PredictSlotDrift/shared-to-independent/auto-8                                                                        22.11m ±  1%
+PredictSlotDrift/independent-to-shared/serial-8                                                                      21.23m ±  3%
+PredictSlotDrift/independent-to-shared/parallel-4-8                                                                  27.74m ±  5%
+PredictSlotDrift/independent-to-shared/auto-8                                                                        28.26m ±  6%
+geomean                                                                                                              7.971m
+
+                                                                │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                                                │                            sec/block                            │
+PredictGeneralization/light/serial-mode-8                                                                            104.4µ ±  4%
+PredictGeneralization/light/parallel-4-8                                                                             1.267m ±  3%
+PredictGeneralization/light/auto-predict-floor-6-8                                                                   116.3µ ±  3%
+PredictGeneralization/light/auto-predict-floor-8-8                                                                   119.0µ ±  7%
+PredictGeneralization/heavy/serial-mode-8                                                                            5.444m ±  1%
+PredictGeneralization/heavy/parallel-4-8                                                                             2.310m ±  2%
+PredictGeneralization/heavy/auto-predict-floor-6-8                                                                   2.837m ± 13%
+PredictGeneralization/heavy/auto-predict-floor-8-8                                                                   3.151m ±  6%
+PredictGeneralization/mixed/serial-mode-8                                                                            2.797m ±  1%
+PredictGeneralization/mixed/parallel-4-8                                                                             1.801m ±  3%
+PredictGeneralization/mixed/auto-predict-floor-6-8                                                                   2.008m ±  3%
+PredictGeneralization/mixed/auto-predict-floor-8-8                                                                   2.051m ±  5%
+PredictGeneralization/alternating/serial-mode-8                                                                      2.822m ±  2%
+PredictGeneralization/alternating/parallel-4-8                                                                       1.822m ±  3%
+PredictGeneralization/alternating/auto-predict-floor-6-8                                                             1.509m ±  4%
+PredictGeneralization/alternating/auto-predict-floor-8-8                                                             1.645m ±  2%
+PredictGeneralization/shared-slots-25pct/serial-mode-8                                                               153.9µ ±  2%
+PredictGeneralization/shared-slots-25pct/parallel-4-8                                                                1.462m ±  5%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8                                                      191.3µ ±  2%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8                                                      189.7µ ±  3%
+PredictGeneralization/shared-slots-50pct/serial-mode-8                                                               153.8µ ±  4%
+PredictGeneralization/shared-slots-50pct/parallel-4-8                                                                1.789m ±  3%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8                                                      187.0µ ±  4%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8                                                      186.6µ ±  2%
+geomean                                                                                                              796.7µ
+
+                                                                │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                                                │                       parallel-blocks/op                        │
+PredictGeneralization/light/serial-mode-8                                                                            0.000 ± 0%
+PredictGeneralization/light/parallel-4-8                                                                             0.000 ± 0%
+PredictGeneralization/light/auto-predict-floor-6-8                                                                   0.000 ± 0%
+PredictGeneralization/light/auto-predict-floor-8-8                                                                   0.000 ± 0%
+PredictGeneralization/heavy/serial-mode-8                                                                            0.000 ± 0%
+PredictGeneralization/heavy/parallel-4-8                                                                             0.000 ± 0%
+PredictGeneralization/heavy/auto-predict-floor-6-8                                                                   6.800 ± 0%
+PredictGeneralization/heavy/auto-predict-floor-8-8                                                                   6.000 ± 7%
+PredictGeneralization/mixed/serial-mode-8                                                                            0.000 ± 0%
+PredictGeneralization/mixed/parallel-4-8                                                                             0.000 ± 0%
+PredictGeneralization/mixed/auto-predict-floor-6-8                                                                   7.143 ± 0%
+PredictGeneralization/mixed/auto-predict-floor-8-8                                                                   6.762 ± 1%
+PredictGeneralization/alternating/serial-mode-8                                                                      0.000 ± 0%
+PredictGeneralization/alternating/parallel-4-8                                                                       0.000 ± 0%
+PredictGeneralization/alternating/auto-predict-floor-6-8                                                             3.333 ± 2%
+PredictGeneralization/alternating/auto-predict-floor-8-8                                                             3.000 ± 0%
+PredictGeneralization/shared-slots-25pct/serial-mode-8                                                               0.000 ± 0%
+PredictGeneralization/shared-slots-25pct/parallel-4-8                                                                0.000 ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8                                                      0.000 ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8                                                      0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/serial-mode-8                                                               0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/parallel-4-8                                                                0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8                                                      0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8                                                      0.000 ± 0%
+geomean                                                                                                                         ¹
+¹ summaries must be >0 to compute geomean
+
+                                                                │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                                                │                          reexec/block                           │
+PredictGeneralization/light/serial-mode-8                                                                            0.000 ± 0%
+PredictGeneralization/light/parallel-4-8                                                                             0.000 ± 0%
+PredictGeneralization/light/auto-predict-floor-6-8                                                                   0.000 ± 0%
+PredictGeneralization/light/auto-predict-floor-8-8                                                                   0.000 ± 0%
+PredictGeneralization/heavy/serial-mode-8                                                                            0.000 ± 0%
+PredictGeneralization/heavy/parallel-4-8                                                                             0.000 ± 0%
+PredictGeneralization/heavy/auto-predict-floor-6-8                                                                   0.000 ± 0%
+PredictGeneralization/heavy/auto-predict-floor-8-8                                                                   0.000 ± 0%
+PredictGeneralization/mixed/serial-mode-8                                                                            0.000 ± 0%
+PredictGeneralization/mixed/parallel-4-8                                                                             0.000 ± 0%
+PredictGeneralization/mixed/auto-predict-floor-6-8                                                                   0.000 ± 0%
+PredictGeneralization/mixed/auto-predict-floor-8-8                                                                   0.000 ± 0%
+PredictGeneralization/alternating/serial-mode-8                                                                      0.000 ± 0%
+PredictGeneralization/alternating/parallel-4-8                                                                       0.000 ± 0%
+PredictGeneralization/alternating/auto-predict-floor-6-8                                                             0.000 ± 0%
+PredictGeneralization/alternating/auto-predict-floor-8-8                                                             0.000 ± 0%
+PredictGeneralization/shared-slots-25pct/serial-mode-8                                                               0.000 ± 0%
+PredictGeneralization/shared-slots-25pct/parallel-4-8                                                                10.96 ± 2%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8                                                      0.000 ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8                                                      0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/serial-mode-8                                                               0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/parallel-4-8                                                                26.69 ± 1%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8                                                      0.000 ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8                                                      0.000 ± 0%
+PredictSlotDrift/shared-to-independent/serial-8                                                                      0.000 ± 0%
+PredictSlotDrift/shared-to-independent/parallel-4-8                                                                  0.000 ± 0%
+PredictSlotDrift/shared-to-independent/auto-8                                                                        0.000 ± 0%
+PredictSlotDrift/independent-to-shared/serial-8                                                                      0.000 ± 0%
+PredictSlotDrift/independent-to-shared/parallel-4-8                                                                  58.50 ± 7%
+PredictSlotDrift/independent-to-shared/auto-8                                                                        60.44 ± 9%
+geomean                                                                                                                         ¹
+¹ summaries must be >0 to compute geomean
+
+                                                                │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                                                │                              B/op                               │
+PredictGeneralization/light/serial-mode-8                                                                            436.5Ki ± 0%
+PredictGeneralization/light/parallel-4-8                                                                             4.667Mi ± 0%
+PredictGeneralization/light/auto-predict-floor-6-8                                                                   472.5Ki ± 0%
+PredictGeneralization/light/auto-predict-floor-8-8                                                                   472.5Ki ± 0%
+PredictGeneralization/heavy/serial-mode-8                                                                            481.5Ki ± 0%
+PredictGeneralization/heavy/parallel-4-8                                                                             3.234Mi ± 0%
+PredictGeneralization/heavy/auto-predict-floor-6-8                                                                   2.833Mi ± 0%
+PredictGeneralization/heavy/auto-predict-floor-8-8                                                                   2.564Mi ± 5%
+PredictGeneralization/mixed/serial-mode-8                                                                            454.5Ki ± 0%
+PredictGeneralization/mixed/parallel-4-8                                                                             3.814Mi ± 0%
+PredictGeneralization/mixed/auto-predict-floor-6-8                                                                   3.465Mi ± 0%
+PredictGeneralization/mixed/auto-predict-floor-8-8                                                                   3.306Mi ± 1%
+PredictGeneralization/alternating/serial-mode-8                                                                      459.0Ki ± 0%
+PredictGeneralization/alternating/parallel-4-8                                                                       3.935Mi ± 0%
+PredictGeneralization/alternating/auto-predict-floor-6-8                                                             1.626Mi ± 2%
+PredictGeneralization/alternating/auto-predict-floor-8-8                                                             1.513Mi ± 0%
+PredictGeneralization/shared-slots-25pct/serial-mode-8                                                               549.7Ki ± 0%
+PredictGeneralization/shared-slots-25pct/parallel-4-8                                                                4.748Mi ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8                                                      609.9Ki ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8                                                      609.9Ki ± 0%
+PredictGeneralization/shared-slots-50pct/serial-mode-8                                                               549.7Ki ± 0%
+PredictGeneralization/shared-slots-50pct/parallel-4-8                                                                5.421Mi ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8                                                      609.9Ki ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8                                                      609.9Ki ± 0%
+PredictSlotDrift/shared-to-independent/serial-8                                                                      82.88Ki ± 0%
+PredictSlotDrift/shared-to-independent/parallel-4-8                                                                  549.6Ki ± 0%
+PredictSlotDrift/shared-to-independent/auto-8                                                                        161.1Ki ± 0%
+PredictSlotDrift/independent-to-shared/serial-8                                                                      61.74Ki ± 0%
+PredictSlotDrift/independent-to-shared/parallel-4-8                                                                  858.2Ki ± 3%
+PredictSlotDrift/independent-to-shared/auto-8                                                                        870.2Ki ± 4%
+geomean                                                                                                              950.7Ki
+
+                                                                │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                                                │                            allocs/op                            │
+PredictGeneralization/light/serial-mode-8                                                                             4.723k ± 0%
+PredictGeneralization/light/parallel-4-8                                                                              34.62k ± 0%
+PredictGeneralization/light/auto-predict-floor-6-8                                                                    4.739k ± 0%
+PredictGeneralization/light/auto-predict-floor-8-8                                                                    4.739k ± 0%
+PredictGeneralization/heavy/serial-mode-8                                                                             6.755k ± 0%
+PredictGeneralization/heavy/parallel-4-8                                                                              25.47k ± 0%
+PredictGeneralization/heavy/auto-predict-floor-6-8                                                                    22.70k ± 0%
+PredictGeneralization/heavy/auto-predict-floor-8-8                                                                    20.85k ± 4%
+PredictGeneralization/mixed/serial-mode-8                                                                             5.739k ± 0%
+PredictGeneralization/mixed/parallel-4-8                                                                              30.00k ± 0%
+PredictGeneralization/mixed/auto-predict-floor-6-8                                                                    27.42k ± 0%
+PredictGeneralization/mixed/auto-predict-floor-8-8                                                                    26.27k ± 1%
+PredictGeneralization/alternating/serial-mode-8                                                                       5.739k ± 0%
+PredictGeneralization/alternating/parallel-4-8                                                                        30.03k ± 0%
+PredictGeneralization/alternating/auto-predict-floor-6-8                                                              13.57k ± 1%
+PredictGeneralization/alternating/auto-predict-floor-8-8                                                              12.79k ± 0%
+PredictGeneralization/shared-slots-25pct/serial-mode-8                                                                7.283k ± 0%
+PredictGeneralization/shared-slots-25pct/parallel-4-8                                                                 38.02k ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-6-8                                                       7.523k ± 0%
+PredictGeneralization/shared-slots-25pct/auto-predict-floor-8-8                                                       7.523k ± 0%
+PredictGeneralization/shared-slots-50pct/serial-mode-8                                                                7.283k ± 0%
+PredictGeneralization/shared-slots-50pct/parallel-4-8                                                                 44.39k ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-6-8                                                       7.523k ± 0%
+PredictGeneralization/shared-slots-50pct/auto-predict-floor-8-8                                                       7.523k ± 0%
+PredictSlotDrift/shared-to-independent/serial-8                                                                        980.0 ± 0%
+PredictSlotDrift/shared-to-independent/parallel-4-8                                                                   4.267k ± 0%
+PredictSlotDrift/shared-to-independent/auto-8                                                                         1.456k ± 0%
+PredictSlotDrift/independent-to-shared/serial-8                                                                        971.0 ± 0%
+PredictSlotDrift/independent-to-shared/parallel-4-8                                                                   7.258k ± 3%
+PredictSlotDrift/independent-to-shared/auto-8                                                                         7.365k ± 4%
+geomean                                                                                                               9.263k
+
+                                              │ benchmarks/predict-policy/predict_default_shared_slot_drift.txt │
+                                              │                          selected-mode                          │
+PredictSlotDrift/shared-to-independent/auto-8                                                      0.000 ± 0%
+PredictSlotDrift/independent-to-shared/auto-8                                                      1.000 ± 0%
+geomean                                                                                                       ¹
+¹ summaries must be >0 to compute geomean
