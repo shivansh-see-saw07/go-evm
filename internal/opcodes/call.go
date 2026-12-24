@@ -12,13 +12,34 @@ const maxCallDepth = 1024
 
 // Call implements CALL using a frame runner supplied by the execution core.
 func Call(ctx *ExecutionContext) error {
-	gasArg := ctx.Stack.Pop()
-	targetArg := ctx.Stack.Pop()
-	valueArg := ctx.Stack.Pop()
-	inputOffsetArg := ctx.Stack.Pop()
-	inputSizeArg := ctx.Stack.Pop()
-	outputOffsetArg := ctx.Stack.Pop()
-	outputSizeArg := ctx.Stack.Pop()
+	gasArg, err := popStackValue(ctx.Stack, "CALL gas")
+	if err != nil {
+		return err
+	}
+	targetArg, err := popStackValue(ctx.Stack, "CALL target")
+	if err != nil {
+		return err
+	}
+	valueArg, err := popStackValue(ctx.Stack, "CALL value")
+	if err != nil {
+		return err
+	}
+	inputOffsetArg, err := popStackValue(ctx.Stack, "CALL input offset")
+	if err != nil {
+		return err
+	}
+	inputSizeArg, err := popStackValue(ctx.Stack, "CALL input size")
+	if err != nil {
+		return err
+	}
+	outputOffsetArg, err := popStackValue(ctx.Stack, "CALL output offset")
+	if err != nil {
+		return err
+	}
+	outputSizeArg, err := popStackValue(ctx.Stack, "CALL output size")
+	if err != nil {
+		return err
+	}
 
 	gasLimit := ^uint64(0)
 	if gas, overflow := gasArg.Uint64WithOverflow(); !overflow {
@@ -52,6 +73,12 @@ func Call(ctx *ExecutionContext) error {
 			return fmt.Errorf("CALL output: %w", err)
 		}
 	}
+	if err := expandMemory(ctx,
+		memoryRange{offset: inputOffset, size: inputSize},
+		memoryRange{offset: outputOffset, size: outputSize},
+	); err != nil {
+		return fmt.Errorf("CALL memory: %w", err)
+	}
 	if ctx.State == nil {
 		return fmt.Errorf("CALL: state is unavailable")
 	}
@@ -63,8 +90,7 @@ func Call(ctx *ExecutionContext) error {
 	value := wordFromUint256(valueArg)
 	ctx.ReturnData = nil
 	if ctx.Depth >= maxCallDepth {
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CALL result")
 	}
 
 	code, err := ctx.State.GetCode(target)
@@ -108,8 +134,7 @@ func Call(ctx *ExecutionContext) error {
 		if err := ctx.State.RevertToSnapshot(snapshot); err != nil {
 			return fmt.Errorf("CALL revert insufficient transfer snapshot: %w", err)
 		}
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CALL result")
 	}
 
 	forwardedGas := capChildGas(gasLimit, ctx.Gas.Remaining())
@@ -160,11 +185,9 @@ func Call(ctx *ExecutionContext) error {
 		ctx.Memory.Set(outputOffset, copySize, result.ReturnData[:copySize])
 	}
 	if result.Err == nil && !result.Reverted {
-		ctx.Stack.Push(uint256.Int{1})
-	} else {
-		ctx.Stack.Push(uint256.Int{})
+		return pushStackValue(ctx.Stack, uint256.Int{1}, "CALL result")
 	}
-	return nil
+	return pushStackValue(ctx.Stack, uint256.Int{}, "CALL result")
 }
 
 func capChildGas(requested, remaining uint64) uint64 {

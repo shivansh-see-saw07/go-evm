@@ -90,62 +90,78 @@ type ExecutionContext struct {
 
 type Handler func(*ExecutionContext) error
 
-var jumpTable = [256]Handler{
-	OpAdd: func(ctx *ExecutionContext) error {
-		Add(ctx.Stack)
-		return nil
-	},
-	OpMul: func(ctx *ExecutionContext) error {
-		Mul(ctx.Stack)
-		return nil
-	},
-	OpSub: func(ctx *ExecutionContext) error {
-		Sub(ctx.Stack)
-		return nil
-	},
-	OpDiv: func(ctx *ExecutionContext) error {
-		Div(ctx.Stack)
-		return nil
-	},
-	OpMod: func(ctx *ExecutionContext) error {
-		Mod(ctx.Stack)
-		return nil
-	},
-	OpLt:           Lt,
-	OpEq:           Eq,
-	OpIsZero:       IsZero,
-	OpAnd:          And,
-	OpShl:          Shl,
-	OpShr:          Shr,
-	OpPush1:        Push1,
-	OpPop:          Pop,
-	OpJump:         Jump,
-	OpJumpi:        Jumpi,
-	OpJumpDest:     JumpDest,
-	OpDup1:         Dup1,
-	OpSwap1:        Swap1,
-	OpKeccak256:    Keccak256,
-	OpReturn:       Return,
-	OpRevert:       Revert,
-	OpSload:        SLoad,
-	OpSstore:       SStore,
-	OpAddress:      Address,
-	OpCaller:       Caller,
-	OpCallValue:    CallValue,
-	OpMload:        MLoad,
-	OpMstore:       MStore,
-	OpCallDataLoad: CallDataLoad,
-	OpCallDataSize: CallDataSize,
-	OpCallDataCopy: CallDataCopy,
-	OpCall:         Call,
-	OpCreate:       Create,
+type opcodeSpec struct {
+	handler  Handler
+	minStack int
+	maxStack int
+}
+
+func makeOpcodeSpec(handler Handler, pops, pushes int) opcodeSpec {
+	maxBefore := stack.MaxDepth - pushes + pops
+	if maxBefore > stack.MaxDepth {
+		maxBefore = stack.MaxDepth
+	}
+	return opcodeSpec{handler: handler, minStack: pops, maxStack: maxBefore}
+}
+
+var jumpTable = [256]opcodeSpec{
+	OpAdd:          makeOpcodeSpec(func(ctx *ExecutionContext) error { return Add(ctx.Stack) }, 2, 1),
+	OpMul:          makeOpcodeSpec(func(ctx *ExecutionContext) error { return Mul(ctx.Stack) }, 2, 1),
+	OpSub:          makeOpcodeSpec(func(ctx *ExecutionContext) error { return Sub(ctx.Stack) }, 2, 1),
+	OpDiv:          makeOpcodeSpec(func(ctx *ExecutionContext) error { return Div(ctx.Stack) }, 2, 1),
+	OpMod:          makeOpcodeSpec(func(ctx *ExecutionContext) error { return Mod(ctx.Stack) }, 2, 1),
+	OpLt:           makeOpcodeSpec(Lt, 2, 1),
+	OpEq:           makeOpcodeSpec(Eq, 2, 1),
+	OpIsZero:       makeOpcodeSpec(IsZero, 1, 1),
+	OpAnd:          makeOpcodeSpec(And, 2, 1),
+	OpShl:          makeOpcodeSpec(Shl, 2, 1),
+	OpShr:          makeOpcodeSpec(Shr, 2, 1),
+	OpPush1:        makeOpcodeSpec(Push1, 0, 1),
+	OpPop:          makeOpcodeSpec(Pop, 1, 0),
+	OpJump:         makeOpcodeSpec(Jump, 1, 0),
+	OpJumpi:        makeOpcodeSpec(Jumpi, 2, 0),
+	OpJumpDest:     makeOpcodeSpec(JumpDest, 0, 0),
+	OpDup1:         makeOpcodeSpec(Dup1, 1, 2),
+	OpSwap1:        makeOpcodeSpec(Swap1, 2, 2),
+	OpKeccak256:    makeOpcodeSpec(Keccak256, 2, 1),
+	OpReturn:       makeOpcodeSpec(Return, 2, 0),
+	OpRevert:       makeOpcodeSpec(Revert, 2, 0),
+	OpSload:        makeOpcodeSpec(SLoad, 1, 1),
+	OpSstore:       makeOpcodeSpec(SStore, 2, 0),
+	OpAddress:      makeOpcodeSpec(Address, 0, 1),
+	OpCaller:       makeOpcodeSpec(Caller, 0, 1),
+	OpCallValue:    makeOpcodeSpec(CallValue, 0, 1),
+	OpMload:        makeOpcodeSpec(MLoad, 1, 1),
+	OpMstore:       makeOpcodeSpec(MStore, 2, 0),
+	OpCallDataLoad: makeOpcodeSpec(CallDataLoad, 1, 1),
+	OpCallDataSize: makeOpcodeSpec(CallDataSize, 0, 1),
+	OpCallDataCopy: makeOpcodeSpec(CallDataCopy, 3, 0),
+	OpCall:         makeOpcodeSpec(Call, 7, 1),
+	OpCreate:       makeOpcodeSpec(Create, 3, 1),
+}
+
+func validateStackDepth(opcode byte, depth int) error {
+	spec := jumpTable[opcode]
+	if spec.handler == nil {
+		return fmt.Errorf("unsupported opcode: 0x%02x", opcode)
+	}
+	if depth < spec.minStack {
+		return fmt.Errorf("opcode 0x%02x: %w", opcode, stack.ErrUnderflow)
+	}
+	if depth > spec.maxStack {
+		return fmt.Errorf("opcode 0x%02x: %w", opcode, stack.ErrOverflow)
+	}
+	return nil
 }
 
 func Execute(opcode byte, ctx *ExecutionContext) error {
-	handler := jumpTable[opcode]
-	if handler == nil {
+	spec := jumpTable[opcode]
+	if spec.handler == nil {
 		return fmt.Errorf("unsupported opcode: 0x%02x", opcode)
 	}
+	if err := validateStackDepth(opcode, ctx.Stack.Len()); err != nil {
+		return err
+	}
 
-	return handler(ctx)
+	return spec.handler(ctx)
 }

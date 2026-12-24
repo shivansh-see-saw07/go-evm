@@ -64,7 +64,7 @@ func TestCallSuccessTransfersValueAndCopiesOutput(t *testing.T) {
 	if err := Call(ctx); err != nil {
 		t.Fatalf("Call returned error: %v", err)
 	}
-	got := stackValue.Pop()
+	got := mustPopForTest(t, stackValue)
 	if value := got.Uint64(); value != 1 {
 		t.Fatalf("CALL result = %d, want 1", value)
 	}
@@ -108,7 +108,7 @@ func TestCallRevertRollsBackTransferAndState(t *testing.T) {
 	if err := Call(ctx); err != nil {
 		t.Fatalf("Call returned error: %v", err)
 	}
-	got := stackValue.Pop()
+	got := mustPopForTest(t, stackValue)
 	if value := got.Uint64(); value != 0 {
 		t.Fatalf("CALL result = %d, want 0", value)
 	}
@@ -150,7 +150,7 @@ func TestCallExecutesIdentityPrecompile(t *testing.T) {
 	if err := Call(ctx); err != nil {
 		t.Fatalf("Call returned error: %v", err)
 	}
-	got := stackValue.Pop()
+	got := mustPopForTest(t, stackValue)
 	if value := got.Uint64(); value != 1 {
 		t.Fatalf("CALL result = %d, want 1", value)
 	}
@@ -176,7 +176,7 @@ func TestCallIdentityPrecompileOutOfGasReturnsFailure(t *testing.T) {
 	if err := Call(ctx); err != nil {
 		t.Fatalf("Call returned error: %v", err)
 	}
-	got := stackValue.Pop()
+	got := mustPopForTest(t, stackValue)
 	if value := got.Uint64(); value != 0 {
 		t.Fatalf("CALL result = %d, want 0", value)
 	}
@@ -201,7 +201,7 @@ func TestCallValueTransferToPrecompileDoesNotUseNewAccountSurcharge(t *testing.T
 	if err := Call(ctx); err != nil {
 		t.Fatalf("Call returned error: %v", err)
 	}
-	got := stackValue.Pop()
+	got := mustPopForTest(t, stackValue)
 	if value := got.Uint64(); value != 1 {
 		t.Fatalf("CALL result = %d, want 1", value)
 	}

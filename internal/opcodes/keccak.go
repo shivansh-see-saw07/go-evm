@@ -8,8 +8,15 @@ import (
 )
 
 func Keccak256(ctx *ExecutionContext) error {
-	offsetArg := ctx.Stack.Pop()
-	size, err := stackUint64(ctx.Stack.Pop(), "KECCAK256 size")
+	offsetArg, err := popStackValue(ctx.Stack, "KECCAK256 offset")
+	if err != nil {
+		return err
+	}
+	sizeArg, err := popStackValue(ctx.Stack, "KECCAK256 size")
+	if err != nil {
+		return err
+	}
+	size, err := stackUint64(sizeArg, "KECCAK256 size")
 	if err != nil {
 		return err
 	}
@@ -22,6 +29,9 @@ func Keccak256(ctx *ExecutionContext) error {
 		if err := validateMemoryRange(offset, size); err != nil {
 			return fmt.Errorf("KECCAK256: %w", err)
 		}
+	}
+	if err := expandMemory(ctx, memoryRange{offset: offset, size: size}); err != nil {
+		return fmt.Errorf("KECCAK256: %w", err)
 	}
 
 	words := size / 32
@@ -47,6 +57,5 @@ func Keccak256(ctx *ExecutionContext) error {
 	hash.Sum(digestBytes[:0])
 	var digest uint256.Int
 	digest.SetBytes(digestBytes[:])
-	ctx.Stack.Push(digest)
-	return nil
+	return pushStackValue(ctx.Stack, digest, "KECCAK256 result")
 }

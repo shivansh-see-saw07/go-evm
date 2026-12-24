@@ -14,7 +14,7 @@ func TestAdd(t *testing.T) {
 
 	Add(s)
 
-	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(5)) != 0 {
+	if got := mustPopForTest(t, s); got.ToBig().Cmp(big.NewInt(5)) != 0 {
 		t.Fatalf("ADD result = %v , want 5", got)
 	}
 }
@@ -28,7 +28,7 @@ func TestAddWrapsAt256Bits(t *testing.T) {
 
 	Add(s)
 
-	if got := s.Pop(); got.Sign() != 0 {
+	if got := mustPopForTest(t, s); got.Sign() != 0 {
 		t.Fatalf("ADD result = %v , want 0", got)
 	}
 }

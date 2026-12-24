@@ -13,6 +13,5 @@ func Push1(ctx *ExecutionContext) error {
 	var value uint256.Int
 	value.SetUint64(uint64(ctx.Code[ctx.PC]))
 	ctx.PC++
-	ctx.Stack.Push(value)
-	return nil
+	return pushStackValue(ctx.Stack, value, "PUSH1")
 }

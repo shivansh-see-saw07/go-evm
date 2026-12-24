@@ -11,14 +11,23 @@ func Revert(ctx *ExecutionContext) error {
 	return stopWithMemoryOutput(ctx, true)
 }
 func stopWithMemoryOutput(ctx *ExecutionContext, reverted bool) error {
-	offset := ctx.Stack.Pop()
-	size := ctx.Stack.Pop()
+	offset, err := popStackValue(ctx.Stack, "RETURN offset")
+	if err != nil {
+		return err
+	}
+	size, err := popStackValue(ctx.Stack, "RETURN size")
+	if err != nil {
+		return err
+	}
 
 	if !offset.IsUint64() {
 		return fmt.Errorf("return offset does not fit uint64")
 	}
 	if !size.IsUint64() {
 		return fmt.Errorf("return size does not fir uint64")
+	}
+	if err := expandMemory(ctx, memoryRange{offset: offset.Uint64(), size: size.Uint64()}); err != nil {
+		return fmt.Errorf("return memory: %w", err)
 	}
 	ctx.ReturnData = ctx.Memory.Get(offset.Uint64(), size.Uint64())
 	ctx.Reverted = reverted

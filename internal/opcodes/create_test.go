@@ -39,7 +39,7 @@ func TestCreateInstallsRuntimeCodeAtDerivedAddress(t *testing.T) {
 		t.Fatalf("Create returned error: %v", err)
 	}
 	created := utils.CreateAddress(creator, 0)
-	if got := stackValue.Pop(); got.ToBig().Cmp(new(big.Int).SetBytes(created[:])) != 0 {
+	if got := mustPopForTest(t, stackValue); got.ToBig().Cmp(new(big.Int).SetBytes(created[:])) != 0 {
 		t.Fatalf("CREATE result = %x, want %x", got, created)
 	}
 	code, err := state.GetCode(created)
@@ -82,7 +82,7 @@ func TestCreateRevertRollsBackAccountButPreservesCreatorNonce(t *testing.T) {
 	if err := Create(ctx); err != nil {
 		t.Fatalf("Create returned error: %v", err)
 	}
-	got := stackValue.Pop()
+	got := mustPopForTest(t, stackValue)
 	if value := got.Uint64(); value != 0 {
 		t.Fatalf("CREATE result = %d, want 0", value)
 	}

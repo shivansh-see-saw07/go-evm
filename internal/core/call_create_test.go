@@ -39,7 +39,7 @@ func TestRunCallsChildContract(t *testing.T) {
 	if err != nil {
 		t.Fatalf("RunWithState returned an error: %v", err)
 	}
-	status := result.Stack.Pop()
+	status := mustPopStackForTest(t, result.Stack)
 	if got := status.Uint64(); got != 1 {
 		t.Fatalf("CALL status = %d, want success (1)", got)
 	}
@@ -68,7 +68,7 @@ func TestRunCreatesContract(t *testing.T) {
 	}
 
 	wantAddress := utils.CreateAddress(creator, 0)
-	if got := result.Stack.Pop(); got.ToBig().Cmp(new(big.Int).SetBytes(wantAddress[:])) != 0 {
+	if got := mustPopStackForTest(t, result.Stack); got.ToBig().Cmp(new(big.Int).SetBytes(wantAddress[:])) != 0 {
 		t.Fatalf("CREATE result = %x, want %x", got, wantAddress)
 	}
 

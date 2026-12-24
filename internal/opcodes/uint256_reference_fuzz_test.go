@@ -123,7 +123,7 @@ func FuzzUint256OperationsMatchEVMBigIntReference(f *testing.F) {
 
 type arithmeticOpcodeCase struct {
 	name string
-	run  func(*stack.Stack)
+	run  func(*stack.Stack) error
 	want *big.Int
 }
 
@@ -167,7 +167,7 @@ func checkOpcodeResult(t *testing.T, name string, opcode byte, want *big.Int, pu
 	if err := Execute(opcode, &ExecutionContext{Stack: wordStack}); err != nil {
 		t.Fatalf("%s failed: %v", name, err)
 	}
-	got := wordStack.Pop()
+	got := mustPopForTest(t, wordStack)
 	if got.ToBig().Cmp(normalizeUint256(want)) != 0 {
 		t.Errorf("%s = %x, want %x", name, got, normalizeUint256(want))
 	}
@@ -200,8 +200,10 @@ func checkImplementedArithmeticOpcodes(t *testing.T, bottom, top *big.Int) {
 		s := stack.NewStack()
 		s.Push(testWordFromBig(bottom))
 		s.Push(testWordFromBig(top))
-		testCase.run(s)
-		got := s.Pop()
+		if err := testCase.run(s); err != nil {
+			t.Fatalf("%s failed: %v", testCase.name, err)
+		}
+		got := mustPopForTest(t, s)
 		want := normalizeUint256(testCase.want)
 		if got.ToBig().Cmp(want) != 0 {
 			t.Errorf("%s(%x, %x) = %x, want %x", testCase.name, bottom, top, got, want)

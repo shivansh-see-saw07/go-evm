@@ -1,16 +1,18 @@
 package opcodes
 
 func Pop(ctx *ExecutionContext) error {
-	ctx.Stack.Pop()
-	return nil
+	_, err := popStackValue(ctx.Stack, "POP")
+	return err
 }
 
 func Dup1(ctx *ExecutionContext) error {
-	ctx.Stack.Push(ctx.Stack.Peek())
-	return nil
+	value, err := ctx.Stack.Peek()
+	if err != nil {
+		return err
+	}
+	return pushStackValue(ctx.Stack, value, "DUP1")
 }
 
 func Swap1(ctx *ExecutionContext) error {
-	ctx.Stack.SwapTop()
-	return nil
+	return ctx.Stack.SwapTop()
 }

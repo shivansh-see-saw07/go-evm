@@ -2,9 +2,20 @@ package opcodes
 
 import (
 	"math/big"
+	"testing"
 
 	"github.com/holiman/uint256"
+	"github.com/shivansh-see-saw07/go-evm/internal/stack"
 )
+
+func mustPopForTest(t *testing.T, s *stack.Stack) uint256.Int {
+	t.Helper()
+	value, err := s.Pop()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return value
+}
 
 func testWordFromBig(value *big.Int) uint256.Int {
 	var word uint256.Int

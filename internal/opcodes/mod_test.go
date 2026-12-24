@@ -14,7 +14,7 @@ func TestMod(t *testing.T) {
 
 	Mod(s)
 
-	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(1)) != 0 {
+	if got := mustPopForTest(t, s); got.ToBig().Cmp(big.NewInt(1)) != 0 {
 		t.Fatalf("MOD result = %v, want 1", got)
 	}
 }
@@ -26,7 +26,7 @@ func TestModByZeroReturnsZero(t *testing.T) {
 
 	Mod(s)
 
-	if got := s.Pop(); got.Sign() != 0 {
+	if got := mustPopForTest(t, s); got.Sign() != 0 {
 		t.Fatalf("MOD result = %v, want 0", got)
 	}
 }

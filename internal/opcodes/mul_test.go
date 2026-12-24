@@ -14,7 +14,7 @@ func TestMul(t *testing.T) {
 
 	Mul(s)
 
-	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(12)) != 0 {
+	if got := mustPopForTest(t, s); got.ToBig().Cmp(big.NewInt(12)) != 0 {
 		t.Fatalf("MUL result = %s, want 12", got.ToBig())
 	}
 }
@@ -28,7 +28,7 @@ func TestMulWrapsAt256Bits(t *testing.T) {
 
 	Mul(s)
 
-	if got := s.Pop(); got.Sign() != 0 {
+	if got := mustPopForTest(t, s); got.Sign() != 0 {
 		t.Fatalf("MUL result = %s, want 0", got.ToBig())
 	}
 }

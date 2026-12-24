@@ -10,9 +10,18 @@ import (
 
 // Create executes init code in a child frame and installs its returned runtime code.
 func Create(ctx *ExecutionContext) error {
-	valueArg := ctx.Stack.Pop()
-	offsetArg := ctx.Stack.Pop()
-	sizeArg := ctx.Stack.Pop()
+	valueArg, err := popStackValue(ctx.Stack, "CREATE value")
+	if err != nil {
+		return err
+	}
+	offsetArg, err := popStackValue(ctx.Stack, "CREATE init-code offset")
+	if err != nil {
+		return err
+	}
+	sizeArg, err := popStackValue(ctx.Stack, "CREATE init-code size")
+	if err != nil {
+		return err
+	}
 
 	size, err := stackUint64(sizeArg, "CREATE init-code size")
 	if err != nil {
@@ -28,6 +37,9 @@ func Create(ctx *ExecutionContext) error {
 			return fmt.Errorf("CREATE init code: %w", err)
 		}
 	}
+	if err := expandMemory(ctx, memoryRange{offset: offset, size: size}); err != nil {
+		return fmt.Errorf("CREATE init code: %w", err)
+	}
 	if ctx.State == nil {
 		return fmt.Errorf("CREATE: state is unavailable")
 	}
@@ -35,8 +47,7 @@ func Create(ctx *ExecutionContext) error {
 		return fmt.Errorf("CREATE: memory or stack is unavailable")
 	}
 	if ctx.Depth >= maxCallDepth {
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 
 	value := wordFromUint256(valueArg)
@@ -48,8 +59,7 @@ func Create(ctx *ExecutionContext) error {
 	creatorAmount.SetBytes(creatorBalance[:])
 	createValue.SetBytes(value[:])
 	if creatorAmount.Cmp(&createValue) < 0 {
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 
 	creatorNonce, err := ctx.State.GetNonce(ctx.Address)
@@ -74,8 +84,7 @@ func Create(ctx *ExecutionContext) error {
 		return fmt.Errorf("CREATE check created-account code: %w", err)
 	}
 	if nonce != 0 || len(code) != 0 {
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 	if ctx.Gas == nil {
 		return fmt.Errorf("CREATE: gas meter is unavailable")
@@ -100,8 +109,7 @@ func Create(ctx *ExecutionContext) error {
 		if err := ctx.State.RevertToSnapshot(snapshot); err != nil {
 			return fmt.Errorf("CREATE revert insufficient-value state: %w", err)
 		}
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 
 	forwardedGas := ctx.Gas.Remaining() - ctx.Gas.Remaining()/64
@@ -123,8 +131,7 @@ func Create(ctx *ExecutionContext) error {
 		if err := ctx.State.RevertToSnapshot(snapshot); err != nil {
 			return fmt.Errorf("CREATE revert failed init code: %w", err)
 		}
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 
 	if uint64(len(result.ReturnData)) > 24_576 {
@@ -132,8 +139,7 @@ func Create(ctx *ExecutionContext) error {
 		if err := ctx.State.RevertToSnapshot(snapshot); err != nil {
 			return fmt.Errorf("CREATE revert oversized runtime code: %w", err)
 		}
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 	if uint64(len(result.ReturnData)) > ^uint64(0)/200 {
 		return rollbackState(ctx.State, snapshot, fmt.Errorf("CREATE runtime code deposit cost overflows uint64"))
@@ -144,8 +150,7 @@ func Create(ctx *ExecutionContext) error {
 		if err := ctx.State.RevertToSnapshot(snapshot); err != nil {
 			return fmt.Errorf("CREATE revert runtime-code deposit out of gas: %w", err)
 		}
-		ctx.Stack.Push(uint256.Int{})
-		return nil
+		return pushStackValue(ctx.Stack, uint256.Int{}, "CREATE result")
 	}
 	refundChildGas(ctx.Gas, forwardedGas, result.GasRemaining-depositCost)
 	if err := ctx.State.SetCode(createdAddress, result.ReturnData); err != nil {
@@ -158,8 +163,7 @@ func Create(ctx *ExecutionContext) error {
 	ctx.ReturnData = nil
 	var addressWord uint256.Int
 	addressWord.SetBytes(createdAddress[:])
-	ctx.Stack.Push(addressWord)
-	return nil
+	return pushStackValue(ctx.Stack, addressWord, "CREATE result")
 }
 
 func incrementCreatorNonce(state storage.JournaledState, creator storage.Address, nonce uint64) error {

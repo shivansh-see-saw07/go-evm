@@ -5,11 +5,17 @@ import (
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
 )
 
-func Mod(s *stack.Stack) {
-	numerator := s.Pop()
-	denominator := s.Pop()
+func Mod(s *stack.Stack) error {
+	numerator, err := popStackValue(s, "MOD numerator")
+	if err != nil {
+		return err
+	}
+	denominator, err := popStackValue(s, "MOD denominator")
+	if err != nil {
+		return err
+	}
 
 	var result uint256.Int
 	result.Mod(&numerator, &denominator)
-	s.Push(result)
+	return pushStackValue(s, result, "MOD result")
 }

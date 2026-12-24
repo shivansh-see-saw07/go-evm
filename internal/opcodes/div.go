@@ -5,11 +5,17 @@ import (
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
 )
 
-func Div(s *stack.Stack) {
-	numerator := s.Pop()
-	denominator := s.Pop()
+func Div(s *stack.Stack) error {
+	numerator, err := popStackValue(s, "DIV numerator")
+	if err != nil {
+		return err
+	}
+	denominator, err := popStackValue(s, "DIV denominator")
+	if err != nil {
+		return err
+	}
 
 	var result uint256.Int
 	result.Div(&numerator, &denominator)
-	s.Push(result)
+	return pushStackValue(s, result, "DIV result")
 }

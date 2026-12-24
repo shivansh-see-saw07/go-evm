@@ -40,7 +40,7 @@ func TestRunCallPassesCalldataToChild(t *testing.T) {
 	if err != nil {
 		t.Fatalf("RunWithState returned an error: %v", err)
 	}
-	status := result.Stack.Pop()
+	status := mustPopStackForTest(t, result.Stack)
 	if got := status.Uint64(); got != 1 {
 		t.Fatalf("CALL status = %d, want success (1)", got)
 	}

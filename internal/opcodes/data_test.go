@@ -2,6 +2,7 @@ package opcodes
 
 import (
 	"bytes"
+	"errors"
 	"math/big"
 	"testing"
 
@@ -24,8 +25,24 @@ func TestMStoreAndMLoadRoundTrip(t *testing.T) {
 	if err := MLoad(ctx); err != nil {
 		t.Fatalf("MLoad returned an error: %v", err)
 	}
-	if got := s.Pop(); got.ToBig().Cmp(big.NewInt(42)) != 0 {
+	if got := mustPopForTest(t, s); got.ToBig().Cmp(big.NewInt(42)) != 0 {
 		t.Fatalf("MLOAD result = %v, want 42", got)
+	}
+}
+
+func TestMloadExpansionOutOfGasDoesNotGrowMemory(t *testing.T) {
+	mem := memory.NewMemory()
+	s := stack.NewStack()
+	meter := &recordingGasMeter{remaining: 2}
+	ctx := &ExecutionContext{Stack: s, Memory: mem, Gas: meter}
+	s.Push(testWordFromBig(big.NewInt(0)))
+
+	if err := MLoad(ctx); !errors.Is(err, errRecordingOutOfGas) {
+		t.Fatalf("MLOAD error = %v, want out of gas", err)
+	}
+	view, zeroPadding := mem.View(0, 32)
+	if len(view) != 0 || zeroPadding != 32 {
+		t.Fatalf("memory expanded before gas was paid: view=%d bytes, zero padding=%d", len(view), zeroPadding)
 	}
 }
 
@@ -42,7 +59,7 @@ func TestCallDataLoadReadsAndZeroPadsWord(t *testing.T) {
 	wantBytes[0] = 0xAA
 	wantBytes[1] = 0xBB
 	want := new(big.Int).SetBytes(wantBytes)
-	if got := s.Pop(); got.ToBig().Cmp(want) != 0 {
+	if got := mustPopForTest(t, s); got.ToBig().Cmp(want) != 0 {
 		t.Fatalf("CALLDATALOAD result = %x, want %x", got, want)
 	}
 }

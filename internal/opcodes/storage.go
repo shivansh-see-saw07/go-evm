@@ -8,7 +8,11 @@ import (
 )
 
 func SLoad(ctx *ExecutionContext) error { // pop a value read its value convert it into a uint256 word and push
-	key := wordFromUint256(ctx.Stack.Pop())
+	keyValue, err := popStackValue(ctx.Stack, "SLOAD key")
+	if err != nil {
+		return err
+	}
+	key := wordFromUint256(keyValue)
 	value, err := ctx.State.GetStorage(ctx.Address, key)
 
 	if err != nil {
@@ -16,12 +20,19 @@ func SLoad(ctx *ExecutionContext) error { // pop a value read its value convert 
 	}
 	var word uint256.Int
 	word.SetBytes(value[:])
-	ctx.Stack.Push(word)
-	return nil
+	return pushStackValue(ctx.Stack, word, "SLOAD result")
 }
 func SStore(ctx *ExecutionContext) error { // pop the effin key first then the value
-	key := wordFromUint256(ctx.Stack.Pop())
-	value := wordFromUint256(ctx.Stack.Pop())
+	keyValue, err := popStackValue(ctx.Stack, "SSTORE key")
+	if err != nil {
+		return err
+	}
+	valueWord, err := popStackValue(ctx.Stack, "SSTORE value")
+	if err != nil {
+		return err
+	}
+	key := wordFromUint256(keyValue)
+	value := wordFromUint256(valueWord)
 
 	if err := ctx.State.SetStorage(ctx.Address, key, value); err != nil {
 		return fmt.Errorf("SSTORE: %w", err)

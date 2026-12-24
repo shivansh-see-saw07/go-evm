@@ -22,13 +22,13 @@ func TestEnvironmentOpcodesPushFrameValues(t *testing.T) {
 		}
 	}
 
-	if got := ctx.Stack.Pop(); got.ToBig().Cmp(big.NewInt(3)) != 0 {
+	if got := mustPopForTest(t, ctx.Stack); got.ToBig().Cmp(big.NewInt(3)) != 0 {
 		t.Fatalf("CALLVALUE = %v, want 3", got)
 	}
-	if got := ctx.Stack.Pop(); got.ToBig().Cmp(big.NewInt(2)) != 0 {
+	if got := mustPopForTest(t, ctx.Stack); got.ToBig().Cmp(big.NewInt(2)) != 0 {
 		t.Fatalf("CALLER = %v, want 2", got)
 	}
-	if got := ctx.Stack.Pop(); got.ToBig().Cmp(big.NewInt(1)) != 0 {
+	if got := mustPopForTest(t, ctx.Stack); got.ToBig().Cmp(big.NewInt(1)) != 0 {
 		t.Fatalf("ADDRESS = %v, want 1", got)
 	}
 }

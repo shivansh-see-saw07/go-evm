@@ -33,7 +33,7 @@ func TestRunExecutesComparisonAndBitwiseOpcodes(t *testing.T) {
 	}
 	wantTopFirst := []uint64{1, 256, 0x30, 1, 1, 1}
 	for index, want := range wantTopFirst {
-		gotWord := result.Stack.Pop()
+		gotWord := mustPopStackForTest(t, result.Stack)
 		if got := gotWord.Uint64(); got != want {
 			t.Errorf("result %d from top = %d, want %d", index, got, want)
 		}
@@ -53,7 +53,7 @@ func TestRunShiftBy256OrMoreProducesZero(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Run: %v", err)
 	}
-	if got := result.Stack.Pop(); !got.IsZero() {
+	if got := mustPopStackForTest(t, result.Stack); !got.IsZero() {
 		t.Fatalf("SHL by 256 = %s, want 0", got.ToBig())
 	}
 }

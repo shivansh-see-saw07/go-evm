@@ -24,7 +24,7 @@ func TestKeccak256HashesMemoryAndChargesPerWord(t *testing.T) {
 	if !ok {
 		t.Fatal("could not parse expected digest")
 	}
-	if got := ctx.Stack.Pop(); got.ToBig().Cmp(want) != 0 {
+	if got := mustPopForTest(t, ctx.Stack); got.ToBig().Cmp(want) != 0 {
 		t.Fatalf("KECCAK256 digest = %064x, want %064x", got, want)
 	}
 	if meter.used != 6 || meter.remaining != 94 {
@@ -44,7 +44,7 @@ func TestKeccak256EmptyInputUsesOneBaseCostOnly(t *testing.T) {
 	if !ok {
 		t.Fatal("could not parse expected digest")
 	}
-	if got := ctx.Stack.Pop(); got.ToBig().Cmp(want) != 0 {
+	if got := mustPopForTest(t, ctx.Stack); got.ToBig().Cmp(want) != 0 {
 		t.Fatalf("empty-input digest = %064x, want %064x", got, want)
 	}
 }
@@ -61,7 +61,7 @@ func TestKeccak256HashesUnallocatedMemoryAsZeroes(t *testing.T) {
 	if !ok {
 		t.Fatal("could not parse expected digest")
 	}
-	if got := ctx.Stack.Pop(); got.ToBig().Cmp(want) != 0 {
+	if got := mustPopForTest(t, ctx.Stack); got.ToBig().Cmp(want) != 0 {
 		t.Fatalf("KECCAK256 of 32 zero bytes = %064x, want %064x", got, want)
 	}
 }

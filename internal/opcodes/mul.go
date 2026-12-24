@@ -5,11 +5,17 @@ import (
 	"github.com/shivansh-see-saw07/go-evm/internal/stack"
 )
 
-func Mul(s *stack.Stack) {
-	a := s.Pop()
-	b := s.Pop()
+func Mul(s *stack.Stack) error {
+	a, err := popStackValue(s, "MUL first operand")
+	if err != nil {
+		return err
+	}
+	b, err := popStackValue(s, "MUL second operand")
+	if err != nil {
+		return err
+	}
 
 	var result uint256.Int
 	result.Mul(&a, &b)
-	s.Push(result)
+	return pushStackValue(s, result, "MUL result")
 }
