@@ -2,7 +2,9 @@ package gethcompare
 
 import (
 	"bytes"
+	"context"
 	"fmt"
+	"log/slog"
 	"math/big"
 	"testing"
 
@@ -21,7 +23,7 @@ import (
 
 const comparisonGasLimit = uint64(1_000_000)
 
-func TestGethKeccakLoopMatchesWithKnownMemoryExpansionGasDelta(t *testing.T) {
+func TestGethKeccakLoopMatchesMemoryExpansionGas(t *testing.T) {
 	contract := storage.Address{19: 0xCC}
 	for _, work := range []int{1, 8, 64, 255} {
 		t.Run(fmt.Sprintf("work=%d", work), func(t *testing.T) {
@@ -43,13 +45,65 @@ func TestGethKeccakLoopMatchesWithKnownMemoryExpansionGasDelta(t *testing.T) {
 				t.Fatalf("geth runtime.Call: %v", err)
 			}
 			gethGasUsed := comparisonGasLimit - gasLeft
-			// Geth charges 3 gas to expand fresh call memory to 32 bytes;
-			// go-evm currently omits memory-expansion gas.
-			if gethGasUsed != goResult.GasUsed+3 {
-				t.Errorf("gas used: go-evm=%d geth=%d, want geth to charge 3 more for memory expansion", goResult.GasUsed, gethGasUsed)
+			if gethGasUsed != goResult.GasUsed {
+				t.Errorf("gas used: go-evm=%d geth=%d, want equal gas after memory expansion", goResult.GasUsed, gethGasUsed)
 			}
 			if len(gethReturn) != len(goResult.ReturnData) {
 				t.Errorf("return-data lengths: go-evm=%d geth=%d", len(goResult.ReturnData), len(gethReturn))
+			}
+		})
+	}
+}
+
+func TestGethMemoryExpansionGasMatches(t *testing.T) {
+	contract := storage.Address{19: 0xCC}
+	tests := []struct {
+		name string
+		code []byte
+	}{
+		{
+			name: "MLOAD",
+			code: []byte{opcodes.OpPush1, 0, opcodes.OpMload},
+		},
+		{
+			name: "MSTORE",
+			code: []byte{opcodes.OpPush1, 1, opcodes.OpPush1, 0, opcodes.OpMstore},
+		},
+		{
+			name: "CALLDATACOPY",
+			code: []byte{
+				opcodes.OpPush1, 1,
+				opcodes.OpPush1, 0,
+				opcodes.OpPush1, 0,
+				opcodes.OpCallDataCopy,
+			},
+		},
+		{
+			name: "RETURN",
+			code: []byte{opcodes.OpPush1, 32, opcodes.OpPush1, 0, opcodes.OpReturn},
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			goState := storage.NewMemoryState()
+			if err := goState.SetCode(contract, test.code); err != nil {
+				t.Fatal(err)
+			}
+			goResult, err := core.RunWithState(test.code, comparisonGasLimit, goState, contract)
+			if err != nil {
+				t.Fatalf("go-evm RunWithState: %v", err)
+			}
+
+			_, gasLeft, err := gethruntime.Call(
+				toGethAddress(contract), nil, newGethConfig(t, test.code, contract),
+			)
+			if err != nil {
+				t.Fatalf("geth runtime.Call: %v", err)
+			}
+			gethGasUsed := comparisonGasLimit - gasLeft
+			if goResult.GasUsed != gethGasUsed {
+				t.Errorf("gas used: go-evm=%d geth=%d", goResult.GasUsed, gethGasUsed)
 			}
 		})
 	}
@@ -212,6 +266,275 @@ func benchmarkGoEVMBlock(b *testing.B, work, txCount int, mode string) {
 		b.ReportMetric(float64(totalGas)/blocks, "gas/block")
 		b.ReportMetric(elapsed/blocks, "ns/block")
 	}
+}
+
+// BenchmarkGearVersusGethCallBatches runs complete go-evm blocks through the
+// retry and predict gear policies and compares them with fixed go-evm modes and
+// the closest available Geth baseline: the same number of sequential
+// runtime.Call EVM calls. Geth runtime.Call is not a transaction/block processor,
+// so this is an EVM-workload comparison that includes go-evm's gear and block
+// machinery.
+func BenchmarkGearVersusGethCallBatches(b *testing.B) {
+	for _, work := range []int{8, 64} {
+		for _, txCount := range []int{64, 1_000, 5_000} {
+			for _, mode := range []string{"serial-block", "blockstm-4-workers", "auto-retry", "auto-predict", "geth-runtime-call"} {
+				name := fmt.Sprintf("work=%03d/tx=%04d/%s", work, txCount, mode)
+				b.Run(name, func(b *testing.B) {
+					benchmarkGearVersusGethCallBatch(b, work, txCount, mode)
+				})
+			}
+		}
+	}
+}
+
+type gearDecisionCapture struct {
+	enabled bool
+	label   string
+	modes   []string
+	records []map[string]string
+}
+
+func (h *gearDecisionCapture) Enabled(context.Context, slog.Level) bool {
+	return h.enabled
+}
+
+func (h *gearDecisionCapture) Handle(_ context.Context, record slog.Record) error {
+	fields := map[string]string{"label": h.label}
+	record.Attrs(func(attr slog.Attr) bool {
+		fields[attr.Key] = fmt.Sprint(attr.Value.Any())
+		if attr.Key == "mode" {
+			h.modes = append(h.modes, attr.Value.String())
+		}
+		return true
+	})
+	h.records = append(h.records, fields)
+	return nil
+}
+
+func (h *gearDecisionCapture) WithAttrs([]slog.Attr) slog.Handler { return h }
+func (h *gearDecisionCapture) WithGroup(string) slog.Handler      { return h }
+
+func benchmarkGearVersusGethCallBatch(b *testing.B, work, txCount int, mode string) {
+	contract := storage.Address{19: 0xCC}
+	code := keccakLoopCode(work)
+	transactions := makeTransactions(txCount, contract)
+	goState := storage.NewMemoryState()
+	if err := goState.SetCode(contract, code); err != nil {
+		b.Fatal(err)
+	}
+	gethConfig := newGethConfig(b, code, contract)
+
+	frameResult, err := core.RunWithState(code, comparisonGasLimit, goState, contract)
+	if err != nil {
+		b.Fatalf("go-evm reference frame: %v", err)
+	}
+	_, gasLeft, err := gethruntime.Call(toGethAddress(contract), nil, gethConfig)
+	if err != nil {
+		b.Fatalf("Geth reference call: %v", err)
+	}
+	expectedGasPerCall := frameResult.GasUsed
+	if gethGas := comparisonGasLimit - gasLeft; gethGas != expectedGasPerCall {
+		b.Fatalf("reference gas mismatch: go-evm=%d Geth=%d", expectedGasPerCall, gethGas)
+	}
+
+	var gear *blockstm.GearStick
+	var decisions *gearDecisionCapture
+	if mode == "auto-retry" || mode == "auto-predict" {
+		config := blockstm.DefaultGearConfig()
+		if mode == "auto-predict" {
+			config.Policy = blockstm.PredictPolicy
+		} else {
+			config.Policy = blockstm.RetryBasedPolicy
+		}
+		decisions = &gearDecisionCapture{enabled: true}
+		gear, err = blockstm.NewGearStick(config, slog.New(decisions))
+		if err != nil {
+			b.Fatalf("create gear: %v", err)
+		}
+	}
+
+	const warmupBlocks = 10
+	parallelWarmupBlocks := 0
+	for block := 0; block < warmupBlocks; block++ {
+		gas, err := runGearVsGethCallBatch(goState, transactions, gethConfig, gear, mode)
+		if err != nil {
+			b.Fatalf("warm-up block %d: %v", block, err)
+		}
+		if want := expectedGasPerCall * uint64(txCount); gas != want {
+			b.Fatalf("warm-up block %d gas = %d, want %d", block, gas, want)
+		}
+		if mode != "geth-runtime-call" {
+			advanceNonces(transactions)
+		}
+	}
+	if decisions != nil {
+		decisions.enabled = false
+		for _, selected := range decisions.modes {
+			if selected == blockstm.ModeParallel.String() {
+				parallelWarmupBlocks++
+			}
+		}
+	}
+
+	b.ReportAllocs()
+	b.ReportMetric(float64(txCount), "tx/block")
+	b.ResetTimer()
+	var totalGas uint64
+	for iteration := 0; iteration < b.N; iteration++ {
+		gas, err := runGearVsGethCallBatch(goState, transactions, gethConfig, gear, mode)
+		if err != nil {
+			b.Fatalf("block %d: %v", iteration, err)
+		}
+		if want := expectedGasPerCall * uint64(txCount); gas != want {
+			b.Fatalf("block %d gas = %d, want %d", iteration, gas, want)
+		}
+		totalGas += gas
+		if mode != "geth-runtime-call" {
+			advanceNonces(transactions)
+		}
+	}
+	postRunParallel := false
+	if mode == "auto-predict" {
+		b.StopTimer()
+		diagnosePredictReplay(b, work, txCount, b.N, expectedGasPerCall)
+		decisions.enabled = true
+		firstPostRunDecision := len(decisions.modes)
+		gas, err := runGearVsGethCallBatch(goState, transactions, gethConfig, gear, mode)
+		decisions.enabled = false
+		if err != nil {
+			b.Fatalf("post-run predict decision probe: %v", err)
+		}
+		if want := expectedGasPerCall * uint64(txCount); gas != want {
+			b.Fatalf("post-run predict decision probe gas = %d, want %d", gas, want)
+		}
+		postRunParallel = len(decisions.modes) > firstPostRunDecision &&
+			decisions.modes[len(decisions.modes)-1] == blockstm.ModeParallel.String()
+	}
+	if b.N > 0 {
+		blocks := float64(b.N)
+		calls := blocks * float64(txCount)
+		elapsed := float64(b.Elapsed().Nanoseconds())
+		b.ReportMetric(float64(totalGas)/blocks, "gas/block")
+		b.ReportMetric(elapsed/blocks, "ns/block")
+		b.ReportMetric(elapsed/calls, "ns/tx")
+	}
+	if mode == "auto-retry" || mode == "auto-predict" {
+		b.ReportMetric(float64(parallelWarmupBlocks), "parallel-warmup-blocks")
+		b.ReportMetric(float64(warmupBlocks-parallelWarmupBlocks), "serial-warmup-blocks")
+		b.ReportMetric(warmupBlocks, "warmup-blocks")
+	}
+	if mode == "auto-predict" {
+		b.ReportMetric(1, "postrun-probe-blocks")
+		if postRunParallel {
+			b.ReportMetric(1, "postrun-parallel")
+		} else {
+			b.ReportMetric(0, "postrun-parallel")
+		}
+	}
+}
+
+var predictDiagnosticReplay uint64
+
+func diagnosePredictReplay(b *testing.B, work, txCount, timedBlocks int, expectedGasPerCall uint64) {
+	predictDiagnosticReplay++
+	replay := predictDiagnosticReplay
+	contract := storage.Address{19: 0xCC}
+	code := keccakLoopCode(work)
+	state := storage.NewMemoryState()
+	if err := state.SetCode(contract, code); err != nil {
+		b.Fatalf("diagnostic state code: %v", err)
+	}
+	transactions := makeTransactions(txCount, contract)
+	capture := &gearDecisionCapture{enabled: true}
+	config := blockstm.DefaultGearConfig()
+	config.Policy = blockstm.PredictPolicy
+	gear, err := blockstm.NewGearStick(config, slog.New(capture))
+	if err != nil {
+		b.Fatalf("create diagnostic predict gear: %v", err)
+	}
+
+	const warmupBlocks = 10
+	totalBlocks := warmupBlocks + timedBlocks
+	for block := 0; block < totalBlocks; block++ {
+		phase := "warmup"
+		phaseBlock := block
+		if block >= warmupBlocks {
+			phase = "timed-replay"
+			phaseBlock = block - warmupBlocks
+		}
+		capture.label = fmt.Sprintf(
+			"predict-diagnostic replay=%d work=%d tx=%d phase=%s block=%d",
+			replay, work, txCount, phase, phaseBlock,
+		)
+		firstRecord := len(capture.records)
+		result, err := gear.ExecuteBlock(state, transactions)
+		if err != nil {
+			b.Fatalf("predict diagnostic %s block %d: %v", phase, phaseBlock, err)
+		}
+		if gas, want := sumExecutionGas(result.Transactions), expectedGasPerCall*uint64(txCount); gas != want {
+			b.Fatalf("predict diagnostic %s block %d gas = %d, want %d", phase, phaseBlock, gas, want)
+		}
+		if len(capture.records) != firstRecord+1 {
+			b.Fatalf("predict diagnostic %s block %d emitted %d decision records, want 1", phase, phaseBlock, len(capture.records)-firstRecord)
+		}
+		fields := capture.records[firstRecord]
+		b.Logf("PREDICT_DIAGNOSTIC %s known_calls=%s unknown_calls=%s work_ns=%s critical_path_ns=%s overhead_ns=%s parallel_estimate_ns=%s mode=%s reason=%s",
+			fields["label"], fields["known_calls"], fields["unknown_calls"],
+			fields["work_ns"], fields["critical_path_ns"], fields["overhead_ns"],
+			fields["parallel_estimate_ns"], fields["mode"], fields["reason"])
+		advanceNonces(transactions)
+	}
+}
+
+func runGearVsGethCallBatch(
+	state *storage.MemoryState,
+	transactions []core.Transaction,
+	gethConfig *gethruntime.Config,
+	gear *blockstm.GearStick,
+	mode string,
+) (uint64, error) {
+	switch mode {
+	case "serial-block":
+		result, err := blockstm.ExecuteBlockWithMode(state, transactions, blockstm.ModeSerial, 0)
+		if err != nil {
+			return 0, err
+		}
+		return sumExecutionGas(result.Transactions), nil
+	case "blockstm-4-workers":
+		result, err := blockstm.ExecuteBlock(state, transactions, 4)
+		if err != nil {
+			return 0, err
+		}
+		return sumExecutionGas(result.Transactions), nil
+	case "auto-retry", "auto-predict":
+		result, err := gear.ExecuteBlock(state, transactions)
+		if err != nil {
+			return 0, err
+		}
+		return sumExecutionGas(result.Transactions), nil
+	case "geth-runtime-call":
+		var total uint64
+		for index := range transactions {
+			_, gasLeft, err := gethruntime.Call(toGethAddress(*transactions[index].To), nil, gethConfig)
+			if err != nil {
+				return 0, fmt.Errorf("Geth call %d: %w", index, err)
+			}
+			total += comparisonGasLimit - gasLeft
+		}
+		return total, nil
+	default:
+		return 0, fmt.Errorf("unknown benchmark mode %q", mode)
+	}
+}
+
+func sumExecutionGas(results []*core.ExecutionResult) uint64 {
+	var total uint64
+	for _, result := range results {
+		if result != nil {
+			total += result.GasUsed
+		}
+	}
+	return total
 }
 
 func newGethConfig(tb testing.TB, code []byte, contract storage.Address) *gethruntime.Config {

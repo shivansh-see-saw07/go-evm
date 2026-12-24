@@ -22,13 +22,28 @@ type predictionGroup struct {
 	address storage.Address
 }
 
+type predictionSlotPhase struct {
+	writerCounts map[storage.Word]uint64
+	samples      uint64
+	complete     bool
+}
+
 type predictionEntry struct {
-	averageNS     uint64
-	samples       uint64
-	slotSamples   uint64
-	calls         uint64
-	slotCounts    map[storage.Word]uint64
-	slotsComplete bool
+	averageNS            uint64
+	samples              uint64
+	slotSamples          uint64
+	calls                uint64
+	slotCounts           map[storage.Word]uint64
+	slotPhases           map[uint32]*predictionSlotPhase
+	slotPhasePeriod      uint32
+	slotPhaseCoverage    int
+	slotIncompletePhases int
+	slotsComplete        bool
+	pendingCounts        map[storage.Word]uint64
+	pendingSamples       uint64
+	pendingPhase         uint32
+	pendingPeriod        uint32
+	pendingComplete      bool
 }
 
 type predictedTransaction struct {
@@ -38,6 +53,9 @@ type predictedTransaction struct {
 	plain            bool
 	profile          bool
 	trackAccess      bool
+	callOffset       uint64
+	samplePhase      uint32
+	samplePeriod     uint32
 	workNS           uint64
 }
 
@@ -217,21 +235,33 @@ func (gear *GearStick) planPredictBlock(
 		plan.key = predictionKey{codeHash: codeHash, selector: calldataSelector(tx.Data)}
 		plan.executionAddress = executionAddress
 		plan.cacheable = true
-		entry := gear.predictions[plan.key]
 		gear.predictCallOffsets[plan.key]++
-		ordinal := saturatingAdd(entryCallCount(entry), gear.predictCallOffsets[plan.key])
-		sampleInterval := uint64(gear.config.PredictSampleInterval)
-		plan.profile = ((entry == nil || entry.samples == 0) && (ordinal == 1 || sampleInterval == 1)) ||
-			(entry != nil && entry.samples > 0 && ordinal%sampleInterval == 0)
+		plan.callOffset = gear.predictCallOffsets[plan.key]
+		plans[index] = plan
+	}
+
+	for index := range plans {
+		plan := &plans[index]
+		if !plan.cacheable {
+			continue
+		}
+		callCount := gear.predictCallOffsets[plan.key]
+		period := min(uint64(gear.config.PredictSampleInterval), callCount)
+		if period == 0 {
+			continue
+		}
+		plan.samplePeriod = uint32(period)
+		plan.samplePhase = uint32(gear.predictBlockNumber % period)
+		position := (plan.callOffset - 1 + uint64(plan.samplePhase)) % period
+		entry := gear.predictions[plan.key]
+		plan.profile = position == 0
 		plan.trackAccess = plan.profile
-		if entry == nil || entry.samples == 0 || entry.slotSamples == 0 || !entry.slotsComplete {
+		if entry == nil || entry.samples == 0 || entry.slotPhasePeriod != plan.samplePeriod || !entry.slotsComplete {
 			stats.UnknownCalls++
-			plans[index] = plan
 			continue
 		}
 		plan.workNS = entry.averageNS
 		stats.WorkNS = saturatingAdd(stats.WorkNS, plan.workNS)
-		plans[index] = plan
 	}
 
 	if !criticalPathCanChangeDecision(stats, gear.config) {
@@ -288,13 +318,6 @@ func calldataSelector(data []byte) (selector [4]byte) {
 	return selector
 }
 
-func entryCallCount(entry *predictionEntry) uint64 {
-	if entry == nil {
-		return 0
-	}
-	return entry.calls
-}
-
 func saturatingAdd(left, right uint64) uint64 {
 	if math.MaxUint64-left < right {
 		return math.MaxUint64
@@ -334,12 +357,20 @@ func (gear *GearStick) executePredictBlock(
 	}
 	mode, reason, estimate := SelectPredictMode(stats, gear.config)
 	if gear.logger != nil {
+		knownCalls := stats.TransactionCount - stats.UnknownCalls
+		if knownCalls < 0 {
+			knownCalls = 0
+		}
+		overheadNS := saturatingMultiply(
+			uint64(stats.TransactionCount), uint64(gear.config.PredictOverheadPerTx),
+		)
 		gear.logger.Info("selected predicted block execution mode",
 			"mode", mode.String(), "reason", reason,
-			"transactions", stats.TransactionCount, "unknown_calls", stats.UnknownCalls,
+			"transactions", stats.TransactionCount,
+			"known_calls", knownCalls, "unknown_calls", stats.UnknownCalls,
 			"work_ns", estimate.SerialNS, "critical_path_ns", stats.CriticalPathNS,
-			"parallel_estimate_ns", estimate.ParallelNS,
-			"overhead_per_tx_ns", gear.config.PredictOverheadPerTx)
+			"overhead_ns", overheadNS, "overhead_per_tx_ns", gear.config.PredictOverheadPerTx,
+			"parallel_estimate_ns", estimate.ParallelNS)
 	}
 
 	var result *BlockResult
@@ -353,6 +384,9 @@ func (gear *GearStick) executePredictBlock(
 		return nil, err
 	}
 	gear.updatePredictions(plans, result.Accesses, elapsed)
+	if gear.predictBlockNumber < math.MaxUint64 {
+		gear.predictBlockNumber++
+	}
 	gear.hasPriorBlock = true
 	if mode == ModeParallel {
 		gear.parallelBlocks++
@@ -381,9 +415,9 @@ func executePredictSerialBlock(
 		trackAccess := plans[index].trackAccess && !plans[index].plain
 		if plans[index].profile || trackAccess {
 			transactionState := state
-			var tracked *storage.TrackingState
+			var tracked *storage.WriteTrackingState
 			if trackAccess {
-				tracked = storage.NewTrackingState(state)
+				tracked = storage.NewWriteTrackingState(state)
 				transactionState = tracked
 			}
 			var started time.Time
@@ -396,7 +430,6 @@ func executePredictSerialBlock(
 			}
 			if tracked != nil {
 				result.Accesses[index] = analyzer.TransactionAccess{
-					Reads:  tracked.ReadSet(),
 					Writes: tracked.WriteSet(),
 				}
 			}
@@ -450,17 +483,19 @@ func (gear *GearStick) updatePredictions(
 		if index < len(elapsed) && elapsed[index] > 0 {
 			entry.addTime(uint64(elapsed[index]))
 		}
-		if _, updated := gear.predictUpdatedEntries[plan.key]; !updated {
-			clear(entry.slotCounts)
-			entry.slotSamples = 0
-			entry.slotsComplete = true
-			gear.predictUpdatedEntries[plan.key] = struct{}{}
+		if updatedEntry, updated := gear.predictUpdatedEntries[plan.key]; !updated || updatedEntry != entry {
+			clear(entry.pendingCounts)
+			entry.pendingSamples = 0
+			entry.pendingPhase = plan.samplePhase
+			entry.pendingPeriod = plan.samplePeriod
+			entry.pendingComplete = true
+			gear.predictUpdatedEntries[plan.key] = entry
 		}
-		if entry.slotCounts == nil {
-			entry.slotCounts = make(map[storage.Word]uint64, min(gear.config.MaxPredictedSlotsPerEntry, 8))
+		if entry.pendingCounts == nil {
+			entry.pendingCounts = make(map[storage.Word]uint64, min(gear.config.MaxPredictedSlotsPerEntry, 8))
 		}
-		if entry.slotSamples < math.MaxUint64 {
-			entry.slotSamples++
+		if entry.pendingSamples < math.MaxUint64 {
+			entry.pendingSamples++
 		}
 		clear(gear.predictObservedSlots)
 		for _, access := range accesses[index].Writes {
@@ -471,15 +506,122 @@ func (gear *GearStick) updatePredictions(
 				continue
 			}
 			gear.predictObservedSlots[access.Slot] = struct{}{}
-			if _, exists := entry.slotCounts[access.Slot]; !exists && len(entry.slotCounts) >= gear.config.MaxPredictedSlotsPerEntry {
-				entry.slotsComplete = false
+			if _, exists := entry.pendingCounts[access.Slot]; !exists && len(entry.pendingCounts) >= gear.config.MaxPredictedSlotsPerEntry {
+				entry.pendingComplete = false
 				continue
 			}
-			if entry.slotCounts[access.Slot] < math.MaxUint64 {
-				entry.slotCounts[access.Slot]++
+			if entry.pendingCounts[access.Slot] < math.MaxUint64 {
+				entry.pendingCounts[access.Slot]++
 			}
 		}
 	}
+
+	for key, entry := range gear.predictUpdatedEntries {
+		if gear.predictions[key] == entry {
+			gear.updatePredictionSlotPhase(entry)
+		}
+	}
+}
+
+func (gear *GearStick) updatePredictionSlotPhase(entry *predictionEntry) {
+	period := entry.pendingPeriod
+	phase := entry.pendingPhase
+	if period == 0 || phase >= period {
+		return
+	}
+	if entry.slotPhasePeriod != period {
+		resetPredictionSlotHistory(entry)
+		entry.slotPhasePeriod = period
+	}
+	if entry.slotPhases == nil {
+		entry.slotPhases = make(map[uint32]*predictionSlotPhase, period)
+	}
+	previous := entry.slotPhases[phase]
+	fullCoverage := entry.slotPhaseCoverage == int(period)
+	if fullCoverage && previous != nil && !samePredictionSlotPhase(previous, entry.pendingCounts, entry.pendingSamples, entry.pendingComplete) {
+		resetPredictionSlotHistory(entry)
+		entry.slotPhasePeriod = period
+		entry.slotPhases = make(map[uint32]*predictionSlotPhase, period)
+		previous = nil
+	}
+	if fullCoverage && hasNewPredictionSlot(entry.slotCounts, entry.pendingCounts) {
+		resetPredictionSlotHistory(entry)
+		entry.slotPhasePeriod = period
+		entry.slotPhases = make(map[uint32]*predictionSlotPhase, period)
+		previous = nil
+	}
+	if previous != nil {
+		for slot, count := range previous.writerCounts {
+			if current := entry.slotCounts[slot]; current <= count {
+				delete(entry.slotCounts, slot)
+			} else {
+				entry.slotCounts[slot] = current - count
+			}
+		}
+		entry.slotSamples -= previous.samples
+		if !previous.complete {
+			entry.slotIncompletePhases--
+		}
+	} else {
+		entry.slotPhaseCoverage++
+	}
+
+	if previous == nil {
+		previous = &predictionSlotPhase{
+			writerCounts: make(map[storage.Word]uint64, min(gear.config.MaxPredictedSlotsPerEntry, len(entry.pendingCounts))),
+		}
+		entry.slotPhases[phase] = previous
+	} else {
+		clear(previous.writerCounts)
+	}
+	previous.samples = entry.pendingSamples
+	previous.complete = entry.pendingComplete
+	for slot, count := range entry.pendingCounts {
+		if _, exists := entry.slotCounts[slot]; !exists && len(entry.slotCounts) >= gear.config.MaxPredictedSlotsPerEntry {
+			previous.complete = false
+			continue
+		}
+		previous.writerCounts[slot] = count
+		entry.slotCounts[slot] = saturatingAdd(entry.slotCounts[slot], count)
+	}
+	entry.slotSamples = saturatingAdd(entry.slotSamples, previous.samples)
+	if !previous.complete {
+		entry.slotIncompletePhases++
+	}
+	entry.slotsComplete = entry.slotPhaseCoverage >= min(int(period), gear.config.PredictMinSlotPhases) && entry.slotIncompletePhases == 0
+}
+
+func resetPredictionSlotHistory(entry *predictionEntry) {
+	clear(entry.slotCounts)
+	for _, phase := range entry.slotPhases {
+		clear(phase.writerCounts)
+	}
+	clear(entry.slotPhases)
+	entry.slotSamples = 0
+	entry.slotPhaseCoverage = 0
+	entry.slotIncompletePhases = 0
+	entry.slotsComplete = false
+}
+
+func samePredictionSlotPhase(previous *predictionSlotPhase, counts map[storage.Word]uint64, samples uint64, complete bool) bool {
+	if previous.samples != samples || previous.complete != complete || len(previous.writerCounts) != len(counts) {
+		return false
+	}
+	for slot, count := range counts {
+		if previous.writerCounts[slot] != count {
+			return false
+		}
+	}
+	return true
+}
+
+func hasNewPredictionSlot(current, candidate map[storage.Word]uint64) bool {
+	for slot := range candidate {
+		if current[slot] == 0 {
+			return true
+		}
+	}
+	return false
 }
 
 func (gear *GearStick) addPlainTransferSample(sample uint64) {
@@ -534,7 +676,8 @@ func (gear *GearStick) insertPrediction(key predictionKey) *predictionEntry {
 	}
 	entry := &predictionEntry{
 		slotCounts:    make(map[storage.Word]uint64, min(gear.config.MaxPredictedSlotsPerEntry, 8)),
-		slotsComplete: true,
+		slotPhases:    make(map[uint32]*predictionSlotPhase),
+		pendingCounts: make(map[storage.Word]uint64, min(gear.config.MaxPredictedSlotsPerEntry, 8)),
 	}
 	gear.predictions[key] = entry
 	return entry

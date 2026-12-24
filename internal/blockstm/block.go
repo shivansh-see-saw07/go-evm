@@ -14,10 +14,11 @@ import (
 )
 
 type BlockResult struct {
-	Transactions []*core.ExecutionResult
-	Accesses     []analyzer.TransactionAccess
-	Conflicts    []analyzer.KeyConflict
-	Reexecutions []uint64
+	Transactions      []*core.ExecutionResult
+	TransactionErrors []error
+	Accesses          []analyzer.TransactionAccess
+	Conflicts         []analyzer.KeyConflict
+	Reexecutions      []uint64
 }
 
 type transactionAttempt struct {
@@ -27,7 +28,21 @@ type transactionAttempt struct {
 	access analyzer.TransactionAccess
 }
 
+type executionHooks struct {
+	beforeAttempt func(int)
+	afterAttempt  func(int)
+}
+
 func ExecuteBlock(state storage.JournaledState, transactions []core.Transaction, workerCount int) (*BlockResult, error) {
+	return executeBlock(state, transactions, workerCount, nil)
+}
+
+func executeBlock(
+	state storage.JournaledState,
+	transactions []core.Transaction,
+	workerCount int,
+	hooks *executionHooks,
+) (*BlockResult, error) {
 	if state == nil {
 		return nil, fmt.Errorf("state cannot be nil")
 	}
@@ -36,9 +51,10 @@ func ExecuteBlock(state storage.JournaledState, transactions []core.Transaction,
 	}
 
 	result := &BlockResult{
-		Transactions: make([]*core.ExecutionResult, len(transactions)),
-		Accesses:     make([]analyzer.TransactionAccess, len(transactions)),
-		Reexecutions: make([]uint64, len(transactions)),
+		Transactions:      make([]*core.ExecutionResult, len(transactions)),
+		TransactionErrors: make([]error, len(transactions)),
+		Accesses:          make([]analyzer.TransactionAccess, len(transactions)),
+		Reexecutions:      make([]uint64, len(transactions)),
 	}
 	if len(transactions) == 0 {
 		return result, nil
@@ -55,9 +71,19 @@ func ExecuteBlock(state storage.JournaledState, transactions []core.Transaction,
 		}
 	}
 	attempts := make([]*transactionAttempt, len(transactions))
+	executeInitial := func(index int, tx core.Transaction) *transactionAttempt {
+		if hooks != nil && hooks.beforeAttempt != nil {
+			hooks.beforeAttempt(index)
+		}
+		attempt := executeTransaction(state, versions, tx, index, 0, sharedWrites)
+		if hooks != nil && hooks.afterAttempt != nil {
+			hooks.afterAttempt(index)
+		}
+		return attempt
+	}
 	if serialSender {
 		for index, tx := range transactions {
-			attempts[index] = executeTransaction(state, versions, tx, index, 0, sharedWrites)
+			attempts[index] = executeInitial(index, tx)
 		}
 	} else {
 		var nextTask atomic.Int64
@@ -73,7 +99,7 @@ func ExecuteBlock(state storage.JournaledState, transactions []core.Transaction,
 						if senderWorkers[tx.From] != worker {
 							continue
 						}
-						attempts[index] = executeTransaction(state, versions, tx, index, 0, sharedWrites)
+						attempts[index] = executeInitial(index, tx)
 					}
 					return
 				}
@@ -82,7 +108,7 @@ func ExecuteBlock(state storage.JournaledState, transactions []core.Transaction,
 					if index >= len(transactions) {
 						return
 					}
-					attempts[index] = executeTransaction(state, versions, transactions[index], index, 0, sharedWrites)
+					attempts[index] = executeInitial(index, transactions[index])
 				}
 			}(worker)
 		}
@@ -109,6 +135,7 @@ func ExecuteBlock(state storage.JournaledState, transactions []core.Transaction,
 			return nil, fmt.Errorf("transaction %d produced no execution result", index)
 		}
 		result.Transactions[index] = attempt.result
+		result.TransactionErrors[index] = attempt.err
 		result.Accesses[index] = attempt.access
 		attempts[index] = attempt
 	}

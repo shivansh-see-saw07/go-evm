@@ -122,11 +122,101 @@ func TestCriticalPathCanBeSkippedWhenOverheadPrecludesParallel(t *testing.T) {
 	}
 }
 
+func TestPredictHeavyBlocksBecomeKnownAfterSixPhases(t *testing.T) {
+	for _, txCount := range []int{64, 1_000, 5_000} {
+		t.Run(fmt.Sprintf("tx=%d", txCount), func(t *testing.T) {
+			config := DefaultGearConfig()
+			config.Policy = PredictPolicy
+			gear, err := NewGearStick(config, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			contract := storage.Address{19: 0xCC}
+			code := predictKeccakLoopCode(64)
+			state := storage.NewMemoryState()
+			if err := state.SetCode(contract, code); err != nil {
+				t.Fatal(err)
+			}
+			transactions := makePredictBenchmarkTransactions(txCount, contract)
+
+			for block := 0; block < 10; block++ {
+				_, stats, err := gear.planPredictBlock(state, transactions)
+				if err != nil {
+					t.Fatalf("plan block %d: %v", block, err)
+				}
+				mode, reason, estimate := SelectPredictMode(stats, gear.config)
+				overhead := saturatingMultiply(uint64(txCount), uint64(config.PredictOverheadPerTx))
+				t.Logf("block=%d known_calls=%d unknown_calls=%d work_ns=%d critical_path_ns=%d overhead_ns=%d parallel_estimate_ns=%d mode=%s reason=%s",
+					block, stats.TransactionCount-stats.UnknownCalls, stats.UnknownCalls,
+					estimate.SerialNS, stats.CriticalPathNS, overhead, estimate.ParallelNS, mode, reason)
+
+				if block < config.PredictMinSlotPhases {
+					if mode != ModeSerial || stats.UnknownCalls != txCount {
+						t.Fatalf("before six phases: mode=%s unknown=%d, want serial and %d unknown calls", mode, stats.UnknownCalls, txCount)
+					}
+				} else if mode != ModeParallel || stats.UnknownCalls != 0 {
+					t.Fatalf("after six phases: mode=%s reason=%s known=%d unknown=%d work=%d critical_path=%d overhead=%d parallel_estimate=%d; want parallel with all calls known",
+						mode, reason, stats.TransactionCount-stats.UnknownCalls, stats.UnknownCalls,
+						estimate.SerialNS, stats.CriticalPathNS, overhead, estimate.ParallelNS)
+				}
+
+				if _, err := gear.ExecuteBlock(state, transactions); err != nil {
+					t.Fatalf("execute block %d: %v", block, err)
+				}
+				advancePredictBenchmarkNonces(transactions)
+			}
+		})
+	}
+}
+
+func predictKeccakLoopCode(iterations int) []byte {
+	const loopDestination = byte(2)
+	return []byte{
+		opcodes.OpPush1, byte(iterations),
+		opcodes.OpJumpDest,
+		opcodes.OpPush1, 32,
+		opcodes.OpPush1, 0,
+		opcodes.OpKeccak256,
+		opcodes.OpPop,
+		opcodes.OpDup1,
+		opcodes.OpPush1, 1,
+		opcodes.OpSwap1,
+		opcodes.OpSub,
+		opcodes.OpSwap1,
+		opcodes.OpPop,
+		opcodes.OpDup1,
+		opcodes.OpPush1, loopDestination,
+		opcodes.OpJumpi,
+		opcodes.OpPop,
+	}
+}
+
+func makePredictBenchmarkTransactions(count int, contract storage.Address) []core.Transaction {
+	transactions := make([]core.Transaction, count)
+	for index := range transactions {
+		target := contract
+		transactions[index] = core.Transaction{
+			From:     storage.Address{17: 0xA1, 18: byte(index >> 8), 19: byte(index)},
+			To:       &target,
+			GasLimit: 1_000_000,
+		}
+	}
+	return transactions
+}
+
+func advancePredictBenchmarkNonces(transactions []core.Transaction) {
+	for index := range transactions {
+		transactions[index].Nonce++
+	}
+}
+
 func TestPredictPolicyLearnsSerialCallThenSelectsParallel(t *testing.T) {
 	config := DefaultGearConfig()
 	config.Policy = PredictPolicy
 	config.MinTransactions = 2
 	config.PredictOverheadPerTx = 0
+	config.PredictSampleInterval = 1
 	gear, err := NewGearStick(config, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -150,7 +240,7 @@ func TestPredictPolicyLearnsSerialCallThenSelectsParallel(t *testing.T) {
 		t.Fatalf("prediction cache size = %d, want 1", len(gear.predictions))
 	}
 	for key, entry := range gear.predictions {
-		if key.codeHash != storage.CodeHash(code) || entry.samples != 1 || entry.calls != uint64(len(first)) || entry.averageNS == 0 {
+		if key.codeHash != storage.CodeHash(code) || entry.samples != uint64(len(first)) || entry.calls != uint64(len(first)) || entry.averageNS == 0 {
 			t.Fatalf("cache entry not trained: key=%x entry=%+v", key.codeHash, entry)
 		}
 	}
@@ -169,8 +259,8 @@ func TestPredictPolicyLearnsSerialCallThenSelectsParallel(t *testing.T) {
 			t.Fatalf("production sampling must time and track together: profile=%t track=%t", plan.profile, plan.trackAccess)
 		}
 	}
-	if profileCount != 1 {
-		t.Fatalf("known call profile count = %d, want one periodic sample", profileCount)
+	if profileCount != len(second) {
+		t.Fatalf("known call profile count = %d, want all calls at interval 1", profileCount)
 	}
 	if _, err := gear.ExecuteBlock(state, second); err != nil {
 		t.Fatalf("known parallel block: %v", err)
@@ -199,6 +289,7 @@ func TestPredictPolicyParallelMatchesSerialAfterTraining(t *testing.T) {
 
 	config := DefaultGearConfig()
 	config.Policy = PredictPolicy
+	config.PredictSampleInterval = 1
 	gear, err := NewGearStick(config, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -273,7 +364,7 @@ func TestPredictSampleIntervalControlsWarmSampleRate(t *testing.T) {
 	for _, test := range []struct {
 		interval int
 		want     int
-	}{{1, 64}, {4, 16}, {16, 4}, {64, 1}} {
+	}{{1, 64}, {4, 16}, {8, 8}, {16, 4}, {32, 2}, {64, 1}} {
 		t.Run(fmt.Sprintf("interval=%d", test.interval), func(t *testing.T) {
 			config := DefaultGearConfig()
 			config.Policy = PredictPolicy
@@ -310,6 +401,55 @@ func TestPredictSampleIntervalControlsWarmSampleRate(t *testing.T) {
 			}
 			if sampled != test.want {
 				t.Fatalf("sampled calls = %d at interval %d, want %d", sampled, test.interval, test.want)
+			}
+		})
+	}
+}
+
+func TestPredictSamplingPositionsRotateAcrossBlocks(t *testing.T) {
+	contract := storage.Address{19: 77}
+	code := []byte{opcodes.OpPush1, 1, opcodes.OpPop}
+	transactions := makePredictTransactions(64, contract, 0)
+	state := storage.NewMemoryState()
+	if err := state.SetCode(contract, code); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, interval := range []int{16, 64} {
+		t.Run(fmt.Sprintf("interval=%d", interval), func(t *testing.T) {
+			config := DefaultGearConfig()
+			config.Policy = PredictPolicy
+			config.PredictSampleInterval = interval
+			gear, err := NewGearStick(config, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			entry := gear.insertPrediction(predictionKey{codeHash: storage.CodeHash(code)})
+			entry.samples = 1
+			seen := make([]int, len(transactions))
+			period := interval
+			for blockPhase := 0; blockPhase < period; blockPhase++ {
+				gear.predictBlockNumber = uint64(blockPhase)
+				plans, _, err := gear.planPredictBlock(state, transactions)
+				if err != nil {
+					t.Fatal(err)
+				}
+				sampled := 0
+				for index, plan := range plans {
+					if !plan.profile {
+						continue
+					}
+					seen[index]++
+					sampled++
+				}
+				if want := len(transactions) / interval; sampled != want {
+					t.Fatalf("phase %d sampled %d calls, want %d", blockPhase, sampled, want)
+				}
+			}
+			for index, count := range seen {
+				if count != 1 {
+					t.Fatalf("transaction position %d sampled %d times across one phase rotation, want once", index, count)
+				}
 			}
 		})
 	}
@@ -368,72 +508,88 @@ func TestPredictSlotChangeRecoveryAcrossFiveHundredBlocks(t *testing.T) {
 			wantMode:      ModeSerial,
 		},
 	}
-	for _, interval := range []int{16, 64} {
-		for _, transition := range transitions {
-			t.Run(fmt.Sprintf("interval=%d/%s", interval, transition.name), func(t *testing.T) {
-				contract := storage.Address{19: 245}
-				code := append(keccakLoopCode(255), runtimeStorageUpdateCode()...)
-				state := storage.NewMemoryState()
-				if err := state.SetCode(contract, code); err != nil {
-					t.Fatal(err)
-				}
-				training := makeSlotTransactions(contract, transition.trainingSlots, 0)
-				for index := range training {
-					training[index].GasLimit = 1_000_000
-					if err := state.SetBalance(training[index].From, storage.Word{31: 2}); err != nil {
+	for _, phaseFloor := range []int{5, 6, 7, 8} {
+		intervals := []int{16}
+		if phaseFloor == 6 {
+			intervals = []int{16, 64}
+		}
+		if phaseFloor == 8 {
+			intervals = []int{8, 16, 32, 64}
+		}
+		for _, interval := range intervals {
+			for _, transition := range transitions {
+				t.Run(fmt.Sprintf("phases=%d/interval=%d/%s", phaseFloor, interval, transition.name), func(t *testing.T) {
+					contract := storage.Address{19: 245}
+					code := append(keccakLoopCode(255), runtimeStorageUpdateCode()...)
+					state := storage.NewMemoryState()
+					if err := state.SetCode(contract, code); err != nil {
 						t.Fatal(err)
 					}
-				}
-				config := DefaultGearConfig()
-				config.Policy = PredictPolicy
-				config.PredictSampleInterval = interval
-				gear, err := NewGearStick(config, nil)
-				if err != nil {
-					t.Fatal(err)
-				}
-				if _, err := gear.ExecuteBlock(state, training); err != nil {
-					t.Fatalf("training block: %v", err)
-				}
+					training := makeSlotTransactions(contract, transition.trainingSlots, 0)
+					for index := range training {
+						training[index].GasLimit = 1_000_000
+						if err := state.SetBalance(training[index].From, storage.Word{31: 2}); err != nil {
+							t.Fatal(err)
+						}
+					}
+					config := DefaultGearConfig()
+					config.Policy = PredictPolicy
+					config.PredictSampleInterval = interval
+					config.PredictMinSlotPhases = phaseFloor
+					gear, err := NewGearStick(config, nil)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if _, err := gear.ExecuteBlock(state, training); err != nil {
+						t.Fatalf("training block: %v", err)
+					}
 
-				firstCorrect := 0
-				stableCorrect := 0
-				correctCount := 0
-				correctStreak := 0
-				var reexecutions uint64
-				for blockIndex := 0; blockIndex < 500; blockIndex++ {
-					transactions := makeSlotTransactions(contract, transition.targetSlots, uint64(blockIndex+1))
-					for index := range transactions {
-						transactions[index].GasLimit = 1_000_000
-					}
-					_, stats, err := gear.planPredictBlock(state, transactions)
-					if err != nil {
-						t.Fatalf("plan block %d: %v", blockIndex+1, err)
-					}
-					mode, _, _ := SelectPredictMode(stats, gear.config)
-					blockNumber := blockIndex + 1
-					if mode == transition.wantMode {
-						correctCount++
-						correctStreak++
-						if firstCorrect == 0 {
-							firstCorrect = blockNumber
+					firstCorrect := 0
+					stableCorrect := 0
+					correctCount := 0
+					correctStreak := 0
+					var reexecutions uint64
+
+					for blockIndex := 0; blockIndex < 500; blockIndex++ {
+						transactions := makeSlotTransactions(contract, transition.targetSlots, uint64(blockIndex+1))
+						for index := range transactions {
+							transactions[index].GasLimit = 1_000_000
 						}
-						if stableCorrect == 0 && correctStreak == 10 {
-							stableCorrect = blockNumber - 9
+						_, stats, err := gear.planPredictBlock(state, transactions)
+						if err != nil {
+							t.Fatalf("plan block %d: %v", blockIndex+1, err)
 						}
-					} else {
-						correctStreak = 0
+						mode, _, _ := SelectPredictMode(stats, gear.config)
+						blockNumber := blockIndex + 1
+						if mode == transition.wantMode {
+							correctCount++
+							correctStreak++
+							if firstCorrect == 0 {
+								firstCorrect = blockNumber
+							}
+							if stableCorrect == 0 && correctStreak == 10 {
+								stableCorrect = blockNumber - 9
+							}
+						} else {
+							correctStreak = 0
+
+						}
+						result, err := gear.ExecuteBlock(state, transactions)
+						if err != nil {
+							t.Fatalf("execute block %d: %v", blockNumber, err)
+						}
+						for _, count := range result.Reexecutions {
+							reexecutions += count
+						}
 					}
-					result, err := gear.ExecuteBlock(state, transactions)
-					if err != nil {
-						t.Fatalf("execute block %d: %v", blockNumber, err)
+					if stableCorrect == 0 || stableCorrect > 2*interval {
+						t.Fatalf("predictor did not recover within two sample rotations: stable block=%d, interval=%d", stableCorrect, interval)
 					}
-					for _, count := range result.Reexecutions {
-						reexecutions += count
-					}
-				}
-				t.Logf("interval=%d transition=%s first-correct=%d first-10-consecutive=%d correct=%d/500 reexecutions=%d",
-					interval, transition.name, firstCorrect, stableCorrect, correctCount, reexecutions)
-			})
+
+					t.Logf("phase-floor=%d interval=%d transition=%s first-correct=%d first-10-consecutive=%d correct=%d/500 reexecutions=%d",
+						phaseFloor, interval, transition.name, firstCorrect, stableCorrect, correctCount, reexecutions)
+				})
+			}
 		}
 	}
 }
@@ -508,7 +664,7 @@ func TestPredictSlotCountsReplacePreviousBlockObservations(t *testing.T) {
 		t.Fatal(err)
 	}
 	key := predictionKey{selector: [4]byte{1}}
-	plan := []predictedTransaction{{key: key, cacheable: true, profile: true}}
+	plan := []predictedTransaction{{key: key, cacheable: true, profile: true, samplePeriod: 1}}
 	oldSlot := storage.Word{31: 1}
 	newSlot := storage.Word{31: 2}
 	write := func(slot storage.Word) []analyzer.TransactionAccess {
@@ -529,7 +685,34 @@ func TestPredictSlotCountsReplacePreviousBlockObservations(t *testing.T) {
 		t.Fatalf("latest slot count = %d, want 1", got)
 	}
 	if entry.slotSamples != 1 {
-		t.Fatalf("slot sample count = %d, want 1 latest-block sample", entry.slotSamples)
+		t.Fatalf("slot sample count = %d, want 1 sample in the current phase", entry.slotSamples)
+	}
+}
+
+func TestPredictionCacheEvictionDuringProfileUpdateIsSafe(t *testing.T) {
+	config := DefaultGearConfig()
+	config.Policy = PredictPolicy
+	config.MaxPredictionEntries = 1
+	gear, err := NewGearStick(config, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	plans := []predictedTransaction{
+		{key: predictionKey{selector: [4]byte{1}}, cacheable: true, profile: true, samplePeriod: 1},
+		{key: predictionKey{selector: [4]byte{2}}, cacheable: true, profile: true, samplePeriod: 1},
+	}
+	accesses := []analyzer.TransactionAccess{
+		{Writes: []storage.StateAccess{{Kind: storage.StorageAccess, Slot: storage.Word{31: 1}}}},
+		{Writes: []storage.StateAccess{{Kind: storage.StorageAccess, Slot: storage.Word{31: 2}}}},
+	}
+
+	gear.updatePredictions(plans, accesses, nil)
+
+	if gear.predictionCacheSize() != 1 {
+		t.Fatalf("prediction cache size = %d, want bound of 1", gear.predictionCacheSize())
+	}
+	if gear.predictions[plans[1].key] == nil {
+		t.Fatal("most recent prediction was evicted")
 	}
 }
 

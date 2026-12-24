@@ -1,0 +1,277 @@
+goos: linux
+goarch: amd64
+pkg: github.com/shivansh-see-saw07/go-evm/benchmarks/gethcompare
+cpu: AMD Ryzen 7 5800H with Radeon Graphics
+                                                                │ gear_predict_steady_comparison.txt │
+                                                                │               sec/op               │
+GearVersusGethCallBatches/work=008/tx=0064/serial-block-8                               835.2µ ±  6%
+GearVersusGethCallBatches/work=008/tx=0064/blockstm-4-workers-8                         1.228m ± 17%
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                                 814.8µ ±  2%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                               842.9µ ±  8%
+GearVersusGethCallBatches/work=008/tx=0064/geth-runtime-call-8                          1.276m ± 24%
+GearVersusGethCallBatches/work=008/tx=1000/serial-block-8                               12.27m ±  6%
+GearVersusGethCallBatches/work=008/tx=1000/blockstm-4-workers-8                         14.71m ±  7%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                                 14.51m ±  7%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                               12.84m ±  2%
+GearVersusGethCallBatches/work=008/tx=1000/geth-runtime-call-8                          17.39m ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/serial-block-8                               63.29m ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/blockstm-4-workers-8                         62.65m ±  6%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                                 62.35m ±  5%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                               63.94m ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/geth-runtime-call-8                          86.10m ±  2%
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                               5.438m ±  1%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                         2.445m ±  4%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                                 2.497m ±  6%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                               2.528m ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/geth-runtime-call-8                          5.063m ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                               84.68m ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                         34.52m ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                                 33.98m ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                               35.02m ± 12%
+GearVersusGethCallBatches/work=064/tx=1000/geth-runtime-call-8                          77.56m ±  1%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                               446.0m ±  9%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                         174.0m ± 21%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                                 174.6m ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                               163.2m ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/geth-runtime-call-8                          385.7m ±  3%
+geomean                                                                                 18.26m
+
+                                                                │ gear_predict_steady_comparison.txt │
+                                                                │             gas/block              │
+GearVersusGethCallBatches/work=008/tx=0064/serial-block-8                                40.45k ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/blockstm-4-workers-8                          40.45k ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                                  40.45k ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                                40.45k ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/geth-runtime-call-8                           40.45k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/serial-block-8                                632.0k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/blockstm-4-workers-8                          632.0k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                                  632.0k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                                632.0k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/geth-runtime-call-8                           632.0k ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/serial-block-8                                3.160M ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/blockstm-4-workers-8                          3.160M ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                                  3.160M ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                                3.160M ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/geth-runtime-call-8                           3.160M ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                                320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                          320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                                  320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                                320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/geth-runtime-call-8                           320.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                                5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                          5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                                  5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                                5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/geth-runtime-call-8                           5.000M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                                25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                          25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                                  25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                                25.00M ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/geth-runtime-call-8                           25.00M ± 0%
+geomean                                                                                  1.216M
+
+                                                                │ gear_predict_steady_comparison.txt │
+                                                                │             sec/block              │
+GearVersusGethCallBatches/work=008/tx=0064/serial-block-8                               835.2µ ±  6%
+GearVersusGethCallBatches/work=008/tx=0064/blockstm-4-workers-8                         1.228m ± 17%
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                                 814.8µ ±  2%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                               842.9µ ±  8%
+GearVersusGethCallBatches/work=008/tx=0064/geth-runtime-call-8                          1.276m ± 24%
+GearVersusGethCallBatches/work=008/tx=1000/serial-block-8                               12.27m ±  6%
+GearVersusGethCallBatches/work=008/tx=1000/blockstm-4-workers-8                         14.71m ±  7%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                                 14.51m ±  7%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                               12.84m ±  2%
+GearVersusGethCallBatches/work=008/tx=1000/geth-runtime-call-8                          17.39m ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/serial-block-8                               63.29m ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/blockstm-4-workers-8                         62.64m ±  6%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                                 62.35m ±  5%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                               63.94m ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/geth-runtime-call-8                          86.10m ±  2%
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                               5.438m ±  1%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                         2.445m ±  4%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                                 2.497m ±  6%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                               2.528m ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/geth-runtime-call-8                          5.063m ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                               84.68m ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                         34.52m ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                                 33.98m ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                               35.02m ± 12%
+GearVersusGethCallBatches/work=064/tx=1000/geth-runtime-call-8                          77.56m ±  1%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                               446.0m ±  9%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                         174.0m ± 21%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                                 174.5m ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                               163.2m ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/geth-runtime-call-8                          385.7m ±  3%
+geomean                                                                                 18.26m
+
+                                                                │ gear_predict_steady_comparison.txt │
+                                                                │               sec/tx               │
+GearVersusGethCallBatches/work=008/tx=0064/serial-block-8                               13.05µ ±  6%
+GearVersusGethCallBatches/work=008/tx=0064/blockstm-4-workers-8                         19.19µ ± 17%
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                                 12.73µ ±  2%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                               13.17µ ±  8%
+GearVersusGethCallBatches/work=008/tx=0064/geth-runtime-call-8                          19.93µ ± 24%
+GearVersusGethCallBatches/work=008/tx=1000/serial-block-8                               12.27µ ±  6%
+GearVersusGethCallBatches/work=008/tx=1000/blockstm-4-workers-8                         14.71µ ±  7%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                                 14.51µ ±  7%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                               12.84µ ±  2%
+GearVersusGethCallBatches/work=008/tx=1000/geth-runtime-call-8                          17.39µ ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/serial-block-8                               12.66µ ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/blockstm-4-workers-8                         12.53µ ±  6%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                                 12.47µ ±  5%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                               12.79µ ±  3%
+GearVersusGethCallBatches/work=008/tx=5000/geth-runtime-call-8                          17.22µ ±  2%
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                               84.97µ ±  1%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                         38.21µ ±  4%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                                 39.01µ ±  6%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                               39.50µ ±  3%
+GearVersusGethCallBatches/work=064/tx=0064/geth-runtime-call-8                          79.11µ ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                               84.68µ ±  2%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                         34.52µ ±  3%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                                 33.98µ ±  4%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                               35.02µ ± 12%
+GearVersusGethCallBatches/work=064/tx=1000/geth-runtime-call-8                          77.56µ ±  1%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                               89.19µ ±  9%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                         34.80µ ± 21%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                                 34.91µ ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                               32.65µ ±  5%
+GearVersusGethCallBatches/work=064/tx=5000/geth-runtime-call-8                          77.14µ ±  3%
+geomean                                                                                 26.69µ
+
+                                                                │ gear_predict_steady_comparison.txt │
+                                                                │                B/op                │
+GearVersusGethCallBatches/work=008/tx=0064/serial-block-8                               50.62Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/blockstm-4-workers-8                         404.0Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                                 50.66Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                               57.56Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/geth-runtime-call-8                          241.8Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/serial-block-8                               791.1Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/blockstm-4-workers-8                         6.301Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                                 6.300Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                               892.6Ki ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/geth-runtime-call-8                          3.711Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/serial-block-8                               3.926Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/blockstm-4-workers-8                         30.57Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                                 30.57Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                               4.420Mi ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/geth-runtime-call-8                          18.71Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                               50.62Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                         403.8Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                                 403.9Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                               404.0Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/geth-runtime-call-8                          241.7Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                               791.1Ki ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                         6.300Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                                 6.301Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                               6.300Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/geth-runtime-call-8                          3.737Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                               3.926Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                         30.57Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                                 30.57Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                               30.57Mi ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/geth-runtime-call-8                          18.14Mi ± 0%
+geomean                                                                                 1.936Mi
+
+                                                                │ gear_predict_steady_comparison.txt │
+                                                                │             allocs/op              │
+GearVersusGethCallBatches/work=008/tx=0064/serial-block-8                                 842.0 ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/blockstm-4-workers-8                          3.181k ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                                   846.0 ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                                 870.0 ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/geth-runtime-call-8                           1.537k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/serial-block-8                                13.01k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/blockstm-4-workers-8                          49.37k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                                  49.37k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                                13.34k ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/geth-runtime-call-8                           24.02k ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/serial-block-8                                65.02k ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/blockstm-4-workers-8                          247.0k ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                                  247.1k ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                                66.60k ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/geth-runtime-call-8                           120.1k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/serial-block-8                                 842.0 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/blockstm-4-workers-8                          3.181k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                                  3.186k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                                3.188k ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/geth-runtime-call-8                           1.537k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/serial-block-8                                13.02k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/blockstm-4-workers-8                          49.37k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                                  49.38k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                                49.38k ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/geth-runtime-call-8                           24.01k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/serial-block-8                                65.02k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/blockstm-4-workers-8                          247.0k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                                  247.1k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                                247.1k ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/geth-runtime-call-8                           120.1k ± 0%
+geomean                                                                                  18.85k
+
+                                                          │ gear_predict_steady_comparison.txt │
+                                                          │       parallel-warmup-blocks       │
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                           0.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                         0.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                           9.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                         0.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                           9.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                         0.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                           9.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                         4.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                           9.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                         4.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                           9.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                         4.000 ± 0%
+geomean                                                                                      ¹
+¹ summaries must be >0 to compute geomean
+
+                                                          │ gear_predict_steady_comparison.txt │
+                                                          │        serial-warmup-blocks        │
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                             1.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                             1.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                             1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                           6.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                             1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                           6.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                             1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                           6.000 ± 0%
+geomean                                                                             3.372
+
+                                                          │ gear_predict_steady_comparison.txt │
+                                                          │           warmup-blocks            │
+GearVersusGethCallBatches/work=008/tx=0064/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                           10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-retry-8                             10.00 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                           10.00 ± 0%
+geomean                                                                             10.00
+
+                                                          │ gear_predict_steady_comparison.txt │
+                                                          │          postrun-parallel          │
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                         0.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                         0.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                         0.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                         1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                         1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                         1.000 ± 0%
+geomean                                                                                      ¹
+¹ summaries must be >0 to compute geomean
+
+                                                          │ gear_predict_steady_comparison.txt │
+                                                          │        postrun-probe-blocks        │
+GearVersusGethCallBatches/work=008/tx=0064/auto-predict-8                           1.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=1000/auto-predict-8                           1.000 ± 0%
+GearVersusGethCallBatches/work=008/tx=5000/auto-predict-8                           1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=0064/auto-predict-8                           1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=1000/auto-predict-8                           1.000 ± 0%
+GearVersusGethCallBatches/work=064/tx=5000/auto-predict-8                           1.000 ± 0%
+geomean                                                                             1.000

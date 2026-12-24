@@ -54,7 +54,7 @@ func BenchmarkPredictGeneralization(b *testing.B) {
 	}
 	for _, workload := range workloads {
 		b.Run(workload.name, func(b *testing.B) {
-			for _, mode := range []string{"serial-mode", "parallel-4", "auto-predict"} {
+			for _, mode := range []string{"serial-mode", "parallel-4", "auto-predict-floor-6", "auto-predict-floor-8"} {
 				b.Run(mode, func(b *testing.B) {
 					runGearWorkloadBenchmark(b, workload.make(), mode)
 				})
@@ -245,7 +245,7 @@ func BenchmarkPredictStageBreakdown(b *testing.B) {
 }
 
 func BenchmarkPredictSamplingCosts(b *testing.B) {
-	for _, interval := range []int{1, 4, 16, 64} {
+	for _, interval := range []int{1, 4, 8, 16, 32, 64} {
 		b.Run(fmt.Sprintf("interval=%d", interval), func(b *testing.B) {
 			workload := makeRuntimeConflictWorkload(64, 25, 2)
 			config := DefaultGearConfig()
@@ -680,9 +680,15 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 	var selectedParallel int
 	var reexecutions uint64
 	var gear *GearStick
-	if mode == "auto" || mode == "auto-retry" || mode == "auto-timing" || mode == "auto-predict" {
-		if mode == "auto-predict" {
+	if mode == "auto" || mode == "auto-retry" || mode == "auto-timing" || mode == "auto-predict" || mode == "auto-predict-floor-6" || mode == "auto-predict-floor-8" {
+		if mode == "auto-predict" || mode == "auto-predict-floor-6" || mode == "auto-predict-floor-8" {
 			config.Policy = PredictPolicy
+		}
+		if mode == "auto-predict-floor-6" {
+			config.PredictMinSlotPhases = 6
+		}
+		if mode == "auto-predict-floor-8" {
+			config.PredictMinSlotPhases = 8
 		}
 		if mode == "auto-timing" {
 			config.Policy = TimingBasedPolicy
@@ -746,7 +752,7 @@ func runGearWorkloadBenchmarkWithConfig(b *testing.B, workload gearBenchmarkWork
 				for _, count := range result.Reexecutions {
 					reexecutions += count
 				}
-			case "auto", "auto-retry", "auto-timing", "auto-predict":
+			case "auto", "auto-retry", "auto-timing", "auto-predict", "auto-predict-floor-6", "auto-predict-floor-8":
 				result, err := gear.ExecuteBlock(state, block)
 				if err != nil {
 					b.Fatal(err)

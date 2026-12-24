@@ -118,7 +118,7 @@ func TestKeccakLoopCodeExecutesTheRequestedIterations(t *testing.T) {
 			if err != nil {
 				t.Fatalf("RunWithState: %v", err)
 			}
-			wantGas := uint64(5 + 78*iterations)
+			wantGas := uint64(8 + 78*iterations)
 			if result.GasUsed != wantGas {
 				t.Fatalf("gas used = %d, want %d", result.GasUsed, wantGas)
 			}

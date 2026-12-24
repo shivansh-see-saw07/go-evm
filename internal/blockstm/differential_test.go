@@ -194,7 +194,20 @@ func TestExecuteBlockReexecutesOnRuntimeSelectedStorageSlotConflicts(t *testing.
 	if err := parallelState.SetCode(contract, code); err != nil {
 		t.Fatal(err)
 	}
-	result, err := ExecuteBlock(parallelState, transactions, 4)
+	transactionOneAttempted := make(chan struct{})
+	hooks := &executionHooks{
+		beforeAttempt: func(index int) {
+			if index == 0 {
+				<-transactionOneAttempted
+			}
+		},
+		afterAttempt: func(index int) {
+			if index == 1 {
+				close(transactionOneAttempted)
+			}
+		},
+	}
+	result, err := executeBlock(parallelState, transactions, 4, hooks)
 	if err != nil {
 		t.Fatalf("ExecuteBlock: %v", err)
 	}
@@ -204,6 +217,9 @@ func TestExecuteBlockReexecutesOnRuntimeSelectedStorageSlotConflicts(t *testing.
 	}
 	if totalReexecutions == 0 {
 		t.Fatal("runtime-selected storage slot conflicts caused no re-executions")
+	}
+	if result.Reexecutions[1] == 0 {
+		t.Fatalf("transaction 1 was not re-executed after transaction 0 published its slot: reexecutions=%v", result.Reexecutions)
 	}
 	for index := range serialResults {
 		if !reflect.DeepEqual(result.Transactions[index], serialResults[index]) {

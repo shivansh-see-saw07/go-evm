@@ -37,6 +37,66 @@ func NewTrackingState(state JournaledState) *TrackingState {
 	}
 }
 
+// WriteTrackingState records writes without allocating or updating a read set.
+// It is intended for consumers that only need write information, such as the
+// predictor's sampled storage-slot history.
+type WriteTrackingState struct {
+	JournaledState
+	writes map[StateAccess]struct{}
+}
+
+func NewWriteTrackingState(state JournaledState) *WriteTrackingState {
+	return &WriteTrackingState{
+		JournaledState: state,
+		writes:         make(map[StateAccess]struct{}),
+	}
+}
+
+func (s *WriteTrackingState) GetStorage(address Address, slot Word) (Word, error) {
+	return s.JournaledState.GetStorage(address, slot)
+}
+
+func (s *WriteTrackingState) GetCode(address Address) ([]byte, error) {
+	return s.JournaledState.GetCode(address)
+}
+
+func (s *WriteTrackingState) GetBalance(address Address) (Word, error) {
+	return s.JournaledState.GetBalance(address)
+}
+
+func (s *WriteTrackingState) GetNonce(address Address) (uint64, error) {
+	return s.JournaledState.GetNonce(address)
+}
+
+func (s *WriteTrackingState) SetStorage(address Address, slot Word, value Word) error {
+	s.recordWrite(StateAccess{Address: address, Kind: StorageAccess, Slot: slot})
+	return s.JournaledState.SetStorage(address, slot, value)
+}
+
+func (s *WriteTrackingState) SetCode(address Address, code []byte) error {
+	s.recordWrite(StateAccess{Address: address, Kind: CodeAccess})
+	return s.JournaledState.SetCode(address, code)
+}
+
+func (s *WriteTrackingState) SetBalance(address Address, balance Word) error {
+	s.recordWrite(StateAccess{Address: address, Kind: BalanceAccess})
+	return s.JournaledState.SetBalance(address, balance)
+}
+
+func (s *WriteTrackingState) SetNonce(address Address, nonce uint64) error {
+	s.recordWrite(StateAccess{Address: address, Kind: NonceAccess})
+	return s.JournaledState.SetNonce(address, nonce)
+}
+
+// WriteSet returns a sorted copy of the distinct keys written so far.
+func (s *WriteTrackingState) WriteSet() []StateAccess {
+	return sortedAccesses(s.writes)
+}
+
+func (s *WriteTrackingState) recordWrite(access StateAccess) {
+	s.writes[access] = struct{}{}
+}
+
 func (s *TrackingState) GetStorage(address Address, slot Word) (Word, error) {
 	s.recordRead(StateAccess{Address: address, Kind: StorageAccess, Slot: slot})
 	return s.JournaledState.GetStorage(address, slot)
@@ -113,3 +173,4 @@ func sortedAccesses(accesses map[StateAccess]struct{}) []StateAccess {
 }
 
 var _ JournaledState = (*TrackingState)(nil)
+var _ JournaledState = (*WriteTrackingState)(nil)

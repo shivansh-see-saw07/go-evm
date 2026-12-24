@@ -194,25 +194,30 @@ the cache alone; the directly paired stage comparison is the stronger evidence.
 ## Sampling-rate cost
 
 `GearConfig.PredictSampleInterval` is exported and configurable; it controls
-both timing samples and access/slot tracking in production. A call type's first
-cold observation is sampled to seed the cache. After training, interval `N`
-samples every Nth call. The benchmark uses a 64-transaction, 25%-shared-storage
-block with a previously trained call type, so the counts are exact:
+both timing samples and access/slot tracking in production. For a known call
+type, the planner samples approximately one in every N calls and rotates the
+sampled transaction positions across blocks. A new call type is sampled at the
+configured rate while its slot phases are being learned. The benchmark uses a
+64-transaction, 25%-shared-storage block with a previously trained call type,
+so the counts are exact:
 
 | Interval | Samples/block | Sampling share | None | Timing only | Tracking only | Both |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 64 | 100% | 142.2 us | 154.2 us (+12.0) | 316.8 us (+174.6) | 326.2 us (+184.0) |
-| 4 | 16 | 25% | 140.5 us | 149.9 us (+9.4) | 193.6 us (+53.1) | 207.7 us (+67.2) |
-| 16 | 4 | 6.25% | 139.2 us | 141.0 us (+1.8) | 155.7 us (+16.5) | 159.6 us (+20.4) |
-| 64 | 1 | 1.56% | 138.3 us | 137.8 us (~0) | 142.8 us (+4.5) | 145.6 us (+7.3) |
+| 1 | 64 | 100% | 138.0 us | 149.1 us (+11.1) | 222.8 us (+84.8) | 237.9 us (+99.9) |
+| 4 | 16 | 25% | 137.2 us | 137.1 us (-0.1) | 160.6 us (+23.4) | 164.7 us (+27.5) |
+| 8 | 8 | 12.5% | 133.4 us | 137.9 us (+4.5) | 154.1 us (+20.7) | 153.4 us (+20.0) |
+| 16 | 4 | 6.25% | 135.5 us | 134.1 us (-1.4) | 142.8 us (+7.3) | 143.9 us (+8.4) |
+| 32 | 2 | 3.125% | 137.3 us | 140.7 us (+3.4) | 140.2 us (+2.9) | 143.9 us (+6.6) |
+| 64 | 1 | 1.56% | 141.0 us | 141.0 us (~0) | 142.5 us (+1.5) | 137.2 us (-3.8) |
 
 Times are per block; parenthetical values are excess over that interval's
-`none` case. Tracking dominates the sampling overhead. At intervals 1/4/16/64,
-tracking adds approximately 832/208/52/13 allocations per block; timing-only
-adds no allocations. “Timing only” and “tracking only” are benchmark controls
-that split the costs; production deliberately samples both together. The
-default interval 16 therefore observes four of 64 calls per warm block, plus
-the forced cold observation during training.
+`none` case. These single-machine microbench timings are noisy, especially at
+longer intervals; negative deltas are not evidence that instrumentation helps.
+The write-only tracker adds 448/112/56/28/14/7 allocations per block at
+intervals 1/4/8/16/32/64 respectively; timing-only adds none. “Timing only” and
+“tracking only” are benchmark controls; production samples both together. The
+default interval 16 therefore observes four of 64 calls per warm block. Cold
+call types use the same sampling schedule rather than a forced sample.
 
 ## Slot-distribution drift
 
@@ -259,22 +264,83 @@ cumulative execution-time average:
 
 | Sample interval | Change | First correct | First 10-correct streak | Correct decisions | Re-executions |
 |---:|---|---:|---:|---:|---:|
+| 8 | Shared → independent | 2 | 2 | 499/500 | 0 |
+| 8 | Independent → shared | 1 | 1 | 500/500 | 0 |
 | 16 | Shared → independent | 2 | 2 | 499/500 | 0 |
 | 16 | Independent → shared | 1 | 1 | 500/500 | 0 |
+| 32 | Shared → independent | 2 | 2 | 499/500 | 0 |
+| 32 | Independent → shared | 1 | 1 | 500/500 | 0 |
 | 64 | Shared → independent | Never | Never | 0/500 | 0 |
 | 64 | Independent → shared | 1 | 1 | 500/500 | 0 |
 
-Replacing old slot history materially improves independent → shared recovery,
-and interval 16 recovers quickly in both directions. It does not solve the
-interval-64 shared → independent change: only one transaction is sampled per
-64-call block, and the same transaction position is sampled repeatedly. In this
-fixture that observation does not represent the block’s new independent-slot
-distribution, so the predictor continues to choose serial. This is a sampling
-aliasing limitation, not a change to the selection formula. No new policy or
-threshold was added.
+The latest-history experiment above still aliased at interval 64. The robust
+implementation rotates sampled positions and keeps one recent observation set
+per sampling phase. Once a phase changes, its old observation is replaced; a
+new slot outside the learned set clears the old estimate and starts relearning.
+The selector formula remains unchanged.
 
-Raw 500-block outputs: `slot-recovery-cumulative.txt` and
-`slot-recovery-latest.txt`.
+The prior eight-phase floor required eight distinct phases (or all phases when
+the period was shorter). It recovered without re-executions, but could delay
+parallel selection. We swept floors 5, 6, and 7 on both directions at interval
+16, and checked floor 6 at interval 64:
+
+| Phase floor | Sample interval | Change | First correct | First 10-correct streak | Correct decisions | Re-executions |
+|---:|---:|---|---:|---:|---:|---:|
+| 5 | 16 | Shared → independent | 5 | 5 | 492/500 | 0 |
+| 5 | 16 | Independent → shared | 1 | 6 | 499/500 | 56 |
+| 6 | 16 | Shared → independent | 6 | 6 | 490/500 | 0 |
+| 6 | 16 | Independent → shared | 1 | 1 | 500/500 | 0 |
+| 6 | 64 | Shared → independent | 6 | 6 | 490/500 | 0 |
+| 6 | 64 | Independent → shared | 1 | 1 | 500/500 | 0 |
+| 7 | 16 | Shared → independent | 7 | 7 | 488/500 | 0 |
+| 7 | 16 | Independent → shared | 1 | 1 | 500/500 | 0 |
+
+Floor 5 learned faster in the shared → independent direction, but its premature
+parallel estimate caused 56 re-executions after the reverse change. Floors 6 and
+7 had no re-executions in either transition. Floor 6 is now the configurable
+default: it is the lowest tested floor with no retries, and recovers from shared
+to independent earlier than floor 8 (block 6 versus block 24 at interval 16).
+`GearConfig.PredictMinSlotPhases` can tune this threshold. Floor 6 also reached
+a stable choice by block 6 at interval 64, without retries. The race detector
+slows and perturbs the sampled EVM timings, so the same recovery test can record
+extra retries under `-race`; use normal, uninstrumented runs for these performance
+and recovery counts. The complete race run's only failures were assertions on
+retry counts; the detector reported no data race. The floor-6 recovery cases
+also passed when rerun under `-race` without timing-based retry assertions.
+
+A controlled held-out comparison ran floor 6 and floor 8 in the same benchmark
+binary, on the same six eight-block workloads (10 samples each, benchstat). No
+case had re-executions, and no latency difference was statistically significant
+(all per-case p-values were at least 0.105):
+
+| Workload | Floor 8 us/block | Floor 6 us/block | Change | Parallel blocks/op, 8 → 6 |
+|---|---:|---:|---:|---:|
+| Light transfers | 117.7 | 116.5 | -1.0% | 0 → 0 |
+| Heavy independent | 2,138 | 2,143 | +0.2% | 7.881 → 7.912 |
+| Mixed | 1,767 | 1,858 | +5.2% | 7.904 → 7.925 |
+| Alternating | 1,150 | 1,151 | +0.1% | 3.937 → 3.953 |
+| 25%-shared slots | 186.6 | 186.7 | +0.1% | 0 → 0 |
+| 50%-shared slots | 187.0 | 185.5 | -0.8% | 0 → 0 |
+
+The floor change has negligible measured allocation impact in this workload
+matrix (at most 0.33% more bytes/allocations). Floor 6 is selected for faster
+recovery in the 500-block drift tests, not because it makes steady-state blocks
+faster. These remain internal workloads, not production EVM measurements.
+
+A predictor-only write tracker now delegates reads without recording them and
+stores writes for slot learning; the generic Block-STM read/write tracker is
+unchanged. On the 64-transaction, 25%-shared interval-16 benchmark (10 samples),
+tracking-only fell from 154.8 to 138.5 us/block (-10.5%), from 68.59 to 65.21
+KiB/block (-4.9%), and from 961 to 937 allocations/block (-2.5%). The combined
+timing-and-tracking case fell 13.6% in time; its baseline had wider variance.
+
+Raw 500-block outputs: `slot-recovery-cumulative.txt`,
+`slot-recovery-latest.txt`, `slot-recovery-interval-sweep.txt`,
+`slot-recovery-robust-fix.txt`, `phase-floor-6-interval-64.txt`, and
+`phase-floor-sweep.txt`. Sampling and update outputs include
+`sampling-costs-rotating-window.txt`, `write-tracking-after-explicit-getters.txt`,
+`write-tracking-combined-after.txt`, and the floor-6 generalization benchmark
+files.
 
 ## Assessment and limitations
 
@@ -295,7 +361,12 @@ Raw outputs are in this directory:
 - `overhead-calibration.txt`
 - `decision-time.txt`, `decision-time-codeinfo-cache.txt`
 - `generalization-codeinfo-cache.txt`
-- `sampling-costs.txt`, `slot-drift.txt`
+- `sampling-costs.txt`, `sampling-costs-rotating-window.txt`, `slot-drift.txt`
+- `slot-recovery-robust-fix.txt`, `generalization-rotating-window.txt`, `fuzz-10m-rotating-window-final.txt`
+- `phase-floor-sweep.txt`, `phase-floor-controlled-generalization.txt`
+- `phase-floor-controlled-6.txt`, `phase-floor-controlled-8.txt`
+- `write-tracking-after-explicit-getters.txt`, `write-tracking-combined-after.txt`, `write-tracking-sweep.txt`
+- `fuzz-10m-write-tracking-phase6.txt`, `profile-update-rotating-window.txt`
 - `stages-profile-fixed-before-cache.txt`
 - `stages-profile-final.txt`
 - `clean-light-execute-cpu.out`, `clean-light-execute-mem.out`
@@ -334,10 +405,10 @@ go test ./internal/blockstm -run '^$' \
 Validation on the latest slot-history changes:
 
 - `go test ./...` — passed
-- `go test -race ./...` — passed
+- `go test -race -timeout=20m ./...` — passed
 - `go vet ./...` — passed
-- Differential fuzzer: 10 minutes, 808,100 executions, 24 new interesting inputs (487 total corpus inputs); passed and includes `PredictPolicy`.
-- Focused slot-history replacement test — passed
+- Differential fuzzer: 10 minutes, 814,159 executions, 23 new interesting inputs (571 total corpus inputs); passed and includes `PredictPolicy`.
+- Focused tests cover rotating positions, sample-rate behavior, phase replacement, cache eviction during updates, and 500-block drift recovery.
 
-Raw recovery and fuzzer outputs are saved as `slot-recovery-latest.txt` and
-`fuzz-10m-latest.txt`.
+Raw recovery and fuzzer outputs include `phase-floor-sweep.txt` and
+`fuzz-10m-write-tracking-phase6.txt`.

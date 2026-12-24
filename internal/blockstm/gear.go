@@ -71,9 +71,11 @@ type GearConfig struct {
 	PredictOverheadPerTx      time.Duration
 	MaxPredictionEntries      int
 	MaxPredictedSlotsPerEntry int
-	// PredictSampleInterval samples one in every N known calls for both timing and access data.
-	// The first observation of a call type is sampled to seed its prediction.
+	// PredictSampleInterval controls the number of stratified samples per block.
+	// Sampling positions rotate between blocks; new call types use the same schedule.
 	PredictSampleInterval int
+	// PredictMinSlotPhases is the minimum distinct phases learned before trusting slot history.
+	PredictMinSlotPhases int
 }
 
 func DefaultGearConfig() GearConfig {
@@ -93,6 +95,7 @@ func DefaultGearConfig() GearConfig {
 		MaxPredictionEntries:      512,
 		MaxPredictedSlotsPerEntry: 128,
 		PredictSampleInterval:     16,
+		PredictMinSlotPhases:      6,
 	}
 }
 
@@ -219,6 +222,8 @@ func validateGearConfig(config GearConfig) error {
 		return fmt.Errorf("maximum predicted slots per entry must be positive")
 	case config.Policy == PredictPolicy && config.PredictSampleInterval <= 0:
 		return fmt.Errorf("predict sample interval must be positive")
+	case config.Policy == PredictPolicy && config.PredictMinSlotPhases <= 0:
+		return fmt.Errorf("minimum prediction slot phases must be positive")
 	case config.MaxTargetSamples <= 0:
 		return fmt.Errorf("maximum target sample count must be positive")
 	default:
@@ -265,7 +270,8 @@ type GearStick struct {
 	predictGroups          map[predictionGroup]int
 	predictCallOffsets     map[predictionKey]uint64
 	predictObservedSlots   map[storage.Word]struct{}
-	predictUpdatedEntries  map[predictionKey]struct{}
+	predictUpdatedEntries  map[predictionKey]*predictionEntry
+	predictBlockNumber     uint64
 	plainTransferAverageNS uint64
 	plainTransferSamples   uint64
 	plainCallCount         uint64
@@ -294,7 +300,7 @@ func NewGearStick(config GearConfig, logger *slog.Logger) (*GearStick, error) {
 		gear.predictGroups = make(map[predictionGroup]int)
 		gear.predictCallOffsets = make(map[predictionKey]uint64)
 		gear.predictObservedSlots = make(map[storage.Word]struct{})
-		gear.predictUpdatedEntries = make(map[predictionKey]struct{})
+		gear.predictUpdatedEntries = make(map[predictionKey]*predictionEntry)
 	}
 	return gear, nil
 }
